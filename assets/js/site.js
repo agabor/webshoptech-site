@@ -68,7 +68,7 @@
     return {
       sec: sec, id: sec.id, stage: $('.stage', sec), tb: $('.tb', sec), board: $('.board', sec),
       theme: sec.dataset.theme, next: sec.dataset.next, scroll: !!sec.dataset.scroll, pinLen: 0, seed: i + 1,
-      blks: $$('.blk', sec).map(function (el) { return { el: el, h: 0, off: 0, st: 0 }; }),
+      blks: $$('.blk', sec).map(function (el) { return { el: el, h: 0, start: 0, len: 0, st: 0 }; }),
       depth: $$('[data-depth]', sec).map(function (el) { return { el: el, k: parseFloat(el.dataset.depth) }; }),
       p: -1
     };
@@ -88,17 +88,18 @@
     doc.classList.toggle('no-anim', rm);
     doc.style.setProperty('--s', S.toFixed(4));
     doc.style.setProperty('--m', clamp((W - 56) / 640, 0.3, 1).toFixed(4));
-    var T0 = 96 * S, B0 = H - 20, GAP = 0.3 * H;           // under the header .. frame bottom; space between blocks
+    var T0 = 96 * S, B0 = H - 20;                           // visible part of a frame: under the header .. frame bottom
     slides.forEach(function (s) {
       s.stage.style.height = boardMode ? H + 'px' : '';
       if (!motion) s.depth.forEach(function (d) { d.el.style.transform = ''; });
       s.p = -1;
-      s.blks.forEach(function (b) { b.el.style.top = ''; b.h = b.el.offsetHeight; });
+      s.blks.forEach(function (b) { b.el.style.top = ''; b.el.style.visibility = ''; b.h = b.el.offsetHeight; });
       if (boardMode && s.scroll) {
-        // the frame sticks for as long as its column of blocks needs to pass from bottom to top
+        // every block gets its own stretch of scrolling, one after another, so only one is in the frame;
+        // the frame sticks for all of them
         var acc = 0;
-        s.blks.forEach(function (b) { b.off = acc; acc += b.h * S + GAP; b.el.classList.add('in'); });
-        s.pinLen = Math.round(acc - GAP + (B0 - T0));
+        s.blks.forEach(function (b) { b.start = acc; b.len = Math.round((B0 - T0 + b.h * S) * BLOCK_SCROLL); acc += b.len; b.el.classList.add('in'); });
+        s.pinLen = acc;
         s.sec.style.height = (H + s.pinLen) + 'px';
       } else {
         s.pinLen = 0; s.sec.style.height = '';
@@ -127,12 +128,20 @@
   function reveals(s) {
     s.blks.forEach(function (b) { b.el.classList.toggle('in', rm || b.el.getBoundingClientRect().top < H * 0.86); });
   }
-  // sticking sections: the blocks scroll through the frame one after another; returns 0..1 through the stick
+  // sticking sections: the blocks pass through the frame one after another. Within its stretch a
+  // block comes in fast, slows down to almost a stop in the middle of the frame, then leaves fast.
+  var BLOCK_SCROLL = 1.5;                                  // scroll distance per block, relative to its path
+  function glide(t) { var x = t - 0.5; return 0.5 + 3.2 * x * x * x + 0.2 * x; }   // 0..1, slope 0.2 in the middle
   function scrollBlocks(s, r) {
     var u = clamp(-r.top, 0, s.pinLen);
-    var bt = s.board.getBoundingClientRect().top, B0 = H - 20;
+    var bt = s.board.getBoundingClientRect().top, T0 = 96 * S, B0 = H - 20;
+    var ft = s.stage.getBoundingClientRect().top;          // the frame's own top (0 while it sticks)
     s.blks.forEach(function (b) {
-      b.st = B0 + b.off - u;
+      var t = clamp((u - b.start) / b.len);
+      var path = B0 - T0 + b.h * S;                        // from just below the frame to just under the header
+      b.st = ft + B0 - glide(t) * path;
+      // outside its own stretch a block waits out of sight (below before, above after)
+      b.el.style.visibility = t > 0 && t < 1 ? '' : 'hidden';
       b.el.style.top = ((b.st - bt) / S).toFixed(1) + 'px';
     });
     return s.pinLen ? u / s.pinLen : 0;
@@ -494,7 +503,7 @@
   function go(id) {
     var s = byId[id]; if (!s) return;
     var top = id === 'hero' ? 0 : s.sec.getBoundingClientRect().top + window.scrollY;
-    if (boardMode && s.scroll) top += Math.round(H * 0.45);   // so the first block is already in the frame
+    if (boardMode && s.scroll && s.blks[0]) top += Math.round(s.blks[0].len / 2);   // first block resting in the frame
     window.scrollTo({ top: top, behavior: rm ? 'auto' : 'smooth' });
   }
   var menu = $('#menu'), mbtn = $('.menu-btn');
