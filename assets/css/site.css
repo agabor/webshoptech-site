@@ -77,11 +77,17 @@ body[data-theme=paper] .lg-d{opacity:1}
 .slide{position:relative}
 .stage{position:relative;height:100vh;overflow:hidden}
 html.pinned .slide{height:calc(var(--len, 2) * 100vh)}
-html.pinned .stage{position:sticky;top:0}
+/* desktop: every sheet is a fixed layer; the section is only scroll distance.
+   The current sheet lies on top and its pixel edge cuts it away, showing the next sheet underneath. */
+html.pinned .stage{position:fixed;left:0;top:0;width:100%;height:100vh;visibility:hidden}
+html.pinned .stage.vis{visibility:visible}
+html.pinned .foot{position:fixed;left:0;top:0;width:100%;height:100vh;min-height:0;z-index:1;justify-content:center}
+.foot-space{display:none}
+html.pinned .foot-space{display:block;height:100vh}
 html:not(.board-mode) .stage{height:auto;min-height:100svh}
 .frame{position:absolute;inset:20px;border:1px solid var(--ln);pointer-events:none;z-index:1}
 .edge{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.tb{position:absolute;right:20px;bottom:20px;width:340px;z-index:4;border:1px solid var(--ln);background:var(--bg);
+.tb{position:absolute;right:20px;bottom:20px;width:340px;z-index:4;transition:opacity .3s;border:1px solid var(--ln);background:var(--bg);
   font:400 12px/1.2 var(--mono);letter-spacing:.08em;color:var(--fg)}
 .tb div{display:flex}.tb div:first-child{border-bottom:1px solid var(--ln)}
 .tb span{flex:1;padding:8px 10px}.tb span+span{border-left:1px solid var(--ln)}
@@ -250,7 +256,7 @@ html.board-mode .foot{min-height:100vh;padding:120px 64px 40px}
 .foot .frame{z-index:0}
 .foot-in{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
 .foot-logo{height:clamp(30px,3.4vw,48px);width:auto}
-.foot-mail{display:block;margin-top:14px;font-weight:200;font-size:clamp(24px,3.1vw,44px);line-height:1.1;color:var(--lb);overflow-wrap:anywhere}
+.foot-mail{display:block;margin-top:14px;font-weight:200;font-size:clamp(22px,2.6vw,40px);line-height:1.1;color:var(--lb);white-space:nowrap}
 .profiles{display:flex;flex-direction:column;gap:8px;margin-top:14px;font-weight:300;font-size:20px}
 .foot-note{position:relative;z-index:1;font-weight:300;font-size:14px;max-width:760px;line-height:1.5}
 .foot-bar{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:16px;font:400 12px var(--mono);letter-spacing:.08em}
