@@ -87,20 +87,20 @@
       s.sec.style.setProperty('--len', s.len);
       var w = s.stage.clientWidth, h = s.stage.clientHeight;
       s.edge.width = Math.round(w * DPR); s.edge.height = Math.round(h * DPR);
-      s.ew = w; s.eh = h; s.t = -1; s.p = -1;
+      s.ew = w; s.eh = h; s.t = -1; s.p = -1; s.role = '';
+      s.stage.style.clipPath = '';
+      s.stage.style.zIndex = pinned ? String(40 - s.seed) : '';
     });
     sizeCanvases();
     dirty = true;
   }
 
   /* ---------- progress ---------- */
-  // Slides start animating while they scroll into view (not only once pinned), so no sheet is ever blank.
-  function lead(s) { return s.id === 'hero' ? 0 : H * 0.6; }
   function progress(s) {
     if (rm) return 1;
     var r = s.sec.getBoundingClientRect();
     if (s.id === 'hero' && !pinned) return clamp(-r.top / Math.max(1, r.height));
-    if (pinned) { var l = lead(s); return clamp((-r.top + l) / Math.max(1, r.height - H + l)); }
+    if (pinned) return clamp(-r.top / Math.max(1, r.height));
     return clamp((H * 0.8 - r.top) / (r.height * 0.8));
   }
 
@@ -112,23 +112,25 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = COLORS[s.next];
-    var cols = Math.ceil(w / px);
+    var cols = Math.ceil(w / px), pts = [];
     for (var i = 0; i < cols; i++) {
       var hc = 3 + Math.round(1.6 * Math.sin(i * 0.21 * (24 / px) + s.seed) + 1.2 * Math.sin(i * 0.55 * (24 / px) + s.seed * 2) + rnd(i, 1) * 1.4);
       var hh = hc * px + t * (h + 9 * px) * (0.92 + 0.16 * rnd(i, 9));
       hh = Math.ceil(hh / px) * px;
-      ctx.fillRect(i * px, h - hh, px + 0.6, hh + 1);
+      if (pinned) pts.push(Math.min(w, (i + 1) * px) + 'px ' + (h - hh) + 'px', (i * px) + 'px ' + (h - hh) + 'px');
+      else ctx.fillRect(i * px, h - hh, px + 0.6, hh + 1);
       if (t < 0.97) {
         if (rnd(i, 2) > 0.4) { var q = px / 2; ctx.fillRect(i * px + Math.round(rnd(i, 3) * q), h - hh - q * 1.4, q, q); }
         if (rnd(i, 4) > 0.7) { var z = px / 4; ctx.fillRect(i * px + Math.round(rnd(i, 5) * px * 0.75), h - hh - px * 1.9, z, z); }
       }
     }
+    if (pinned) s.stage.style.clipPath = 'polygon(0 0,' + w + 'px 0,' + pts.reverse().join(',') + ')';
     if (s.tb) s.tb.style.opacity = String(1 - clamp((t - 0.1) / 0.3));
   }
 
   /* ---------- reveal helper ---------- */
   function reveals(s, p) {
-    s.rv.forEach(function (el) { el.classList.toggle('in', p >= parseFloat(el.dataset.at)); });
+    s.rv.forEach(function (el) { el.classList.toggle('in', p >= parseFloat(el.dataset.at) - 0.3); });
   }
 
   /* ---------- dimension lines (SVG) ---------- */
@@ -419,14 +421,33 @@
 
   /* ---------- frame ---------- */
   function frame() {
-    slides.forEach(function (s) {
-      var r = s.sec.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > H + 50) return;       // off screen
-      var p = progress(s);
-      var t = pinned ? ease(clamp((p - 0.9) / 0.1)) : 0;
-      if (p !== s.p) { s.p = p; updateSlide(s, p); }
-      if (t !== s.t) { s.t = t; drawEdge(s, t); }
-    });
+    if (pinned) {
+      var cur = slides.length;
+      for (var i = 0; i < slides.length; i++) { if (slides[i].sec.getBoundingClientRect().bottom > 0) { cur = i; break; } }
+      slides.forEach(function (s, i) {
+        var vis = i === cur || i === cur + 1;
+        s.stage.classList.toggle('vis', vis);
+        if (!vis) return;
+        // the next sheet is already fully drawn when it is uncovered
+        var p = i === cur ? progress(s) : 0;
+        var t = i === cur ? ease(clamp((p - 0.86) / 0.14)) : 0;
+        if (p !== s.p) { s.p = p; updateSlide(s, p); }
+        var role = i === cur ? 'cur' : 'next';
+        if (t !== s.t || role !== s.role) {
+          s.t = t; s.role = role;
+          if (i === cur) drawEdge(s, t);
+          else { s.stage.style.clipPath = ''; s.edge.getContext('2d').clearRect(0, 0, s.edge.width, s.edge.height); if (s.tb) s.tb.style.opacity = '0'; }
+        }
+      });
+    } else {
+      slides.forEach(function (s) {
+        var r = s.sec.getBoundingClientRect();
+        if (r.bottom < -50 || r.top > H + 50) return;       // off screen
+        var p = progress(s);
+        if (p !== s.p) { s.p = p; updateSlide(s, p); }
+        if (s.t !== 0) { s.t = 0; drawEdge(s, 0); }
+      });
+    }
     updateTheme();
   }
   var running = false;
@@ -441,11 +462,11 @@
   function request() { if (!running) { running = true; requestAnimationFrame(tick); } }
 
   /* ---------- navigation ---------- */
-  var GO = { hero: 0, s1: 0.86, s2: 0.64, s3: 0.97, s4: 0.7, s5: 0.7 };
+  var GO = { hero: 0, s1: 0.8, s2: 0.6, s3: 0.84, s4: 0.6, s5: 0.5 };
   function go(id) {
     var s = byId[id]; if (!s) return;
     var top = s.sec.getBoundingClientRect().top + window.scrollY;
-    var off = pinned ? GO[id] * (s.sec.offsetHeight - H + lead(s)) - lead(s) : 0;
+    var off = pinned ? GO[id] * s.sec.offsetHeight : 0;
     window.scrollTo({ top: top + off, behavior: rm ? 'auto' : 'smooth' });
   }
   var menu = $('#menu'), mbtn = $('.menu-btn');
