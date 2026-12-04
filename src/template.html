@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="{{lang}}" class="{{lang}}-lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.desc}}">
+<link rel="canonical" href="https://webshop.tech/{{lang}}/">
+<link rel="alternate" hreflang="en" href="https://webshop.tech/en/">
+<link rel="alternate" hreflang="hu" href="https://webshop.tech/hu/">
+<link rel="alternate" hreflang="x-default" href="https://webshop.tech/">
+<link rel="icon" href="https://webshop.tech/wp-content/uploads/2026/09/site-icon-150x150.png" sizes="150x150">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-theme="blue">
+
+<header class="top">
+  <nav class="top-l">
+    <a href="#s2" data-go="s2">01 {{nav.testing}}</a>
+    <a href="#s5" data-go="s5">02 {{nav.contact}}</a>
+  </nav>
+  <a class="logo" href="#hero" data-go="hero" aria-label="{{nav.home}}">
+    <img class="lg-d" src="../assets/img/logo.svg" alt="webshop.tech">
+    <img class="lg-l" src="../assets/img/logo-rev.svg" alt="" aria-hidden="true">
+  </a>
+  <div class="top-r">
+    <span class="langs" aria-label="{{nav.lang}}">{{langs}}</span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-open="{{nav.menu}}" data-close="{{nav.close}}">{{nav.menu}}</button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" hidden aria-label="{{nav.menu}}">
+  <ol>
+    <li><a href="#hero" data-go="hero"><i>00</i>{{menu.hero}}</a></li>
+    <li><a href="#s1" data-go="s1"><i>01</i>{{menu.s1}}</a></li>
+    <li><a href="#s2" data-go="s2"><i>02</i>{{menu.s2}}</a></li>
+    <li><a href="#s3" data-go="s3"><i>03</i>{{menu.s3}}</a></li>
+    <li><a href="#s4" data-go="s4"><i>04</i>{{menu.s4}}</a></li>
+    <li><a href="#s5" data-go="s5"><i>05</i>{{menu.s5}}</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="slide th-blue" id="hero" data-theme="blue" data-next="paper" data-len="2.2">
+  <div class="stage">
+    <div class="frame"></div>
+    <div class="board">
+      <p class="lab hero-lab">00 / {{hero.label}}</p>
+      <h1 class="hero-h"><span class="l1">{{hero.l1}}</span><span class="l2" id="invis">{{hero.l2}}<canvas id="melt" aria-hidden="true"></canvas></span></h1>
+      <p class="hero-sub">{{hero.sub}}</p>
+      <div class="cue" aria-hidden="true">{{hero.scroll}}<i></i></div>
+    </div>
+    <canvas class="edge" aria-hidden="true"></canvas>
+    <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-00</span></div><div><span>{{tb.hero}}</span><span>{{tb.scale}}</span></div></div>
+  </div>
+</section>
+
+<!-- 1 BUILDING -->
+<section class="slide th-paper" id="s1" data-theme="paper" data-next="blue" data-len="3.2">
+  <div class="stage">
+    <div class="frame"></div>
+    <div class="board">
+      <h2 class="sr">{{s1.sr}}</h2>
+      <div class="txt1" aria-hidden="true">
+        <p class="lab">01 / {{s1.label}}</p>
+        <p class="big"><b>20</b> <span>{{s1.yearsUnit}}</span></p>
+        <p class="cap">{{s1.cap1}}</p>
+        <p class="big big2"><b id="cy">{{calc.y}}</b> <span id="cyu" data-one="{{s1.yearUnit}}" data-many="{{s1.yearsUnit}}">{{calc.yu}}</span><br><b id="cd">{{calc.d}}</b> <span id="cdu" data-one="{{s1.dayUnit}}" data-many="{{s1.daysUnit}}">{{calc.du}}</span></p>
+        <p class="cap">{{s1.cap2}}</p>
+      </div>
+      <div class="art shop shop-a" id="shop1" data-w="640" aria-hidden="true"></div>
+      <div class="legend" aria-hidden="true"><span>1 {{s1.lgNav}} &nbsp; 2 {{s1.lgHero}} &nbsp; 3 {{s1.lgGrid}}</span><span class="acc">{{s1.build}} <b id="build">0%</b></span></div>
+      <ul class="clients rv" data-at=".78" aria-label="{{s1.clientsSr}}">
+        <li class="cl-label">{{s1.clients}}</li>
+        <li><img src="https://webshop.tech/wp-content/uploads/2026/09/auchan.svg" alt="Auchan"></li>
+        <li><img src="https://webshop.tech/wp-content/uploads/2026/09/wscad.svg" alt="WSCAD"></li>
+        <li><img src="https://webshop.tech/wp-content/uploads/2026/09/bkk.svg" alt="BKK"></li>
+        <li><img src="https://webshop.tech/wp-content/uploads/2026/09/fitness-index.webp" alt="Fitness Index"></li>
+        <li><img src="https://webshop.tech/wp-content/uploads/2026/09/szamlazzhu_logo.webp" alt="Számlázz.hu"></li>
+        <li><img src="https://webshop.tech/wp-content/uploads/2026/09/petchef.svg" alt="PetChef"></li>
+        <li><img src="https://webshop.tech/wp-content/uploads/2026/09/genertel.svg" alt="Genertel"></li>
+      </ul>
+    </div>
+    <canvas class="edge" aria-hidden="true"></canvas>
+    <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-01</span></div><div><span>{{tb.s1}}</span><span>{{tb.scale}}</span></div></div>
+  </div>
+</section>
+
+<!-- 2 MEASURED -->
+<section class="slide th-blue" id="s2" data-theme="blue" data-next="ink" data-len="3">
+  <div class="stage">
+    <div class="frame"></div>
+    <div class="board">
+      <h2 class="sr">{{s2.sr}}</h2>
+      <div class="txt2" aria-hidden="true">
+        <p class="lab">02 / {{s2.label}}</p>
+        <p class="big">{{s2.h}}</p>
+        <p class="sub">{{s2.sub}}</p>
+        <p class="lab lab2">{{s2.prod}}</p>
+        <p class="big big3" id="rev" data-final="{{s2.rev}}">{{s2.rev}}</p>
+        <p class="cap">{{s2.cap}}</p>
+        <p class="note">{{s2.note}}</p>
+      </div>
+      <div class="art shop shop-b" id="shop2" data-w="640" aria-hidden="true"></div>
+      <svg class="dims" id="dims2" viewBox="0 0 1440 900" data-card="{{s2.dimCard}}" data-hero="{{s2.dimHero}}" aria-hidden="true"></svg>
+      <span class="tag rv" data-at=".5" style="left:1250px;top:254px" aria-hidden="true">{{s2.pass}}</span>
+      <span class="tag rv" data-at=".62" style="left:1030px;top:382px" aria-hidden="true">{{s2.pass}}</span>
+    </div>
+    <canvas class="edge" aria-hidden="true"></canvas>
+    <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-02</span></div><div><span>{{tb.s2}}</span><span>{{tb.scale}}</span></div></div>
+  </div>
+</section>
+
+<!-- 3 ATTACKED -->
+<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-len="4.2">
+  <div class="stage">
+    <div class="frame"></div>
+    <div class="board">
+      <div class="txt3">
+        <p class="lab">03 / {{s3.label}}</p>
+        <h2 class="big">{{s3.h}}</h2>
+      </div>
+      <div class="log" aria-hidden="true"><p class="lab">{{s3.log}}</p><div id="logl"></div></div>
+      <div class="chip" aria-hidden="true">{{s3.counter}} &nbsp;<b id="cnt">0 / 18</b></div>
+      <canvas class="alien" id="alien" aria-hidden="true"></canvas>
+      <span class="tlabel" id="tlabel" aria-hidden="true"></span>
+      <div class="mini" aria-hidden="true"><i style="left:13px;top:13px;width:586px;height:30px"></i><i style="left:13px;top:58px;width:586px;height:90px"></i><b style="left:13px;top:164px;width:180px;height:100px"></b><b style="left:218px;top:164px;width:180px;height:100px"></b><b style="left:423px;top:164px;width:176px;height:100px"></b></div>
+      <div id="s3data" hidden data-types='{{json:s3.types}}' data-up='{{json:s3.typesUp}}' data-blocked="{{s3.blocked}}" data-analysing="{{s3.analysing}}"></div>
+    </div>
+    <canvas class="edge" aria-hidden="true"></canvas>
+    <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-03</span></div><div><span>{{tb.s3}}</span><span>{{tb.scale}}</span></div></div>
+  </div>
+</section>
+
+<!-- 4 ABOUT -->
+<section class="slide th-paper" id="s4" data-theme="paper" data-next="blue" data-len="2.2">
+  <div class="stage">
+    <div class="frame"></div>
+    <div class="board">
+      <div class="txt4">
+        <p class="lab">04 / {{s4.label}}</p>
+        <h2 class="big"><span class="ln rv" data-at=".04">{{s4.h1}}</span><span class="ln rv" data-at=".1">{{s4.h2}}</span><span class="ln rv" data-at=".16">{{s4.h3}}</span><span class="ln rv" data-at=".22">{{s4.h4}}</span></h2>
+      </div>
+      <div class="par rv" data-at=".2"><p>{{s4.p1}}</p><p>{{s4.p2}}</p></div>
+      <figure class="photo rv" data-at=".1"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="{{s4.alt}}" width="366" height="460"></figure>
+      <a class="role rv" data-at=".3" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">{{s4.role}}</a>
+      <svg class="dims" id="dims4" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      <div class="btns rv" data-at=".45"><a class="btn pri" href="#s5" data-go="s5">{{s4.btn1}}</a><a class="btn" href="#s5" data-go="s5">{{s4.btn2}}</a></div>
+    </div>
+    <canvas class="edge" aria-hidden="true"></canvas>
+    <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-04</span></div><div><span>{{tb.s4}}</span><span>{{tb.scale}}</span></div></div>
+  </div>
+</section>
+
+<!-- 5 CONTACT -->
+<section class="slide th-blue" id="s5" data-theme="blue" data-next="ink" data-len="2">
+  <div class="stage">
+    <div class="frame"></div>
+    <div class="board">
+      <p class="lab lab5">05 / {{s5.label}}</p>
+      <h2 class="huge rv" data-at=".05">{{s5.h}}</h2>
+      <a class="mail rv" data-at=".25" id="mail" data-u="gabor" data-d="webshop.tech" href="#" aria-label="{{s5.mailSr}} gabor@webshop.tech"><noscript>{{s5.noscript}}</noscript></a>
+      <div class="pxs" id="pxs" aria-hidden="true"></div>
+      <div class="row5 rv" data-at=".4"><button class="btn" type="button" id="copy" data-done="{{s5.copied}}">{{s5.copy}}</button><span class="nof">{{s5.nof}}</span></div>
+    </div>
+    <canvas class="edge" aria-hidden="true"></canvas>
+    <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-05</span></div><div><span>{{tb.s5}}</span><span>{{tb.scale}}</span></div></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot th-ink" id="footer" data-theme="ink">
+  <div class="frame"></div>
+  <div class="foot-in">
+    <img class="foot-logo" src="../assets/img/logo-rev.svg" alt="webshop.tech" loading="lazy">
+    <div>
+      <p class="lab">{{foot.contact}}</p>
+      <a class="foot-mail" data-u="gabor" data-d="webshop.tech" href="#"><noscript>{{s5.noscript}}</noscript></a>
+    </div>
+    <div>
+      <p class="lab">{{foot.profiles}}</p>
+      <ul class="profiles">
+        <li><a href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/agabor" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.facebook.com/the.webshop.tech" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://profiles.wordpress.org/gaborangyal/" target="_blank" rel="noopener noreferrer">WordPress.org</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-note">{{foot.note}}</p>
+  <div class="foot-bar"><span>{{foot.rights}}</span><span>{{foot.cookies}}</span></div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
