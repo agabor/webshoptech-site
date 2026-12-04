@@ -77,10 +77,8 @@ body[data-theme=ink] .lg-l,body[data-theme=paper] .lg-d,body[data-theme=blue] .l
 .stage{position:relative;overflow:hidden}
 /* desktop: sections scroll at their natural height (board height x scale, set by the script);
    only #s3 pins for a short while (section made taller by the script, stage sticky) */
-html.pinned #s3 .stage{position:sticky;top:0}
 html:not(.board-mode) .stage{height:auto;min-height:100svh}
 .frame{position:absolute;inset:20px;border:1px solid var(--ln);pointer-events:none;z-index:1}
-.edge{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .tb{position:absolute;right:20px;bottom:20px;width:340px;z-index:4;transition:opacity .3s;border:1px solid var(--ln);background:var(--bg);
   font:400 12px/1.2 var(--mono);letter-spacing:.08em;color:var(--fg)}
 .tb div{display:flex}.tb div:first-child{border-bottom:1px solid var(--ln)}
@@ -141,7 +139,7 @@ html.board-mode .txt1{left:64px;top:120px;width:600px}
 .legend{display:flex;justify-content:space-between;font:400 12px var(--mono);letter-spacing:.08em}
 html.board-mode .legend{left:740px;top:626px;width:640px}
 .clients{display:flex;align-items:center;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);min-height:56px;flex-wrap:wrap}
-html.board-mode .clients{width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.clients{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html.board-mode .cols-lab{left:720px;top:120px}
 .cols{display:flex;gap:28px;overflow:hidden;
   -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent)}
@@ -282,3 +280,34 @@ html.board-mode .foot{min-height:72vh;padding:120px 64px 40px;justify-content:ce
 @media (prefers-reduced-motion:reduce){
   .rv{transition:none}
 }
+
+/* ---- pinned webshop window (hero .. protection) ---- */
+.track{position:relative}
+.dock{z-index:20;pointer-events:none}
+html.board-mode .dock{position:absolute;left:0;top:0;width:100%;height:100%}
+html.board-mode .dock-in{position:sticky;top:0;height:100vh;overflow:hidden}
+.dock-in.th-blue,.dock-in.th-paper,.dock-in.th-ink{background:none;transition:color .3s}
+html:not(.board-mode) .dock{position:sticky;top:var(--hh);height:0;overflow:visible}
+html:not(.board-mode) .dock-in{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
+html:not(.board-mode) .dock-in.th-blue,html:not(.board-mode) .dock-in.th-paper,html:not(.board-mode) .dock-in.th-ink{background:var(--bg)}
+html:not(.board-mode) .track>.slide:first-of-type .board{padding-top:calc(var(--hh) + var(--dh,300px) + 28px)}
+html:not(.board-mode) .track>.slide .board{padding-top:calc(var(--hh) + var(--dh,300px) + 28px)}
+.dboard{position:absolute;width:1440px;height:900px}
+html.board-mode .dboard{left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--s))}
+html:not(.board-mode) .dboard{left:0;top:0;transform-origin:0 0}
+html .dboard>*{position:absolute;margin:0}
+html .dboard>.shop{left:740px;top:150px;zoom:1}
+html .dboard>.legend{left:740px;top:626px;width:640px}
+html .dboard>.dlab{left:740px;top:116px}
+html .dboard>.logos{left:741.5px;top:183.5px;width:637px;height:425px;background:var(--bgf);overflow:hidden}
+html .dboard .cols{position:absolute;left:16px;top:0;width:605px;height:425px;display:flex}
+html .dboard .lc{height:110px}
+html .dboard>.dims{left:0;top:0;width:1440px;height:900px;display:block}
+html .dboard>.tag{display:block}
+html .dboard>.aliens{left:0;top:0;width:1440px;height:900px}
+html .dboard .alien{position:absolute;left:752px;top:190px;width:623px;height:344px;max-width:none}
+html .dboard .tlabel{position:absolute;display:block}
+.dboard>.ph{opacity:0;transition:opacity .4s}
+.dock[data-ph=hero] .p-hero,.dock[data-ph=s1] .p-s1,.dock[data-ph=s2] .p-s2,.dock[data-ph=s3] .p-s3{opacity:1}
+.shop .ct{transition:opacity .4s}
+.dock[data-ph=s3] .shop .ct{opacity:.25}

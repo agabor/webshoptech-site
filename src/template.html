@@ -44,6 +44,20 @@
 
 <main>
 
+<div class="track" id="track">
+<!-- The webshop window: pinned while hero..s3 scroll past it; its content follows the section in view -->
+<div class="dock" id="dock" data-ph="hero" aria-hidden="true"><div class="dock-in th-blue" id="dockin"><div class="dboard" id="dboard">
+  <div class="art shop shop-a" id="shop1"></div>
+  <div class="ph p-hero legend"><span>1 {{s1.lgNav}} &nbsp; 2 {{s1.lgHero}} &nbsp; 3 {{s1.lgGrid}}</span><span class="acc">{{s1.build}} <b id="build">0%</b></span></div>
+  <p class="ph p-s1 lab dlab">{{s1.clientsTitle}}</p>
+  <div class="ph p-s1 logos"><div class="cols" id="cols"></div></div>
+  <svg class="ph p-s2 dims" id="dims2" viewBox="0 0 1440 900" data-card="{{s2.dimCard}}" data-hero="{{s2.dimHero}}"></svg>
+  <span class="ph p-s2 tag" style="left:1290px;top:254px">{{s2.pass}}</span>
+  <span class="ph p-s2 tag" style="left:1070px;top:382px">{{s2.pass}}</span>
+  <div class="ph p-s3 chip dlab">{{s3.counter}} &nbsp;<b id="cnt">0 / 18</b></div>
+  <div class="ph p-s3 aliens"><canvas class="alien" id="alien"></canvas><span class="tlabel" id="tlabel"></span></div>
+</div></div></div>
+
 <!-- HERO: the webshop builds up on load -->
 <section class="slide th-blue" id="hero" data-theme="blue" data-next="paper" data-bh="900">
   <div class="stage">
@@ -53,12 +67,7 @@
       <h1 class="hero-h"><span class="l1">{{hero.l1}}</span><span class="l2">{{hero.l2}}</span></h1>
       <p class="hero-sub">{{hero.sub}}</p>
       <div class="cue" aria-hidden="true">{{hero.scroll}}<i></i></div>
-      <div class="lyr" data-depth="-0.14">
-        <div class="art shop shop-a" id="shop1" aria-hidden="true"></div>
-        <div class="legend" aria-hidden="true"><span>1 {{s1.lgNav}} &nbsp; 2 {{s1.lgHero}} &nbsp; 3 {{s1.lgGrid}}</span><span class="acc">{{s1.build}} <b id="build">0%</b></span></div>
-      </div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-00</span></div><div><span>{{tb.hero}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>
@@ -76,8 +85,6 @@
         <p class="big big2"><b id="cy">{{calc.y}}</b> <span id="cyu" data-one="{{s1.yearUnit}}" data-many="{{s1.yearsUnit}}">{{calc.yu}}</span><br><b id="cd">{{calc.d}}</b> <span id="cdu" data-one="{{s1.dayUnit}}" data-many="{{s1.daysUnit}}">{{calc.du}}</span></p>
         <p class="cap">{{s1.cap2}}</p>
       </div>
-      <p class="lab cols-lab" aria-hidden="true">{{s1.clientsTitle}}</p>
-      <div class="cols" id="cols" aria-hidden="true"></div>
       <ul class="clients" aria-label="{{s1.clientsSr}}">
         <li class="cl-label">{{s1.clients}}</li>
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/auchan.svg" alt="Auchan"></li>
@@ -89,7 +96,6 @@
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/genertel.svg" alt="Genertel"></li>
       </ul>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-01</span></div><div><span>{{tb.s1}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>
@@ -113,20 +119,13 @@
           <figcaption><img src="https://webshop.tech/wp-content/uploads/2026/09/dani.webp" alt="" width="48" height="48" loading="lazy"><span><b>Grim Dániel</b><br>petchef.hu</span></figcaption>
         </figure>
       </div>
-      <div class="lyr" data-depth="-0.16">
-        <div class="art shop shop-b" id="shop2" aria-hidden="true"></div>
-        <svg class="dims" id="dims2" viewBox="0 0 1440 900" data-card="{{s2.dimCard}}" data-hero="{{s2.dimHero}}" aria-hidden="true"></svg>
-        <span class="tag rv" data-at=".5" style="left:1250px;top:254px" aria-hidden="true">{{s2.pass}}</span>
-        <span class="tag rv" data-at=".6" style="left:1030px;top:382px" aria-hidden="true">{{s2.pass}}</span>
-      </div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-02</span></div><div><span>{{tb.s2}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>
 
 <!-- 3 PROTECTION: short pin while the aliens are shot -->
-<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-bh="900" data-pin="0.6">
+<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-bh="1100">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -135,18 +134,13 @@
         <h2 class="big">{{s3.h}}</h2>
       </div>
       <div class="log" aria-hidden="true"><p class="lab">{{s3.log}}</p><div id="logl"></div></div>
-      <div class="chip" aria-hidden="true">{{s3.counter}} &nbsp;<b id="cnt">0 / 18</b></div>
-      <div class="lyr" data-depth="-0.08">
-        <canvas class="alien" id="alien" aria-hidden="true"></canvas>
-        <span class="tlabel" id="tlabel" aria-hidden="true"></span>
-      </div>
-      <div class="mini" aria-hidden="true"><i style="left:13px;top:13px;width:586px;height:30px"></i><i style="left:13px;top:58px;width:586px;height:90px"></i><b style="left:13px;top:164px;width:180px;height:100px"></b><b style="left:218px;top:164px;width:180px;height:100px"></b><b style="left:423px;top:164px;width:176px;height:100px"></b></div>
       <div id="s3data" hidden data-types='{{json:s3.types}}' data-up='{{json:s3.typesUp}}' data-blocked="{{s3.blocked}}" data-analysing="{{s3.analysing}}"></div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-03</span></div><div><span>{{tb.s3}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>
+
+</div><!-- /track -->
 
 <!-- 4 ABOUT -->
 <section class="slide th-paper" id="s4" data-theme="paper" data-next="blue" data-bh="900">
@@ -165,7 +159,6 @@
       </div>
       <div class="btns rv" data-at=".35"><a class="btn pri" href="#s5" data-go="s5">{{s4.btn1}}</a><a class="btn" href="#s5" data-go="s5">{{s4.btn2}}</a></div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-04</span></div><div><span>{{tb.s4}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>
@@ -181,7 +174,6 @@
       <div class="pxs" id="pxs" data-depth="0.22" aria-hidden="true"></div>
       <div class="row5 rv" data-at=".25"><button class="btn" type="button" id="copy" data-done="{{s5.copied}}">{{s5.copy}}</button><span class="nof">{{s5.nof}}</span></div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-05</span></div><div><span>{{tb.s5}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>

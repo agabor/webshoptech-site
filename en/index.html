@@ -44,6 +44,20 @@
 
 <main>
 
+<div class="track" id="track">
+<!-- The webshop window: pinned while hero..s3 scroll past it; its content follows the section in view -->
+<div class="dock" id="dock" data-ph="hero" aria-hidden="true"><div class="dock-in th-blue" id="dockin"><div class="dboard" id="dboard">
+  <div class="art shop shop-a" id="shop1"></div>
+  <div class="ph p-hero legend"><span>1 NAV &nbsp; 2 HERO &nbsp; 3 PRODUCT GRID</span><span class="acc">BUILD <b id="build">0%</b></span></div>
+  <p class="ph p-s1 lab dlab">CLIENTS I HAVE WORKED WITH</p>
+  <div class="ph p-s1 logos"><div class="cols" id="cols"></div></div>
+  <svg class="ph p-s2 dims" id="dims2" viewBox="0 0 1440 900" data-card="PRODUCT CARD" data-hero="HERO BANNER"></svg>
+  <span class="ph p-s2 tag" style="left:1290px;top:254px">PASS</span>
+  <span class="ph p-s2 tag" style="left:1070px;top:382px">PASS</span>
+  <div class="ph p-s3 chip dlab">THREATS NEUTRALISED &nbsp;<b id="cnt">0 / 18</b></div>
+  <div class="ph p-s3 aliens"><canvas class="alien" id="alien"></canvas><span class="tlabel" id="tlabel"></span></div>
+</div></div></div>
+
 <!-- HERO: the webshop builds up on load -->
 <section class="slide th-blue" id="hero" data-theme="blue" data-next="paper" data-bh="900">
   <div class="stage">
@@ -53,12 +67,7 @@
       <h1 class="hero-h"><span class="l1">Making tech</span><span class="l2">invisible.</span></h1>
       <p class="hero-sub">End-to-end testing and protection for webshops, from a developer with 20 years in software.</p>
       <div class="cue" aria-hidden="true">SCROLL<i></i></div>
-      <div class="lyr" data-depth="-0.14">
-        <div class="art shop shop-a" id="shop1" aria-hidden="true"></div>
-        <div class="legend" aria-hidden="true"><span>1 NAV &nbsp; 2 HERO &nbsp; 3 PRODUCT GRID</span><span class="acc">BUILD <b id="build">0%</b></span></div>
-      </div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-00</span></div><div><span>INTRO</span><span>SCALE 1:1</span></div></div>
   </div>
 </section>
@@ -76,8 +85,6 @@
         <p class="big big2"><b id="cy">4</b> <span id="cyu" data-one="year" data-many="years">years</span><br><b id="cd">4</b> <span id="cdu" data-one="day" data-many="days">days</span></p>
         <p class="cap">in AI-assisted software development.</p>
       </div>
-      <p class="lab cols-lab" aria-hidden="true">CLIENTS I HAVE WORKED WITH</p>
-      <div class="cols" id="cols" aria-hidden="true"></div>
       <ul class="clients" aria-label="Clients I have worked with">
         <li class="cl-label">CLIENTS</li>
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/auchan.svg" alt="Auchan"></li>
@@ -89,7 +96,6 @@
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/genertel.svg" alt="Genertel"></li>
       </ul>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-01</span></div><div><span>BUILDING</span><span>SCALE 1:1</span></div></div>
   </div>
 </section>
@@ -113,20 +119,13 @@
           <figcaption><img src="https://webshop.tech/wp-content/uploads/2026/09/dani.webp" alt="" width="48" height="48" loading="lazy"><span><b>Grim Dániel</b><br>petchef.hu</span></figcaption>
         </figure>
       </div>
-      <div class="lyr" data-depth="-0.16">
-        <div class="art shop shop-b" id="shop2" aria-hidden="true"></div>
-        <svg class="dims" id="dims2" viewBox="0 0 1440 900" data-card="PRODUCT CARD" data-hero="HERO BANNER" aria-hidden="true"></svg>
-        <span class="tag rv" data-at=".5" style="left:1250px;top:254px" aria-hidden="true">PASS</span>
-        <span class="tag rv" data-at=".6" style="left:1030px;top:382px" aria-hidden="true">PASS</span>
-      </div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-02</span></div><div><span>MEASURED</span><span>SCALE 1:1</span></div></div>
   </div>
 </section>
 
 <!-- 3 PROTECTION: short pin while the aliens are shot -->
-<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-bh="900" data-pin="0.6">
+<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-bh="1100">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -135,18 +134,13 @@
         <h2 class="big">Automated AI threat detection and analysis.</h2>
       </div>
       <div class="log" aria-hidden="true"><p class="lab">LIVE LOG</p><div id="logl"></div></div>
-      <div class="chip" aria-hidden="true">THREATS NEUTRALISED &nbsp;<b id="cnt">0 / 18</b></div>
-      <div class="lyr" data-depth="-0.08">
-        <canvas class="alien" id="alien" aria-hidden="true"></canvas>
-        <span class="tlabel" id="tlabel" aria-hidden="true"></span>
-      </div>
-      <div class="mini" aria-hidden="true"><i style="left:13px;top:13px;width:586px;height:30px"></i><i style="left:13px;top:58px;width:586px;height:90px"></i><b style="left:13px;top:164px;width:180px;height:100px"></b><b style="left:218px;top:164px;width:180px;height:100px"></b><b style="left:423px;top:164px;width:176px;height:100px"></b></div>
       <div id="s3data" hidden data-types='["bot scraping","credential stuffing","XSS attempt","SQL injection","DDoS flood","path traversal"]' data-up='["BOT SCRAPING","CREDENTIAL STUFFING","XSS ATTEMPT","SQL INJECTION","DDOS FLOOD","PATH TRAVERSAL"]' data-blocked="blocked" data-analysing="analysing..."></div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-03</span></div><div><span>ATTACKED</span><span>SCALE 1:1</span></div></div>
   </div>
 </section>
+
+</div><!-- /track -->
 
 <!-- 4 ABOUT -->
 <section class="slide th-paper" id="s4" data-theme="paper" data-next="blue" data-bh="900">
@@ -165,7 +159,6 @@
       </div>
       <div class="btns rv" data-at=".35"><a class="btn pri" href="#s5" data-go="s5">LET'S TALK IN PERSON</a><a class="btn" href="#s5" data-go="s5">JUST EXPLORING</a></div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-04</span></div><div><span>ABOUT</span><span>SCALE 1:1</span></div></div>
   </div>
 </section>
@@ -181,7 +174,6 @@
       <div class="pxs" id="pxs" data-depth="0.22" aria-hidden="true"></div>
       <div class="row5 rv" data-at=".25"><button class="btn" type="button" id="copy" data-done="COPIED">COPY ADDRESS</button><span class="nof">No forms. Just email.</span></div>
     </div>
-    <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-05</span></div><div><span>CONTACT</span><span>SCALE 1:1</span></div></div>
   </div>
 </section>

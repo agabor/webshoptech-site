@@ -1,8 +1,9 @@
-/* webshop.tech one-pager: continuously scrolling drawing sheets with parallax. No dependencies.
-   Desktop ("board mode"): every section is a 1440-wide drawing board scaled to the window, and the
-   page scrolls normally. Layers marked data-depth move slower or faster than the page, the drafting
-   grid moves at about half speed, and the pixel edge at the bottom of each section waves slowly all
-   the time and fills the section upward as it leaves. Only the protection section (#s3) pins briefly while the aliens are shot. */
+/* webshop.tech one-pager: continuously scrolling drawing sheets. No dependencies.
+   Desktop ("board mode"): every section is a 1440-wide drawing board scaled to the window and the
+   page scrolls normally; layers marked data-depth move against the text and the drafting grid moves
+   at about half speed. One webshop window stays pinned while the first four sections (hero ..
+   protection) scroll past it; it builds up on load, shows the client logos, gets measured, and is
+   attacked by pixel aliens. On phones the window sits pinned under the header. */
 (function () {
   'use strict';
 
@@ -62,12 +63,12 @@
   /* ---------- sections ---------- */
   var slides = $$('.slide').map(function (sec, i) {
     return {
-      sec: sec, id: sec.id, stage: $('.stage', sec), edge: $('canvas.edge', sec), tb: $('.tb', sec), board: $('.board', sec),
+      sec: sec, id: sec.id, stage: $('.stage', sec), tb: $('.tb', sec), board: $('.board', sec),
       theme: sec.dataset.theme, next: sec.dataset.next, bh: parseFloat(sec.dataset.bh || '900'),
       pin: parseFloat(sec.dataset.pin || '0'), seed: i + 1,
       rv: $$('.rv[data-at]', sec),
       depth: $$('[data-depth]', sec).map(function (el) { return { el: el, k: parseFloat(el.dataset.depth) }; }),
-      p: -1, t: -1, ew: 0, eh: 0
+      p: -1
     };
   });
   var byId = {}; slides.forEach(function (s) { byId[s.id] = s; });
@@ -97,10 +98,9 @@
         s.depth.forEach(function (d) { d.el.style.transform = ''; });
         s.stage.style.backgroundPosition = '';
       }
-      var w = s.stage.clientWidth, h = s.stage.clientHeight;
-      s.edge.width = Math.round(w * DPR); s.edge.height = Math.round(h * DPR);
-      s.ew = w; s.eh = h; s.p = -1; s.t = -1;
+      s.p = -1;
     });
+    layoutDock();
     sizeCanvases();
   }
 
@@ -117,35 +117,6 @@
     var d = (sr.top + sr.height / 2 - H / 2) / S;            // board px from the window centre
     s.depth.forEach(function (o) { o.el.style.transform = 'translate3d(0,' + (d * o.k).toFixed(1) + 'px,0)'; });
     s.stage.style.backgroundPosition = '0 ' + (-r.top * 0.45).toFixed(1) + 'px';   // grid at about half speed
-  }
-
-  /* ---------- pixel edge at the bottom of each section, in the next section's colour ----------
-     Height of every column = resting skyline + scroll fill + slow wave.
-     The wave runs all the time (time-driven), the fill follows scrolling: nothing while the section's
-     bottom is at the bottom of the window, all of its still-visible part as its bottom reaches the top. */
-  var T = 0;                                               // animation clock in seconds
-  function wave(s, i) {
-    return 1.5 * Math.sin(T * 0.8 + i * 0.32 + s.seed) + 0.9 * Math.sin(T * 0.47 - i * 0.17 + s.seed * 3) + 0.5 * Math.sin(T * 1.3 + i * 0.9);
-  }
-  function edgeFill(sr) {
-    if (rm) return 0;
-    var vis = clamp(sr.bottom, 0, H);
-    return vis * ease(clamp((H - sr.bottom) / H));
-  }
-  function drawEdge(s, fill) {
-    var c = s.edge, ctx = c.getContext('2d');
-    var w = s.ew, h = s.eh;
-    var px = boardMode ? Math.max(10, Math.round(24 * S)) : 16;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = COLORS[s.next];
-    var cols = Math.ceil(w / px), fc = fill / px;
-    for (var i = 0; i < cols; i++) {
-      var hc = 3 + Math.round(1.6 * Math.sin(i * 0.21 * (24 / px) + s.seed) + 1.2 * Math.sin(i * 0.55 * (24 / px) + s.seed * 2) + rnd(i, 1) * 1.4);
-      var n = Math.max(1, Math.round(hc + fc + (rm ? 0 : wave(s, i))));
-      ctx.fillRect(i * px, h - n * px, px + 0.6, n * px + 1);
-    }
-    if (s.tb) s.tb.style.opacity = String(1 - clamp(fill / (h * 0.12)));
   }
 
   /* ---------- reveal helper ---------- */
@@ -245,22 +216,25 @@
     shop1.update(k >= 1 ? 1 : k * 0.995);
     if (buildEl) buildEl.textContent = Math.round(clamp(k / 0.92) * 100) + '%';
   }
+  var built = false;
+  function finishBuild() { if (!built) { built = true; setBuild(1); } }
   function runBuild() {
-    if (rm) { setBuild(1); return; }
+    if (rm) { finishBuild(); return; }
     setBuild(0);
     var t0 = null, DUR = 2600;
     function step(ts) {
+      if (built) return;
       if (t0 === null) t0 = ts;
       var k = clamp((ts - t0) / DUR);
       setBuild(k);
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) requestAnimationFrame(step); else built = true;
     }
     setTimeout(function () { requestAnimationFrame(step); }, 350);
   }
 
   /* ---------- section 1: client logos in columns, moving with the scroll ---------- */
   var colsEl = $('#cols'), cols = [];
-  var LOGO_STEP = 140;                                   // cell 120 + gap 20 (board px)
+  var LOGO_STEP = 130;                                   // cell 110 + gap 20 (board px)
   if (colsEl) {
     var logos = $$('.clients img').map(function (img) { return { src: img.getAttribute('src'), alt: img.alt }; });
     var n = logos.length;
@@ -273,7 +247,7 @@
         col.appendChild(cell);
       }
       colsEl.appendChild(col);
-      cols.push({ el: col, dir: c % 2 ? 1 : -1, speed: 760 + c * 170, phase: c * 260, loop: n * LOGO_STEP });
+      cols.push({ el: col, dir: c % 2 ? 1 : -1, speed: 900 + c * 200, phase: c * 260, loop: n * LOGO_STEP });
     }
   }
   function updateCols(p) {
@@ -286,14 +260,40 @@
 
   /* ---------- canvases ---------- */
   var alien = $('#alien'), alienCtx = alien && alien.getContext('2d'), alienZ = 1;
+  var AS = 0.82, AX = 752, AY = 190;                     // alien field: scale and position in the window (board px)
   function sizeCanvases() {
     if (alien) {
-      var m = boardMode ? 1 : clamp((W - 56) / 760, 0.3, 1);
-      alienZ = (boardMode ? S : m) * DPR;
+      alienZ = (boardMode ? S : dockScale) * AS * DPR;
       alien.width = Math.round(760 * alienZ); alien.height = Math.round(420 * alienZ);
-      alien.style.width = (boardMode ? 760 : Math.round(760 * m)) + 'px';
-      alien.style.height = (boardMode ? 420 : Math.round(420 * m)) + 'px';
     }
+  }
+
+  /* ---------- pinned webshop window ---------- */
+  var dock = $('#dock'), dockIn = $('#dockin'), dboard = $('#dboard'), dockScale = 1, dockTheme = 'blue';
+  var DOCK_IDS = ['hero', 's1', 's2', 's3'];
+  function layoutDock() {
+    if (!dock) return;
+    if (boardMode) {
+      dboard.style.transform = ''; dockIn.style.height = ''; doc.style.removeProperty('--dh');
+    } else {
+      // phones: show the window area of the board (x 730..1390, y 100..650) across the screen width
+      dockScale = clamp((W - 24) / 660, 0.3, 1);
+      dboard.style.transform = 'translate(' + (12 - 730 * dockScale).toFixed(1) + 'px,' + (-100 * dockScale).toFixed(1) + 'px) scale(' + dockScale.toFixed(4) + ')';
+      var dh = Math.round(550 * dockScale);
+      dockIn.style.height = dh + 'px';
+      doc.style.setProperty('--dh', dh + 'px');
+    }
+  }
+  function updateDock() {
+    if (!dock) return;
+    var y = boardMode ? H * 0.55 : dockIn.getBoundingClientRect().bottom + 40;
+    var ph = 'hero', th = 'blue';
+    DOCK_IDS.forEach(function (id) {
+      var s = byId[id]; if (!s) return;
+      if (s.sec.getBoundingClientRect().top <= y) { ph = id; th = s.theme; }
+    });
+    if (ph !== dock.dataset.ph) { dock.dataset.ph = ph; if (ph !== 'hero') finishBuild(); }
+    if (th !== dockTheme) { dockTheme = th; dockIn.className = 'dock-in th-' + th; }
   }
 
   /* ---------- section 3: pixel aliens ---------- */
@@ -371,7 +371,7 @@
     if (tlabel) {
       if (cur && u > 0.2 && u < 0.72) {
         tlabel.textContent = typesUp[n % typesUp.length];
-        tlabel.style.left = (640 + tcx(cur)) + 'px'; tlabel.style.top = (120 + ay(cur) - 34) + 'px'; tlabel.style.opacity = 1;
+        tlabel.style.left = (AX + tcx(cur) * AS) + 'px'; tlabel.style.top = (AY + (ay(cur) - 34) * AS) + 'px'; tlabel.style.opacity = 1;
       } else tlabel.style.opacity = 0;
     }
     var analysing = cur && u > 0.2 && u < 0.72;
@@ -384,11 +384,11 @@
       logEl.innerHTML = rows.join('');
     }
   }
-  // shooting runs from when the section is nearly in view until the end of its short pin
+  // shooting starts when the protection section's top passes 60% of the window and ends when the
+  // pinned window lets go (the section's bottom reaches the bottom of the window)
   function alienProgress(s, r) {
     if (rm) return 1;
-    if (motion && s.pin) { var a = 0.2 * H, len = s.pin * H; return clamp((a - r.top) / (a + len)); }
-    return clamp((0.7 * H - r.top) / (0.7 * H + 0.25 * r.height));
+    return clamp((0.6 * H - r.top) / Math.max(1, r.height - 0.4 * H));
   }
 
   /* ---------- section 5: outlined pixel squares ---------- */
@@ -408,10 +408,10 @@
   var dims2, dims4;
   var dsv = $('#dims2');
   if (dsv) dims2 = buildDims(dsv, [
-    { k: 'h', x1: 700, x2: 1340, y: 128, t: '1280 PX', ly: 104, from: 0.16, to: 0.3 },
-    { k: 'v', x: 1392, y1: 150, y2: 610, t: '800 PX', lx: 1410, from: 0.22, to: 0.36 },
-    { k: 'v', x: 676, y1: 246, y2: 357, t: dsv.dataset.hero, lx: 656, from: 0.28, to: 0.4 },
-    { k: 'h', x1: 926, x2: 1116, y: 640, t: dsv.dataset.card, ly: 654, from: 0.33, to: 0.46, ext: [926, 1116], extFrom: 480 }
+    { k: 'h', x1: 740, x2: 1380, y: 128, t: '1280 PX', ly: 104, from: 0.2, to: 0.32 },
+    { k: 'v', x: 1408, y1: 150, y2: 610, t: '800 PX', lx: 1426, from: 0.25, to: 0.38 },
+    { k: 'v', x: 716, y1: 246, y2: 357, t: dsv.dataset.hero, lx: 696, from: 0.3, to: 0.42 },
+    { k: 'h', x1: 966, x2: 1156, y: 640, t: dsv.dataset.card, ly: 654, from: 0.35, to: 0.48, ext: [966, 1156], extFrom: 480 }
   ]);
   var d4 = $('#dims4');
   if (d4) dims4 = buildDims(d4, [
@@ -448,9 +448,6 @@
       var r = all[i].el.getBoundingClientRect();
       if (r.top <= y && r.bottom > y) {
         t = all[i].th;
-        // the bottom band of a section is already drawn in the next section's colour
-        var s = all[i].s;
-        if (s && r.bottom - y < (boardMode ? 110 * S : 90) + Math.max(0, s.t)) t = s.next;
         break;
       }
     }
@@ -465,25 +462,13 @@
       var p = progress(r);
       parallax(s, r);
       if (p !== s.p) { s.p = p; updateSlide(s, p, r); }
-      var fill = edgeFill(s.stage.getBoundingClientRect());
-      if (!rm || fill !== s.t) { s.t = fill; drawEdge(s, fill); }
     });
+    updateDock();
     updateTheme();
   }
-  // With motion allowed the page runs one animation loop (the edge waves even when nobody scrolls);
-  // with reduced motion it only redraws on scroll.
-  var running = false, looping = false, last = 0;
-  function loop(now) {
-    if (rm) { looping = false; return; }
-    T += last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
-    frame();
-    requestAnimationFrame(loop);
-  }
+  var running = false;
   function tick() { running = false; frame(); }
-  function request() {
-    if (!rm) { if (!looping) { looping = true; last = 0; requestAnimationFrame(loop); } return; }
-    if (!running) { running = true; requestAnimationFrame(tick); }
-  }
+  function request() { if (!running) { running = true; requestAnimationFrame(tick); } }
 
   /* ---------- navigation ---------- */
   function go(id) {
