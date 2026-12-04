@@ -1,8 +1,8 @@
 /* webshop.tech one-pager: continuously scrolling drawing sheets with parallax. No dependencies.
    Desktop ("board mode"): every section is a 1440-wide drawing board scaled to the window, and the
    page scrolls normally. Layers marked data-depth move slower or faster than the page, the drafting
-   grid moves at about half speed, and the pixel edge at the bottom of each section grows as the
-   section leaves. Only the protection section (#s3) pins briefly while the aliens are shot. */
+   grid moves at about half speed, and the pixel edge at the bottom of each section waves slowly all
+   the time and fills the section upward as it leaves. Only the protection section (#s3) pins briefly while the aliens are shot. */
 (function () {
   'use strict';
 
@@ -67,7 +67,7 @@
       pin: parseFloat(sec.dataset.pin || '0'), seed: i + 1,
       rv: $$('.rv[data-at]', sec),
       depth: $$('[data-depth]', sec).map(function (el) { return { el: el, k: parseFloat(el.dataset.depth) }; }),
-      p: -1, pe: -1, t: -1, ew: 0, eh: 0
+      p: -1, t: -1, ew: 0, eh: 0
     };
   });
   var byId = {}; slides.forEach(function (s) { byId[s.id] = s; });
@@ -99,7 +99,7 @@
       }
       var w = s.stage.clientWidth, h = s.stage.clientHeight;
       s.edge.width = Math.round(w * DPR); s.edge.height = Math.round(h * DPR);
-      s.ew = w; s.eh = h; s.p = -1; s.pe = -1; s.t = -1;
+      s.ew = w; s.eh = h; s.p = -1; s.t = -1;
     });
     sizeCanvases();
   }
@@ -119,28 +119,33 @@
     s.stage.style.backgroundPosition = '0 ' + (-r.top * 0.45).toFixed(1) + 'px';   // grid at about half speed
   }
 
-  /* ---------- pixel edge at the bottom of each section, in the next section's colour ---------- */
-  function drawEdge(s, t, p) {
+  /* ---------- pixel edge at the bottom of each section, in the next section's colour ----------
+     Height of every column = resting skyline + scroll fill + slow wave.
+     The wave runs all the time (time-driven), the fill follows scrolling: nothing while the section's
+     bottom is at the bottom of the window, all of its still-visible part as its bottom reaches the top. */
+  var T = 0;                                               // animation clock in seconds
+  function wave(s, i) {
+    return 1.5 * Math.sin(T * 0.8 + i * 0.32 + s.seed) + 0.9 * Math.sin(T * 0.47 - i * 0.17 + s.seed * 3) + 0.5 * Math.sin(T * 1.3 + i * 0.9);
+  }
+  function edgeFill(sr) {
+    if (rm) return 0;
+    var vis = clamp(sr.bottom, 0, H);
+    return vis * ease(clamp((H - sr.bottom) / H));
+  }
+  function drawEdge(s, fill) {
     var c = s.edge, ctx = c.getContext('2d');
     var w = s.ew, h = s.eh;
-    var px = boardMode ? Math.max(10, Math.round(24 * S)) : 14;
+    var px = boardMode ? Math.max(10, Math.round(24 * S)) : 16;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = COLORS[s.next];
-    var drift = motion ? p : 0;
-    var cols = Math.ceil(w / px);
+    var cols = Math.ceil(w / px), fc = fill / px;
     for (var i = 0; i < cols; i++) {
       var hc = 3 + Math.round(1.6 * Math.sin(i * 0.21 * (24 / px) + s.seed) + 1.2 * Math.sin(i * 0.55 * (24 / px) + s.seed * 2) + rnd(i, 1) * 1.4);
-      var hh = hc * px + t * h * (0.85 + 0.3 * rnd(i, 9));
-      hh = Math.ceil(hh / px) * px;
-      ctx.fillRect(i * px, h - hh, px + 0.6, hh + 1);
-      // loose pixels ahead of the edge rise faster than the page
-      var q = px / 2, z = px / 4;
-      if (rnd(i, 2) > 0.4) ctx.fillRect(i * px + Math.round(rnd(i, 3) * q), h - hh - q * 1.4 - drift * px * 1.6 * rnd(i, 6), q, q);
-      if (rnd(i, 4) > 0.7) ctx.fillRect(i * px + Math.round(rnd(i, 5) * px * 0.75), h - hh - px * 1.9 - drift * px * 3 * rnd(i, 7), z, z);
-      if (motion && rnd(i, 8) > 0.88) ctx.fillRect(i * px + Math.round(rnd(i, 10) * px * 0.5), h - hh - px * 2.6 - drift * px * 4.5 * rnd(i, 11), z, z);
+      var n = Math.max(1, Math.round(hc + fc + (rm ? 0 : wave(s, i))));
+      ctx.fillRect(i * px, h - n * px, px + 0.6, n * px + 1);
     }
-    if (s.tb) s.tb.style.opacity = String(1 - clamp((t - 0.04) / 0.12));
+    if (s.tb) s.tb.style.opacity = String(1 - clamp(fill / (h * 0.12)));
   }
 
   /* ---------- reveal helper ---------- */
@@ -445,7 +450,7 @@
         t = all[i].th;
         // the bottom band of a section is already drawn in the next section's colour
         var s = all[i].s;
-        if (s && boardMode && r.bottom - y < 110 * S + Math.max(0, s.t) * s.eh) t = s.next;
+        if (s && r.bottom - y < (boardMode ? 110 * S : 90) + Math.max(0, s.t)) t = s.next;
         break;
       }
     }
@@ -460,14 +465,25 @@
       var p = progress(r);
       parallax(s, r);
       if (p !== s.p) { s.p = p; updateSlide(s, p, r); }
-      var t = motion ? 0.12 * ease(clamp((p - 0.55) / 0.45)) : 0;
-      if (t !== s.t || (motion && p !== s.pe)) { s.t = t; s.pe = p; drawEdge(s, t, p); }
+      var fill = edgeFill(s.stage.getBoundingClientRect());
+      if (!rm || fill !== s.t) { s.t = fill; drawEdge(s, fill); }
     });
     updateTheme();
   }
-  var running = false;
+  // With motion allowed the page runs one animation loop (the edge waves even when nobody scrolls);
+  // with reduced motion it only redraws on scroll.
+  var running = false, looping = false, last = 0;
+  function loop(now) {
+    if (rm) { looping = false; return; }
+    T += last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    frame();
+    requestAnimationFrame(loop);
+  }
   function tick() { running = false; frame(); }
-  function request() { if (!running) { running = true; requestAnimationFrame(tick); } }
+  function request() {
+    if (!rm) { if (!looping) { looping = true; last = 0; requestAnimationFrame(loop); } return; }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
 
   /* ---------- navigation ---------- */
   function go(id) {
