@@ -60,9 +60,8 @@ html:not(.board-mode) .top{justify-content:flex-end}
 html:not(.board-mode) .logo{left:28px;transform:translateY(-50%)}
 .logo img{height:100%;width:auto;position:absolute;left:0;top:0;transition:opacity .35s}
 .logo{aspect-ratio:7200/1010}
-.lg-l{opacity:1}.lg-d{opacity:0}
-body[data-theme=paper] .lg-l{opacity:0}
-body[data-theme=paper] .lg-d{opacity:1}
+.lg-l,.lg-d,.lg-b{opacity:0}
+body[data-theme=ink] .lg-l,body[data-theme=paper] .lg-d,body[data-theme=blue] .lg-b{opacity:1}
 .langs b{font-weight:500}
 .langs a{opacity:.75}
 .menu-btn{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer}

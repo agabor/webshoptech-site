@@ -21,7 +21,7 @@ en/index.html         generated
 hu/index.html         generated
 assets/css/site.css   all styles
 assets/js/site.js     scroll engine, wireframe shop, dimension lines, aliens, counter
-assets/img/           logo.svg (for light sheets), logo-rev.svg (for blue/dark sheets)
+assets/img/           logo.svg (light sheets), logo-rev.svg (dark sheets), logo-blue.svg (blue sheets)
 assets/fonts/         Inter + IBM Plex Mono, self-hosted (OFL)
 src/template.html     page template
 src/i18n/en.json      English copy
