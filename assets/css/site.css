@@ -293,6 +293,8 @@ html.board-mode .foot{min-height:72vh;padding:120px 64px 40px;justify-content:ce
 html.board-mode .dock{position:absolute;left:0;top:0;width:100%;height:100%}
 html.board-mode .dock-in{position:sticky;top:0;height:100vh;overflow:hidden}
 html:not(.board-mode) .dock{position:sticky;top:var(--hh);height:0;overflow:visible}
+/* desktop: frames of the sections marked data-scroll stick while their text scrolls through */
+html.board-mode .slide[data-scroll] .stage{position:sticky;top:0;clip-path:inset(0 0 20px 0)}
 /* phones: room at the end so the pinned window leaves before the About section */
 html:not(.board-mode) .track{padding-bottom:var(--dh,300px)}
 html:not(.board-mode) .dock-in{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}

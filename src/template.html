@@ -60,7 +60,7 @@
 </div></div></div>
 
 <!-- HERO: the webshop builds up on load -->
-<section class="slide" id="hero" data-theme="blue" data-next="paper" data-bh="900">
+<section class="slide" id="hero" data-theme="blue" data-next="paper">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -74,18 +74,16 @@
 </section>
 
 <!-- 1 EXPERIENCE: client logos scroll in columns -->
-<section class="slide" id="s1" data-theme="paper" data-next="blue" data-bh="900">
+<section class="slide" id="s1" data-theme="paper" data-next="blue" data-scroll="1">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <h2 class="sr">{{s1.sr}}</h2>
-      <div class="txt1" aria-hidden="true">
-        <div class="blk"><p class="lab">01 / {{s1.label}}</p>
+      <div class="blk txt1" aria-hidden="true"><p class="lab">01 / {{s1.label}}</p>
         <p class="big"><b>20</b> <span>{{s1.yearsUnit}}</span></p>
         <p class="cap">{{s1.cap1}}</p></div>
-        <div class="blk"><p class="big big2"><b id="cy">{{calc.y}}</b> <span id="cyu" data-one="{{s1.yearUnit}}" data-many="{{s1.yearsUnit}}">{{calc.yu}}</span><br><b id="cd">{{calc.d}}</b> <span id="cdu" data-one="{{s1.dayUnit}}" data-many="{{s1.daysUnit}}">{{calc.du}}</span></p>
+      <div class="blk txt1" aria-hidden="true"><p class="big big2"><b id="cy">{{calc.y}}</b> <span id="cyu" data-one="{{s1.yearUnit}}" data-many="{{s1.yearsUnit}}">{{calc.yu}}</span><br><b id="cd">{{calc.d}}</b> <span id="cdu" data-one="{{s1.dayUnit}}" data-many="{{s1.daysUnit}}">{{calc.du}}</span></p>
         <p class="cap">{{s1.cap2}}</p></div>
-      </div>
       <ul class="clients" aria-label="{{s1.clientsSr}}">
         <li class="cl-label">{{s1.clients}}</li>
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/auchan.svg" alt="Auchan"></li>
@@ -102,31 +100,29 @@
 </section>
 
 <!-- 2 VERIFICATION: measured shop, income, testimonial -->
-<section class="slide" id="s2" data-theme="blue" data-next="ink" data-bh="1180">
+<section class="slide" id="s2" data-theme="blue" data-next="ink" data-scroll="1">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
-      <div class="txt2">
-        <div class="blk"><p class="lab">02 / {{s2.label}}</p>
+      <div class="blk txt2"><p class="lab">02 / {{s2.label}}</p>
         <h2 class="big">{{s2.h}}</h2>
         <p class="sub">{{s2.sub}}</p></div>
-        <div class="blk"><p class="lab lab2">{{s2.prod}}</p>
+      <div class="blk txt2"><p class="lab lab2">{{s2.prod}}</p>
         <p class="big big3"><span id="rev" data-final="{{s2.rev}}" aria-hidden="true">{{s2.rev}}</span><span class="sr">{{s2.rev}}</span></p>
         <p class="cap">{{s2.cap}}</p>
         <p class="note">{{s2.note}}</p></div>
-        <figure class="blk quote">
+      <figure class="blk txt2 quote">
           <p class="lab">{{s2.qLabel}}</p>
           <blockquote><p>{{s2.qText}}</p></blockquote>
           <figcaption><img src="https://webshop.tech/wp-content/uploads/2026/09/dani.webp" alt="" width="48" height="48" loading="lazy"><span><b>Grim Dániel</b><br>petchef.hu</span></figcaption>
         </figure>
-      </div>
     </div>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-02</span></div><div><span>{{tb.s2}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>
 
 <!-- 3 PROTECTION: short pin while the aliens are shot -->
-<section class="slide" id="s3" data-theme="ink" data-next="paper" data-bh="1100">
+<section class="slide" id="s3" data-theme="ink" data-next="paper" data-scroll="1">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -144,7 +140,7 @@
 </div><!-- /track -->
 
 <!-- 4 ABOUT -->
-<section class="slide" id="s4" data-theme="paper" data-next="blue" data-bh="900">
+<section class="slide" id="s4" data-theme="paper" data-next="blue" data-scroll="1">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -154,8 +150,8 @@
       </div>
       <div class="blk par"><p>{{s4.p1}}</p><p>{{s4.p2}}</p></div>
       <div class="lyr" data-depth="-0.14">
-        <figure class="blk photo"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="{{s4.alt}}" width="366" height="460"></figure>
-        <a class="blk role" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">{{s4.role}}</a>
+        <figure class="photo"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="{{s4.alt}}" width="366" height="460"></figure>
+        <a class="role" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">{{s4.role}}</a>
         <svg class="dims" id="dims4" viewBox="0 0 1440 900" aria-hidden="true"></svg>
       </div>
       <div class="blk btns"><a class="btn pri" href="#s5" data-go="s5">{{s4.btn1}}</a><a class="btn" href="#s5" data-go="s5">{{s4.btn2}}</a></div>
@@ -165,7 +161,7 @@
 </section>
 
 <!-- 5 CONTACT -->
-<section class="slide" id="s5" data-theme="blue" data-next="ink" data-bh="900">
+<section class="slide" id="s5" data-theme="blue" data-next="ink">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">

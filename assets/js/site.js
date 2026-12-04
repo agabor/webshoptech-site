@@ -1,11 +1,12 @@
 /* webshop.tech one-pager. No dependencies.
-   Desktop ("board mode"): every section is a 1440-wide drawing board scaled to the window and the
-   page scrolls normally. The whole page has one colour at a time, switching when a new section
-   reaches the middle of the window. Layers move at different speeds: the drafting grid ("paper")
-   at about a third of the scroll, the section frames with the scroll, and the text blocks a little
-   faster; each block slides in on its own as it reaches the lower part of the window. One webshop
-   window stays still while the first four sections pass: it builds up on load, shows the client
-   logos, gets measured, and is attacked by pixel aliens. On phones it sits pinned under the header. */
+   Desktop ("board mode"): every section is a frame the size of the window with a 1440-wide drawing
+   board scaled into it. The drafting grid ("paper") moves all the time at about a third of the
+   scroll. A frame scrolls in and, in the sections marked data-scroll, sticks while its text blocks
+   scroll through it one after another (in at the bottom, out at the top); then the frame scrolls on.
+   The whole page has one colour at a time. One webshop window stays still while the first four
+   sections pass: it builds up on load, shows the client logos, gets measured, and is attacked by
+   pixel aliens. Phones and "reduce motion" get a plain scrolling layout with the window pinned
+   under the header. */
 (function () {
   'use strict';
 
@@ -66,9 +67,8 @@
   var slides = $$('.slide').map(function (sec, i) {
     return {
       sec: sec, id: sec.id, stage: $('.stage', sec), tb: $('.tb', sec), board: $('.board', sec),
-      theme: sec.dataset.theme, next: sec.dataset.next, bh: parseFloat(sec.dataset.bh || '900'),
-      pin: parseFloat(sec.dataset.pin || '0'), seed: i + 1,
-      blks: $$('.blk', sec).map(function (el) { return { el: el, y: 0, h: 0 }; }),
+      theme: sec.dataset.theme, next: sec.dataset.next, scroll: !!sec.dataset.scroll, pinLen: 0, seed: i + 1,
+      blks: $$('.blk', sec).map(function (el) { return { el: el, h: 0, off: 0, st: 0 }; }),
       depth: $$('[data-depth]', sec).map(function (el) { return { el: el, k: parseFloat(el.dataset.depth) }; }),
       p: -1
     };
@@ -80,33 +80,29 @@
   function layout() {
     rm = rmQuery.matches;
     W = innerWidth; H = innerHeight;
-    boardMode = W >= 900 && H >= 480;
-    motion = boardMode && !rm;
+    boardMode = W >= 900 && H >= 480 && !rm;
+    motion = boardMode;
     S = boardMode ? clamp(Math.min(W / 1440, H / 900), 0.5, 1.6) : 1;
     doc.classList.toggle('board-mode', boardMode);
     doc.classList.toggle('pinned', motion);
     doc.classList.toggle('no-anim', rm);
     doc.style.setProperty('--s', S.toFixed(4));
     doc.style.setProperty('--m', clamp((W - 56) / 640, 0.3, 1).toFixed(4));
+    var T0 = 96 * S, B0 = H - 20, GAP = 0.3 * H;           // under the header .. frame bottom; space between blocks
     slides.forEach(function (s) {
-      if (boardMode) {
-        s.stage.style.height = Math.round(s.bh * S) + 'px';
-        s.board.style.height = s.bh + 'px';
-        s.sec.style.height = s.pin && motion ? Math.round(s.bh * S + s.pin * H) + 'px' : '';
-      } else {
-        s.stage.style.height = ''; s.board.style.height = ''; s.sec.style.height = '';
-      }
-      if (!motion) {
-        s.depth.forEach(function (d) { d.el.style.transform = ''; });
-
-      }
+      s.stage.style.height = boardMode ? H + 'px' : '';
+      if (!motion) s.depth.forEach(function (d) { d.el.style.transform = ''; });
       s.p = -1;
-      s.blks.forEach(function (b) {
-        b.el.style.transform = '';
-        var y = 0, el = b.el;
-        while (el && el !== s.board) { y += el.offsetTop; el = el.offsetParent; }
-        b.y = y; b.h = b.el.offsetHeight;
-      });
+      s.blks.forEach(function (b) { b.el.style.top = ''; b.h = b.el.offsetHeight; });
+      if (boardMode && s.scroll) {
+        // the frame sticks for as long as its column of blocks needs to pass from bottom to top
+        var acc = 0;
+        s.blks.forEach(function (b) { b.off = acc; acc += b.h * S + GAP; b.el.classList.add('in'); });
+        s.pinLen = Math.round(acc - GAP + (B0 - T0));
+        s.sec.style.height = (H + s.pinLen) + 'px';
+      } else {
+        s.pinLen = 0; s.sec.style.height = '';
+      }
     });
     layoutDock();
     sizeCanvases();
@@ -126,24 +122,20 @@
     s.depth.forEach(function (o) { o.el.style.transform = 'translate3d(0,' + (d * o.k).toFixed(1) + 'px,0)'; });
   }
 
-  /* ---------- reveal helper ---------- */
-  // a block slides in when its top reaches 86% of the window height; on desktop it also moves a
-  // little faster than its section (TEXT_SPEED), so text runs ahead of the frame
-  var TEXT_SPEED = 0.2;
+  /* ---------- text blocks ---------- */
+  // sections that do not stick: a block slides in when it reaches the lower part of the window
   function reveals(s) {
-    var top = motion ? s.stage.getBoundingClientRect().top : 0;
+    s.blks.forEach(function (b) { b.el.classList.toggle('in', rm || b.el.getBoundingClientRect().top < H * 0.86); });
+  }
+  // sticking sections: the blocks scroll through the frame one after another; returns 0..1 through the stick
+  function scrollBlocks(s, r) {
+    var u = clamp(-r.top, 0, s.pinLen);
+    var bt = s.board.getBoundingClientRect().top, B0 = H - 20;
     s.blks.forEach(function (b) {
-      var y;
-      if (boardMode) {
-        y = top + b.y * S;
-        if (motion) {
-          var d = (y + b.h * S / 2 - H / 2) / S;
-          b.el.style.transform = 'translate3d(0,' + (d * TEXT_SPEED).toFixed(1) + 'px,0)';
-          y += d * TEXT_SPEED * S;
-        }
-      } else y = b.el.getBoundingClientRect().top;
-      b.el.classList.toggle('in', rm || y < H * 0.86);
+      b.st = B0 + b.off - u;
+      b.el.style.top = ((b.st - bt) / S).toFixed(1) + 'px';
     });
+    return s.pinLen ? u / s.pinLen : 0;
   }
 
   /* ---------- dimension lines (SVG) ---------- */
@@ -299,8 +291,8 @@
       dboard.style.transform = ''; dockIn.style.height = ''; doc.style.removeProperty('--dh');
     } else {
       // phones: show the window area of the board (x 730..1390, y 100..650) across the screen width
-      dockScale = clamp((W - 24) / 660, 0.3, 1);
-      dboard.style.transform = 'translate(' + (12 - 730 * dockScale).toFixed(1) + 'px,' + (-100 * dockScale).toFixed(1) + 'px) scale(' + dockScale.toFixed(4) + ')';
+      dockScale = clamp(Math.min((W - 24) / 660, H * 0.42 / 550), 0.3, 1);
+      dboard.style.transform = 'translate(' + ((W - 660 * dockScale) / 2 - 730 * dockScale).toFixed(1) + 'px,' + (-100 * dockScale).toFixed(1) + 'px) scale(' + dockScale.toFixed(4) + ')';
       var dh = Math.round(550 * dockScale);
       dockIn.style.height = dh + 'px';
       doc.style.setProperty('--dh', dh + 'px');
@@ -409,6 +401,7 @@
   // pinned window lets go (the section's bottom reaches the bottom of the window)
   function alienProgress(s, r) {
     if (rm) return 1;
+    if (boardMode && s.scroll) return s.p;                  // the whole time the frame sticks
     return clamp((0.6 * H - r.top) / Math.max(1, r.height - 0.4 * H));
   }
 
@@ -429,10 +422,10 @@
   var dims2, dims4;
   var dsv = $('#dims2');
   if (dsv) dims2 = buildDims(dsv, [
-    { k: 'h', x1: 740, x2: 1380, y: 128, t: '1280 PX', ly: 104, from: 0.2, to: 0.32 },
-    { k: 'v', x: 1408, y1: 150, y2: 610, t: '800 PX', lx: 1426, from: 0.25, to: 0.38 },
-    { k: 'v', x: 716, y1: 246, y2: 357, t: dsv.dataset.hero, lx: 696, from: 0.3, to: 0.42 },
-    { k: 'h', x1: 966, x2: 1156, y: 640, t: dsv.dataset.card, ly: 654, from: 0.35, to: 0.48, ext: [966, 1156], extFrom: 480 }
+    { k: 'h', x1: 740, x2: 1380, y: 128, t: '1280 PX', ly: 104, from: 0.03, to: 0.15 },
+    { k: 'v', x: 1408, y1: 150, y2: 610, t: '800 PX', lx: 1426, from: 0.1, to: 0.22 },
+    { k: 'v', x: 716, y1: 246, y2: 357, t: dsv.dataset.hero, lx: 696, from: 0.17, to: 0.29 },
+    { k: 'h', x1: 966, x2: 1156, y: 640, t: dsv.dataset.card, ly: 654, from: 0.24, to: 0.36, ext: [966, 1156], extFrom: 480 }
   ]);
   var d4 = $('#dims4');
   if (d4) dims4 = buildDims(d4, [
@@ -448,9 +441,11 @@
       case 's1': updateCols(p); break;
       case 's2':
         dims2 && updateDims(dims2, p);
-        if (revEl) revEl.textContent = p >= 0.42 ? revEl.dataset.final : fmtRev(16236972 * ease(clamp((p - 0.12) / 0.3)));
+        // the income counts up while its block rises through the lower part of the frame
+        var rb = s.blks[1], k = boardMode && rb ? clamp((H * 0.95 - rb.st) / (H * 0.4)) : clamp((p - 0.12) / 0.3);
+        if (revEl) revEl.textContent = k >= 1 ? revEl.dataset.final : fmtRev(16236972 * ease(k));
         break;
-      case 's3': drawAliens(alienProgress(s, r)); break;
+      case 's3': s.p = p; drawAliens(alienProgress(s, r)); break;
       case 's4': dims4 && updateDims(dims4, p); break;
       case 's5':
         sqs.forEach(function (q) { q.style.opacity = p >= parseFloat(q.dataset.at) ? q.dataset.o : 0; });
@@ -482,9 +477,10 @@
     slides.forEach(function (s) {
       var r = s.sec.getBoundingClientRect();
       if (r.bottom < -50 || r.top > H + 50) return;       // off screen
-      var p = progress(r);
+      var p;
+      if (boardMode && s.scroll) p = scrollBlocks(s, r);
+      else { p = progress(r); reveals(s); }
       parallax(s, r);
-      reveals(s);
       if (p !== s.p) { s.p = p; updateSlide(s, p, r); }
     });
     updateDock();
@@ -498,6 +494,7 @@
   function go(id) {
     var s = byId[id]; if (!s) return;
     var top = id === 'hero' ? 0 : s.sec.getBoundingClientRect().top + window.scrollY;
+    if (boardMode && s.scroll) top += Math.round(H * 0.45);   // so the first block is already in the frame
     window.scrollTo({ top: top, behavior: rm ? 'auto' : 'smooth' });
   }
   var menu = $('#menu'), mbtn = $('.menu-btn');

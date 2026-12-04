@@ -1,6 +1,6 @@
 # webshop.tech: one-pager
 
-Static, dependency-free one-pager in English and Hungarian. Continuously scrolling "architect" style: the page has one colour at a time (switching per section), the drafting grid scrolls slowly, section frames scroll normally and text blocks slide in one by one, a little faster. One webshop window stays still while the first four sections scroll past it. The window builds up on load, shows the client logos, gets measured and is attacked by pixel aliens.
+Static, dependency-free one-pager in English and Hungarian. "Architect" style: the drafting grid ("paper") moves all the time; each section is a frame that scrolls in, sticks while its text blocks scroll through it one after another, then scrolls on; the page has one colour at a time. One webshop window stays still while the first four sections scroll past it. The window builds up on load, shows the client logos, gets measured and is attacked by pixel aliens.
 
 | Slide | Sheet | Content |
 |---|---|---|
@@ -48,6 +48,6 @@ Rebuild when you change copy or the template; that also refreshes the initial va
 - Pages are canonical at `https://webshop.tech/en/` and `/hu/` (see `<link rel="canonical">` and `hreflang` in `src/template.html`). Change them if the site is served from another address.
 - The client logos, the portrait and the favicon are loaded from `webshop.tech/wp-content/uploads/...`, as on the previous site. Copy them into `assets/img/` if that WordPress site goes away.
 - No cookies, no analytics, no third-party requests except those images.
-- Users with "reduce motion" get the finished state of every section without parallax or animation (the window still stays in place).
+- Phones and users with "reduce motion" get a plain scrolling layout (no sticking frames), with the webshop window pinned under the header.
 - The e-mail address is assembled in the browser (not present as plain text in the HTML); `noscript` shows `gabor [at] webshop.tech`.
 - Removed with the old site: contact page and form, the Cloudflare Worker, the E2E page, the calendar booking button.
