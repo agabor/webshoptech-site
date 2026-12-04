@@ -13,7 +13,8 @@
 <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body data-theme="blue">
+<body data-theme="blue" class="th-blue">
+<div class="bgl" aria-hidden="true"></div>
 
 <header class="top">
   <nav class="top-l">
@@ -46,7 +47,7 @@
 
 <div class="track" id="track">
 <!-- The webshop window: pinned while hero..s3 scroll past it; its content follows the section in view -->
-<div class="dock" id="dock" data-ph="hero" aria-hidden="true"><div class="dock-in th-blue" id="dockin"><div class="dboard" id="dboard">
+<div class="dock" id="dock" data-ph="hero" aria-hidden="true"><div class="dock-in" id="dockin"><div class="dboard" id="dboard">
   <div class="art shop shop-a" id="shop1"></div>
   <div class="ph p-hero legend"><span>1 {{s1.lgNav}} &nbsp; 2 {{s1.lgHero}} &nbsp; 3 {{s1.lgGrid}}</span><span class="acc">{{s1.build}} <b id="build">0%</b></span></div>
   <p class="ph p-s1 lab dlab">{{s1.clientsTitle}}</p>
@@ -59,31 +60,31 @@
 </div></div></div>
 
 <!-- HERO: the webshop builds up on load -->
-<section class="slide th-blue" id="hero" data-theme="blue" data-next="paper" data-bh="900">
+<section class="slide" id="hero" data-theme="blue" data-next="paper" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
-      <p class="lab hero-lab">00 / {{hero.label}}</p>
-      <h1 class="hero-h"><span class="l1">{{hero.l1}}</span><span class="l2">{{hero.l2}}</span></h1>
-      <p class="hero-sub">{{hero.sub}}</p>
-      <div class="cue" aria-hidden="true">{{hero.scroll}}<i></i></div>
+      <p class="blk lab hero-lab">00 / {{hero.label}}</p>
+      <h1 class="blk hero-h"><span class="l1">{{hero.l1}}</span><span class="l2">{{hero.l2}}</span></h1>
+      <p class="blk hero-sub">{{hero.sub}}</p>
+      <div class="blk cue" aria-hidden="true">{{hero.scroll}}<i></i></div>
     </div>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-00</span></div><div><span>{{tb.hero}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>
 
 <!-- 1 EXPERIENCE: client logos scroll in columns -->
-<section class="slide th-paper" id="s1" data-theme="paper" data-next="blue" data-bh="900">
+<section class="slide" id="s1" data-theme="paper" data-next="blue" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <h2 class="sr">{{s1.sr}}</h2>
       <div class="txt1" aria-hidden="true">
-        <p class="lab">01 / {{s1.label}}</p>
+        <div class="blk"><p class="lab">01 / {{s1.label}}</p>
         <p class="big"><b>20</b> <span>{{s1.yearsUnit}}</span></p>
-        <p class="cap">{{s1.cap1}}</p>
-        <p class="big big2"><b id="cy">{{calc.y}}</b> <span id="cyu" data-one="{{s1.yearUnit}}" data-many="{{s1.yearsUnit}}">{{calc.yu}}</span><br><b id="cd">{{calc.d}}</b> <span id="cdu" data-one="{{s1.dayUnit}}" data-many="{{s1.daysUnit}}">{{calc.du}}</span></p>
-        <p class="cap">{{s1.cap2}}</p>
+        <p class="cap">{{s1.cap1}}</p></div>
+        <div class="blk"><p class="big big2"><b id="cy">{{calc.y}}</b> <span id="cyu" data-one="{{s1.yearUnit}}" data-many="{{s1.yearsUnit}}">{{calc.yu}}</span><br><b id="cd">{{calc.d}}</b> <span id="cdu" data-one="{{s1.dayUnit}}" data-many="{{s1.daysUnit}}">{{calc.du}}</span></p>
+        <p class="cap">{{s1.cap2}}</p></div>
       </div>
       <ul class="clients" aria-label="{{s1.clientsSr}}">
         <li class="cl-label">{{s1.clients}}</li>
@@ -101,19 +102,19 @@
 </section>
 
 <!-- 2 VERIFICATION: measured shop, income, testimonial -->
-<section class="slide th-blue" id="s2" data-theme="blue" data-next="ink" data-bh="1180">
+<section class="slide" id="s2" data-theme="blue" data-next="ink" data-bh="1180">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <div class="txt2">
-        <p class="lab">02 / {{s2.label}}</p>
+        <div class="blk"><p class="lab">02 / {{s2.label}}</p>
         <h2 class="big">{{s2.h}}</h2>
-        <p class="sub">{{s2.sub}}</p>
-        <p class="lab lab2">{{s2.prod}}</p>
+        <p class="sub">{{s2.sub}}</p></div>
+        <div class="blk"><p class="lab lab2">{{s2.prod}}</p>
         <p class="big big3"><span id="rev" data-final="{{s2.rev}}" aria-hidden="true">{{s2.rev}}</span><span class="sr">{{s2.rev}}</span></p>
         <p class="cap">{{s2.cap}}</p>
-        <p class="note">{{s2.note}}</p>
-        <figure class="quote">
+        <p class="note">{{s2.note}}</p></div>
+        <figure class="blk quote">
           <p class="lab">{{s2.qLabel}}</p>
           <blockquote><p>{{s2.qText}}</p></blockquote>
           <figcaption><img src="https://webshop.tech/wp-content/uploads/2026/09/dani.webp" alt="" width="48" height="48" loading="lazy"><span><b>Grim Dániel</b><br>petchef.hu</span></figcaption>
@@ -125,15 +126,15 @@
 </section>
 
 <!-- 3 PROTECTION: short pin while the aliens are shot -->
-<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-bh="1100">
+<section class="slide" id="s3" data-theme="ink" data-next="paper" data-bh="1100">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
-      <div class="txt3">
+      <div class="blk txt3">
         <p class="lab">03 / {{s3.label}}</p>
         <h2 class="big">{{s3.h}}</h2>
       </div>
-      <div class="log" aria-hidden="true"><p class="lab">{{s3.log}}</p><div id="logl"></div></div>
+      <div class="blk log" aria-hidden="true"><p class="lab">{{s3.log}}</p><div id="logl"></div></div>
       <div id="s3data" hidden data-types='{{json:s3.types}}' data-up='{{json:s3.typesUp}}' data-blocked="{{s3.blocked}}" data-analysing="{{s3.analysing}}"></div>
     </div>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-03</span></div><div><span>{{tb.s3}}</span><span>{{tb.scale}}</span></div></div>
@@ -143,36 +144,36 @@
 </div><!-- /track -->
 
 <!-- 4 ABOUT -->
-<section class="slide th-paper" id="s4" data-theme="paper" data-next="blue" data-bh="900">
+<section class="slide" id="s4" data-theme="paper" data-next="blue" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
-      <div class="txt4">
+      <div class="blk txt4">
         <p class="lab">04 / {{s4.label}}</p>
-        <h2 class="big"><span class="ln rv" data-at=".02">{{s4.h1}}</span><span class="ln rv" data-at=".08">{{s4.h2}}</span><span class="ln rv" data-at=".14">{{s4.h3}}</span><span class="ln rv" data-at=".2">{{s4.h4}}</span></h2>
+        <h2 class="big"><span class="ln">{{s4.h1}}</span><span class="ln">{{s4.h2}}</span><span class="ln">{{s4.h3}}</span><span class="ln">{{s4.h4}}</span></h2>
       </div>
-      <div class="par rv" data-at=".2"><p>{{s4.p1}}</p><p>{{s4.p2}}</p></div>
+      <div class="blk par"><p>{{s4.p1}}</p><p>{{s4.p2}}</p></div>
       <div class="lyr" data-depth="-0.14">
-        <figure class="photo rv" data-at=".1"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="{{s4.alt}}" width="366" height="460"></figure>
-        <a class="role rv" data-at=".3" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">{{s4.role}}</a>
+        <figure class="blk photo"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="{{s4.alt}}" width="366" height="460"></figure>
+        <a class="blk role" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">{{s4.role}}</a>
         <svg class="dims" id="dims4" viewBox="0 0 1440 900" aria-hidden="true"></svg>
       </div>
-      <div class="btns rv" data-at=".35"><a class="btn pri" href="#s5" data-go="s5">{{s4.btn1}}</a><a class="btn" href="#s5" data-go="s5">{{s4.btn2}}</a></div>
+      <div class="blk btns"><a class="btn pri" href="#s5" data-go="s5">{{s4.btn1}}</a><a class="btn" href="#s5" data-go="s5">{{s4.btn2}}</a></div>
     </div>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-04</span></div><div><span>{{tb.s4}}</span><span>{{tb.scale}}</span></div></div>
   </div>
 </section>
 
 <!-- 5 CONTACT -->
-<section class="slide th-blue" id="s5" data-theme="blue" data-next="ink" data-bh="900">
+<section class="slide" id="s5" data-theme="blue" data-next="ink" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
-      <p class="lab lab5">05 / {{s5.label}}</p>
-      <h2 class="huge rv" data-at=".02">{{s5.h}}</h2>
-      <a class="mail rv" data-at=".15" id="mail" data-u="gabor" data-d="webshop.tech" href="#" aria-label="{{s5.mailSr}} gabor@webshop.tech"><noscript>{{s5.noscript}}</noscript></a>
+      <p class="blk lab lab5">05 / {{s5.label}}</p>
+      <h2 class="blk huge">{{s5.h}}</h2>
+      <a class="blk mail" id="mail" data-u="gabor" data-d="webshop.tech" href="#" aria-label="{{s5.mailSr}} gabor@webshop.tech"><noscript>{{s5.noscript}}</noscript></a>
       <div class="pxs" id="pxs" data-depth="0.22" aria-hidden="true"></div>
-      <div class="row5 rv" data-at=".25"><button class="btn" type="button" id="copy" data-done="{{s5.copied}}">{{s5.copy}}</button><span class="nof">{{s5.nof}}</span></div>
+      <div class="blk row5"><button class="btn" type="button" id="copy" data-done="{{s5.copied}}">{{s5.copy}}</button><span class="nof">{{s5.nof}}</span></div>
     </div>
     <div class="tb"><div><span>{{tb.project}}</span><span>{{tb.sheet}} A-05</span></div><div><span>{{tb.s5}}</span><span>{{tb.scale}}</span></div></div>
   </div>
@@ -180,7 +181,7 @@
 
 </main>
 
-<footer class="foot th-ink" id="footer" data-theme="ink">
+<footer class="foot" id="footer" data-theme="ink">
   <div class="frame"></div>
   <div class="foot-in">
     <img class="foot-logo" src="../assets/img/logo-rev.svg" alt="webshop.tech" loading="lazy">

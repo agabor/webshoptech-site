@@ -36,12 +36,18 @@ img{display:block}
   --hatch:repeating-linear-gradient(45deg,#7caad3 0 1px,transparent 1px 7px);--sl:#191919;--sd:#7caad3;--bgf:#f7f9fb}
 .th-ink{--bg:#191919;--fg:#fff;--ln:rgba(255,255,255,.55);--gr:rgba(255,255,255,.06);--mj:rgba(255,255,255,.13);--acc:#7caad3;--cell:#fff;
   --hatch:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0 1px,transparent 1px 7px);--sl:#fff;--sd:#7caad3;--bgf:#191919}
-.th-blue,.th-paper,.th-ink{
-  background-color:var(--bg);color:var(--fg);
+/* one page colour at a time: the theme sits on <body> and every section uses it */
+body.th-blue,body.th-paper,body.th-ink{background-color:var(--bg);color:var(--fg);transition:background-color .45s ease,color .45s ease}
+/* the "paper": drafting grid on a fixed layer, moved by the script at about a third of the scroll speed */
+.bgl{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;
   background-image:linear-gradient(var(--mj) 1px,transparent 1px),linear-gradient(90deg,var(--mj) 1px,transparent 1px),linear-gradient(var(--gr) 1px,transparent 1px),linear-gradient(90deg,var(--gr) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
-}
-.th-blue .stage,.th-paper .stage,.th-ink .stage{background:inherit}
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+main,.foot{position:relative;z-index:1}
+/* text blocks slide in one by one (class "in" set by the script) */
+.blk{opacity:0;translate:0 56px;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
+.blk.in{opacity:1;translate:0 0}
+#hero .blk:nth-child(2){transition-delay:.12s}#hero .blk:nth-child(3){transition-delay:.24s}#hero .blk:nth-child(4){transition-delay:.36s}
+html.no-anim .blk{opacity:1;translate:none;transition:none}
 
 /* ---- header ---- */
 body[data-theme=blue]{--hfg:#fff;--hln:rgba(255,255,255,.55);--hbg:#005bab}
@@ -97,7 +103,7 @@ html:not(.board-mode) .board{display:flex;flex-direction:column;gap:28px;padding
 /* ---- type ---- */
 .lab{font:500 14px/1.2 var(--mono);letter-spacing:.14em;color:var(--acc)}
 .big{font-weight:200;font-size:100px;line-height:1;letter-spacing:-.01em;margin:0}
-.big b{font-weight:200;color:var(--blue)}
+.big b{font-weight:200;color:var(--acc)}
 .cap{font-weight:300;font-size:26px;line-height:1.3;margin-top:6px}
 .acc{color:var(--acc)}
 html:not(.board-mode) .big{font-size:clamp(52px,16vw,100px)}
@@ -149,7 +155,7 @@ html:not(.board-mode) .cols,html:not(.board-mode) .cols-lab{display:none}
 .lc{position:relative;height:120px;flex:none;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;background:var(--bg)}
 .lc::before,.lc::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--lb)}
 .lc::before{left:-5px;top:-5px}.lc::after{right:-5px;bottom:-5px}
-.lc span{position:absolute;left:8px;top:6px;font:400 10px var(--mono);letter-spacing:.1em;color:var(--blue)}
+.lc span{position:absolute;left:8px;top:6px;font:400 10px var(--mono);letter-spacing:.1em;color:var(--acc)}
 .lc img{max-width:130px;max-height:44px;width:auto;height:auto;filter:grayscale(1) contrast(1.1)}
 .clients li{padding:0 28px;border-left:1px solid var(--lb);display:flex;align-items:center;min-height:56px}
 .clients .cl-label{border:0;padding-left:0;font:500 12px var(--mono);letter-spacing:.14em}
@@ -173,7 +179,7 @@ html:not(.board-mode) .art{zoom:var(--m,1);align-self:flex-start}
 .part.rnb.on{border-left:0}
 .cell{position:absolute;background:var(--cell);opacity:0;transition:opacity .25s}
 .cell.on{opacity:1}
-.num{position:absolute;width:22px;height:22px;border:1px solid var(--sl);border-radius:50%;background:var(--bgf);color:var(--blue);
+.num{position:absolute;width:22px;height:22px;border:1px solid var(--sl);border-radius:50%;background:var(--bgf);color:var(--acc);
   font:500 12px var(--mono);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
 .num.on{opacity:1}
 
@@ -207,7 +213,7 @@ html:not(.board-mode) .tag{display:none}
 
 /* ---- slide 3 ---- */
 html.board-mode .txt3{left:64px;top:120px;width:560px}
-.txt3 .big{font-size:80px;margin-top:18px;font-weight:200;color:#fff}
+.txt3 .big{font-size:80px;margin-top:18px;font-weight:200}
 html.hu-lang .txt3 .big{font-size:58px;line-height:1.05}
 .log{font:400 14px/26px var(--mono)}
 html.board-mode .log{left:64px;top:520px;width:560px}
@@ -228,7 +234,7 @@ html:not(.board-mode) .mini{display:none}
 
 /* ---- slide 4 ---- */
 html.board-mode .txt4{left:64px;top:120px}
-.txt4 .big{font-size:130px;color:var(--blue);letter-spacing:-.02em;margin-top:18px}
+.txt4 .big{font-size:130px;color:var(--acc);letter-spacing:-.02em;margin-top:18px}
 .txt4 .ln{display:block;min-height:1em}
 html.hu-lang .txt4 .big{font-size:96px}
 html:not(.board-mode) .txt4 .big{font-size:clamp(48px,15vw,96px)}
@@ -249,7 +255,7 @@ html.board-mode .lab5{left:64px;top:100px}
 .huge{font-weight:200;font-size:250px;line-height:1;letter-spacing:-.03em}
 html.board-mode .huge{left:56px;top:140px}
 html:not(.board-mode) .huge{font-size:clamp(64px,22vw,200px)}
-.mail{display:inline-flex;align-items:center;height:90px;padding:0 40px;background:#fff;color:var(--blue);font-size:40px;font-weight:400;width:max-content;max-width:100%}
+.mail{display:inline-flex;align-items:center;height:90px;padding:0 40px;background:var(--fg);color:var(--bg);font-size:40px;font-weight:400;width:max-content;max-width:100%}
 .mail:hover{text-decoration:none;background:var(--lb);color:var(--ink)}
 html.board-mode .mail{left:64px;top:440px}
 html:not(.board-mode) .mail{font-size:clamp(18px,6vw,34px);height:72px;padding:0 22px}
@@ -259,7 +265,7 @@ html:not(.board-mode) .pxs{display:none}
 .row5{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
 html.board-mode .row5{left:64px;top:560px}
 .nof{font-weight:300;font-size:20px}
-.sq{position:absolute;border:1px solid #fff;transition:opacity .3s}
+.sq{position:absolute;border:1px solid var(--fg);transition:opacity .3s}
 
 /* ---- footer ---- */
 .foot{position:relative;padding:60px 64px 40px;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;gap:48px}
@@ -286,10 +292,11 @@ html.board-mode .foot{min-height:72vh;padding:120px 64px 40px;justify-content:ce
 .dock{z-index:20;pointer-events:none}
 html.board-mode .dock{position:absolute;left:0;top:0;width:100%;height:100%}
 html.board-mode .dock-in{position:sticky;top:0;height:100vh;overflow:hidden}
-.dock-in.th-blue,.dock-in.th-paper,.dock-in.th-ink{background:none;transition:color .3s}
 html:not(.board-mode) .dock{position:sticky;top:var(--hh);height:0;overflow:visible}
+/* phones: room at the end so the pinned window leaves before the About section */
+html:not(.board-mode) .track{padding-bottom:var(--dh,300px)}
 html:not(.board-mode) .dock-in{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
-html:not(.board-mode) .dock-in.th-blue,html:not(.board-mode) .dock-in.th-paper,html:not(.board-mode) .dock-in.th-ink{background:var(--bg)}
+html:not(.board-mode) .dock-in{background:var(--bg);transition:background-color .45s ease}
 html:not(.board-mode) .track>.slide:first-of-type .board{padding-top:calc(var(--hh) + var(--dh,300px) + 28px)}
 html:not(.board-mode) .track>.slide .board{padding-top:calc(var(--hh) + var(--dh,300px) + 28px)}
 .dboard{position:absolute;width:1440px;height:900px}

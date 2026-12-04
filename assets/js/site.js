@@ -1,9 +1,11 @@
-/* webshop.tech one-pager: continuously scrolling drawing sheets. No dependencies.
+/* webshop.tech one-pager. No dependencies.
    Desktop ("board mode"): every section is a 1440-wide drawing board scaled to the window and the
-   page scrolls normally; layers marked data-depth move against the text and the drafting grid moves
-   at about half speed. One webshop window stays pinned while the first four sections (hero ..
-   protection) scroll past it; it builds up on load, shows the client logos, gets measured, and is
-   attacked by pixel aliens. On phones the window sits pinned under the header. */
+   page scrolls normally. The whole page has one colour at a time, switching when a new section
+   reaches the middle of the window. Layers move at different speeds: the drafting grid ("paper")
+   at about a third of the scroll, the section frames with the scroll, and the text blocks a little
+   faster; each block slides in on its own as it reaches the lower part of the window. One webshop
+   window stays still while the first four sections pass: it builds up on load, shows the client
+   logos, gets measured, and is attacked by pixel aliens. On phones it sits pinned under the header. */
 (function () {
   'use strict';
 
@@ -66,7 +68,7 @@
       sec: sec, id: sec.id, stage: $('.stage', sec), tb: $('.tb', sec), board: $('.board', sec),
       theme: sec.dataset.theme, next: sec.dataset.next, bh: parseFloat(sec.dataset.bh || '900'),
       pin: parseFloat(sec.dataset.pin || '0'), seed: i + 1,
-      rv: $$('.rv[data-at]', sec),
+      blks: $$('.blk', sec).map(function (el) { return { el: el, y: 0, h: 0 }; }),
       depth: $$('[data-depth]', sec).map(function (el) { return { el: el, k: parseFloat(el.dataset.depth) }; }),
       p: -1
     };
@@ -96,9 +98,15 @@
       }
       if (!motion) {
         s.depth.forEach(function (d) { d.el.style.transform = ''; });
-        s.stage.style.backgroundPosition = '';
+
       }
       s.p = -1;
+      s.blks.forEach(function (b) {
+        b.el.style.transform = '';
+        var y = 0, el = b.el;
+        while (el && el !== s.board) { y += el.offsetTop; el = el.offsetParent; }
+        b.y = y; b.h = b.el.offsetHeight;
+      });
     });
     layoutDock();
     sizeCanvases();
@@ -116,12 +124,26 @@
     var sr = s.stage.getBoundingClientRect();
     var d = (sr.top + sr.height / 2 - H / 2) / S;            // board px from the window centre
     s.depth.forEach(function (o) { o.el.style.transform = 'translate3d(0,' + (d * o.k).toFixed(1) + 'px,0)'; });
-    s.stage.style.backgroundPosition = '0 ' + (-r.top * 0.45).toFixed(1) + 'px';   // grid at about half speed
   }
 
   /* ---------- reveal helper ---------- */
-  function reveals(s, p) {
-    s.rv.forEach(function (el) { el.classList.toggle('in', rm || p >= 0.1 + parseFloat(el.dataset.at) * 0.5); });
+  // a block slides in when its top reaches 86% of the window height; on desktop it also moves a
+  // little faster than its section (TEXT_SPEED), so text runs ahead of the frame
+  var TEXT_SPEED = 0.2;
+  function reveals(s) {
+    var top = motion ? s.stage.getBoundingClientRect().top : 0;
+    s.blks.forEach(function (b) {
+      var y;
+      if (boardMode) {
+        y = top + b.y * S;
+        if (motion) {
+          var d = (y + b.h * S / 2 - H / 2) / S;
+          b.el.style.transform = 'translate3d(0,' + (d * TEXT_SPEED).toFixed(1) + 'px,0)';
+          y += d * TEXT_SPEED * S;
+        }
+      } else y = b.el.getBoundingClientRect().top;
+      b.el.classList.toggle('in', rm || y < H * 0.86);
+    });
   }
 
   /* ---------- dimension lines (SVG) ---------- */
@@ -269,7 +291,7 @@
   }
 
   /* ---------- pinned webshop window ---------- */
-  var dock = $('#dock'), dockIn = $('#dockin'), dboard = $('#dboard'), dockScale = 1, dockTheme = 'blue';
+  var dock = $('#dock'), dockIn = $('#dockin'), dboard = $('#dboard'), dockScale = 1;
   var DOCK_IDS = ['hero', 's1', 's2', 's3'];
   function layoutDock() {
     if (!dock) return;
@@ -287,13 +309,12 @@
   function updateDock() {
     if (!dock) return;
     var y = boardMode ? H * 0.55 : dockIn.getBoundingClientRect().bottom + 40;
-    var ph = 'hero', th = 'blue';
+    var ph = 'hero';
     DOCK_IDS.forEach(function (id) {
       var s = byId[id]; if (!s) return;
-      if (s.sec.getBoundingClientRect().top <= y) { ph = id; th = s.theme; }
+      if (s.sec.getBoundingClientRect().top <= y) ph = id;
     });
     if (ph !== dock.dataset.ph) { dock.dataset.ph = ph; if (ph !== 'hero') finishBuild(); }
-    if (th !== dockTheme) { dockTheme = th; dockIn.className = 'dock-in th-' + th; }
   }
 
   /* ---------- section 3: pixel aliens ---------- */
@@ -423,7 +444,6 @@
   function fmtRev(v) { var s = nf.format(Math.round(v)); return lang === 'hu' ? s.replace(/\s/g, ' ') + ' €' : '€' + s; }
 
   function updateSlide(s, p, r) {
-    reveals(s, p);
     switch (s.id) {
       case 's1': updateCols(p); break;
       case 's2':
@@ -440,8 +460,9 @@
 
   /* ---------- header colour follows the section under it ---------- */
   var theme = '';
+  function setTheme(t) { theme = t; document.body.dataset.theme = t; document.body.className = 'th-' + t; }
   function updateTheme() {
-    var y = Math.min(48, H / 2), t = 'blue';
+    var y = H * 0.5, t = 'blue';
     var all = slides.map(function (s) { return { el: s.stage, th: s.theme, s: s }; });
     if (footer) all.push({ el: footer, th: 'ink' });
     for (var i = 0; i < all.length; i++) {
@@ -451,16 +472,19 @@
         break;
       }
     }
-    if (t !== theme) { theme = t; document.body.dataset.theme = t; }
+    if (t !== theme) setTheme(t);
   }
 
   /* ---------- frame ---------- */
+  var bgl = $('.bgl');
   function frame() {
+    if (bgl) bgl.style.backgroundPosition = motion ? '0 ' + (-window.scrollY * 0.3).toFixed(1) + 'px' : '';
     slides.forEach(function (s) {
       var r = s.sec.getBoundingClientRect();
       if (r.bottom < -50 || r.top > H + 50) return;       // off screen
       var p = progress(r);
       parallax(s, r);
+      reveals(s);
       if (p !== s.p) { s.p = p; updateSlide(s, p, r); }
     });
     updateDock();
@@ -482,7 +506,7 @@
     mbtn.setAttribute('aria-expanded', String(open));
     mbtn.textContent = open ? mbtn.dataset.close : mbtn.dataset.open;
     document.body.style.overflow = open ? 'hidden' : '';
-    if (open) { document.body.dataset.theme = 'blue'; $('a', menu).focus(); } else { theme = ''; request(); }
+    if (open) { setTheme('blue'); $('a', menu).focus(); } else { theme = ''; request(); }
   }
   mbtn.addEventListener('click', function () { setMenu(menu.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); mbtn.focus(); } });
@@ -500,6 +524,6 @@
   if (rmQuery.addEventListener) rmQuery.addEventListener('change', function () { layout(); request(); });
   layout();
   runBuild();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { slides.forEach(function (s) { s.p = -1; }); request(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); request(); });
   request();
 })();

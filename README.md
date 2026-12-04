@@ -1,6 +1,6 @@
 # webshop.tech: one-pager
 
-Static, dependency-free one-pager in English and Hungarian. Continuously scrolling "architect" style with parallax: each section is a drawing sheet, and one webshop window stays pinned while the first four sections scroll past it. The window builds up on load, shows the client logos, gets measured and is attacked by pixel aliens.
+Static, dependency-free one-pager in English and Hungarian. Continuously scrolling "architect" style: the page has one colour at a time (switching per section), the drafting grid scrolls slowly, section frames scroll normally and text blocks slide in one by one, a little faster. One webshop window stays still while the first four sections scroll past it. The window builds up on load, shows the client logos, gets measured and is attacked by pixel aliens.
 
 | Slide | Sheet | Content |
 |---|---|---|
