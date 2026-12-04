@@ -44,23 +44,27 @@
 
 <main>
 
-<!-- HERO -->
-<section class="slide th-blue" id="hero" data-theme="blue" data-next="paper" data-len="1.4">
+<!-- HERO: the webshop builds up on load -->
+<section class="slide th-blue" id="hero" data-theme="blue" data-next="paper" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <p class="lab hero-lab">00 / A TECHNOLÓGIA LÁTHATATLAN</p>
-      <h1 class="hero-h"><span class="l1">Technológia,</span><span class="l2" id="invis">láthatatlanul.<canvas id="melt" aria-hidden="true"></canvas></span></h1>
+      <h1 class="hero-h"><span class="l1">Technológia,</span><span class="l2">láthatatlanul.</span></h1>
       <p class="hero-sub">End-to-end tesztelés és védelem webáruházaknak, 20 év szoftveripari tapasztalattal.</p>
       <div class="cue" aria-hidden="true">GÖRGESS<i></i></div>
+      <div class="lyr" data-depth="-0.14">
+        <div class="art shop shop-a" id="shop1" aria-hidden="true"></div>
+        <div class="legend" aria-hidden="true"><span>1 NAV &nbsp; 2 HERO &nbsp; 3 TERMÉKRÁCS</span><span class="acc">KÉSZ <b id="build">0%</b></span></div>
+      </div>
     </div>
     <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>LAP A-00</span></div><div><span>NYITÓ</span><span>M 1:1</span></div></div>
   </div>
 </section>
 
-<!-- 1 BUILDING -->
-<section class="slide th-paper" id="s1" data-theme="paper" data-next="blue" data-len="2.4">
+<!-- 1 EXPERIENCE: client logos scroll in columns -->
+<section class="slide th-paper" id="s1" data-theme="paper" data-next="blue" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -72,9 +76,9 @@
         <p class="big big2"><b id="cy">4</b> <span id="cyu" data-one="év" data-many="év">év</span><br><b id="cd">4</b> <span id="cdu" data-one="nap" data-many="nap">nap</span></p>
         <p class="cap">MI-támogatott szoftverfejlesztésben.</p>
       </div>
-      <div class="art shop shop-a" id="shop1" data-w="640" aria-hidden="true"></div>
-      <div class="legend" aria-hidden="true"><span>1 NAV &nbsp; 2 HERO &nbsp; 3 TERMÉKRÁCS</span><span class="acc">KÉSZ <b id="build">0%</b></span></div>
-      <ul class="clients rv" data-at=".78" aria-label="Akikkel már dolgoztam">
+      <p class="lab cols-lab" aria-hidden="true">AKIKKEL MÁR DOLGOZTAM</p>
+      <div class="cols" id="cols" aria-hidden="true"></div>
+      <ul class="clients" aria-label="Akikkel már dolgoztam">
         <li class="cl-label">ÜGYFELEK</li>
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/auchan.svg" alt="Auchan"></li>
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/wscad.svg" alt="WSCAD"></li>
@@ -90,33 +94,39 @@
   </div>
 </section>
 
-<!-- 2 MEASURED -->
-<section class="slide th-blue" id="s2" data-theme="blue" data-next="ink" data-len="2.2">
+<!-- 2 VERIFICATION: measured shop, income, testimonial -->
+<section class="slide th-blue" id="s2" data-theme="blue" data-next="ink" data-bh="1180">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
-      <h2 class="sr">Végponttól végpontig tartó funkcionális és vizuális webáruház-tesztelés. 3 éve éles üzemben, 16 236 972 eurót hozó webáruházakon.</h2>
-      <div class="txt2" aria-hidden="true">
+      <div class="txt2">
         <p class="lab">02 / ELLENŐRZÉS</p>
-        <p class="big">Teljes körű</p>
+        <h2 class="big">Teljes körű</h2>
         <p class="sub">Funkcionális és vizuális webáruház-tesztelés.</p>
         <p class="lab lab2">3 ÉVE ÉLES ÜZEMBEN</p>
-        <p class="big big3" id="rev" data-final="16 236 972 €">16 236 972 €</p>
+        <p class="big big3"><span id="rev" data-final="16 236 972 €" aria-hidden="true">16 236 972 €</span><span class="sr">16 236 972 €</span></p>
         <p class="cap">a tesztelt webáruházak bevétele.*</p>
         <p class="note">*Az általam fejlesztett E2E tesztelési megoldás által lefedett webáruházak bevétele.</p>
+        <figure class="quote">
+          <p class="lab">VISSZAJELZÉS</p>
+          <blockquote><p>„A webáruházunk összetettsége miatt különösen fontos, hogy minden frissítés után biztosak lehessünk abban, hogy a rendelési folyamat hibátlanul működik. Gábor tesztelési megoldása ezt a biztonságot adja meg: a kritikus vásárlási útvonalakat automatikusan ellenőrzi, így a problémákról még azelőtt értesülünk, hogy azok a vásárlóinkat érintenék. Megnyugtató érzés, hogy tudjuk, van egy plusz biztonsági háló a háttérben.”</p></blockquote>
+          <figcaption><img src="https://webshop.tech/wp-content/uploads/2026/09/dani.webp" alt="" width="48" height="48" loading="lazy"><span><b>Grim Dániel</b><br>petchef.hu</span></figcaption>
+        </figure>
       </div>
-      <div class="art shop shop-b" id="shop2" data-w="640" aria-hidden="true"></div>
-      <svg class="dims" id="dims2" viewBox="0 0 1440 900" data-card="TERMÉKKÁRTYA" data-hero="HERO SÁV" aria-hidden="true"></svg>
-      <span class="tag rv" data-at=".5" style="left:1250px;top:254px" aria-hidden="true">SIKERES</span>
-      <span class="tag rv" data-at=".62" style="left:1030px;top:382px" aria-hidden="true">SIKERES</span>
+      <div class="lyr" data-depth="-0.16">
+        <div class="art shop shop-b" id="shop2" aria-hidden="true"></div>
+        <svg class="dims" id="dims2" viewBox="0 0 1440 900" data-card="TERMÉKKÁRTYA" data-hero="HERO SÁV" aria-hidden="true"></svg>
+        <span class="tag rv" data-at=".5" style="left:1250px;top:254px" aria-hidden="true">SIKERES</span>
+        <span class="tag rv" data-at=".6" style="left:1030px;top:382px" aria-hidden="true">SIKERES</span>
+      </div>
     </div>
     <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>LAP A-02</span></div><div><span>MÉRÉS</span><span>M 1:1</span></div></div>
   </div>
 </section>
 
-<!-- 3 ATTACKED -->
-<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-len="3.4">
+<!-- 3 PROTECTION: short pin while the aliens are shot -->
+<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-bh="900" data-pin="0.6">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -126,8 +136,10 @@
       </div>
       <div class="log" aria-hidden="true"><p class="lab">ÉLŐ NAPLÓ</p><div id="logl"></div></div>
       <div class="chip" aria-hidden="true">ELHÁRÍTOTT FENYEGETÉSEK &nbsp;<b id="cnt">0 / 18</b></div>
-      <canvas class="alien" id="alien" aria-hidden="true"></canvas>
-      <span class="tlabel" id="tlabel" aria-hidden="true"></span>
+      <div class="lyr" data-depth="-0.08">
+        <canvas class="alien" id="alien" aria-hidden="true"></canvas>
+        <span class="tlabel" id="tlabel" aria-hidden="true"></span>
+      </div>
       <div class="mini" aria-hidden="true"><i style="left:13px;top:13px;width:586px;height:30px"></i><i style="left:13px;top:58px;width:586px;height:90px"></i><b style="left:13px;top:164px;width:180px;height:100px"></b><b style="left:218px;top:164px;width:180px;height:100px"></b><b style="left:423px;top:164px;width:176px;height:100px"></b></div>
       <div id="s3data" hidden data-types='["botos adatgyűjtés","jelszó-újrapróbálás","XSS-kísérlet","SQL-injekció","DDoS-áradat","útvonal-bejárás"]' data-up='["BOTOS ADATGYŰJTÉS","JELSZÓ-ÚJRAPRÓBÁLÁS","XSS-KÍSÉRLET","SQL-INJEKCIÓ","DDOS-ÁRADAT","ÚTVONAL-BEJÁRÁS"]' data-blocked="blokkolva" data-analysing="elemzés..."></div>
     </div>
@@ -137,19 +149,21 @@
 </section>
 
 <!-- 4 ABOUT -->
-<section class="slide th-paper" id="s4" data-theme="paper" data-next="blue" data-len="1.5">
+<section class="slide th-paper" id="s4" data-theme="paper" data-next="blue" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <div class="txt4">
         <p class="lab">04 / RÓLAM</p>
-        <h2 class="big"><span class="ln rv" data-at=".04">Szia,</span><span class="ln rv" data-at=".1">Angyal</span><span class="ln rv" data-at=".16">Gábor</span><span class="ln rv" data-at=".22">vagyok.</span></h2>
+        <h2 class="big"><span class="ln rv" data-at=".02">Szia,</span><span class="ln rv" data-at=".08">Angyal</span><span class="ln rv" data-at=".14">Gábor</span><span class="ln rv" data-at=".2">vagyok.</span></h2>
       </div>
       <div class="par rv" data-at=".2"><p>Több mint tíz évig dolgoztam nagyvállalatoknak és nemzetközi cégeknek. Fejlesztettem CAD rendszert, orvosi diagnosztikai szoftvert és biztosítási ügyfélportált is. Technikailag izgalmas munkák voltak, de ritkán láttam, mi történik a fejlesztői munka után. Leadtam a projektet, és mentem tovább a következő feladatra. Alig találkoztam olyan emberrel, akire hatással lett volna a munkám.</p><p>Amióta, öt évvel ezelőtt, webáruház tulajdonosokkal kezdtem dolgozni, ez teljesen megváltozott. Ha megjavítok egy hibát, ismét megy a bolt. Ha felgyorsítom a vásárlás folyamatát, látom, hogy nő a rendelésszám. Büszke vagyok rá, hogy kis és közepes magyar cégek jobban működnek az én munkám hatására.</p></div>
-      <figure class="photo rv" data-at=".1"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="Angyal Gábor" width="366" height="460"></figure>
-      <a class="role rv" data-at=".3" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">OKLEVELES PROGRAMTERVEZŐ INFORMATIKUS</a>
-      <svg class="dims" id="dims4" viewBox="0 0 1440 900" aria-hidden="true"></svg>
-      <div class="btns rv" data-at=".45"><a class="btn pri" href="#s5" data-go="s5">BESZÉLJÜNK SZEMÉLYESEN</a><a class="btn" href="#s5" data-go="s5">MÉG CSAK ÉRDEKLŐDÖM</a></div>
+      <div class="lyr" data-depth="-0.14">
+        <figure class="photo rv" data-at=".1"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="Angyal Gábor" width="366" height="460"></figure>
+        <a class="role rv" data-at=".3" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">OKLEVELES PROGRAMTERVEZŐ INFORMATIKUS</a>
+        <svg class="dims" id="dims4" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      </div>
+      <div class="btns rv" data-at=".35"><a class="btn pri" href="#s5" data-go="s5">BESZÉLJÜNK SZEMÉLYESEN</a><a class="btn" href="#s5" data-go="s5">MÉG CSAK ÉRDEKLŐDÖM</a></div>
     </div>
     <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>LAP A-04</span></div><div><span>RÓLAM</span><span>M 1:1</span></div></div>
@@ -157,15 +171,15 @@
 </section>
 
 <!-- 5 CONTACT -->
-<section class="slide th-blue" id="s5" data-theme="blue" data-next="ink" data-len="1.3">
+<section class="slide th-blue" id="s5" data-theme="blue" data-next="ink" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <p class="lab lab5">05 / KAPCSOLAT</p>
-      <h2 class="huge rv" data-at=".05">Írj nekem.</h2>
-      <a class="mail rv" data-at=".25" id="mail" data-u="gabor" data-d="webshop.tech" href="#" aria-label="E-mail küldése: gabor@webshop.tech"><noscript>gabor [kukac] webshop.tech</noscript></a>
-      <div class="pxs" id="pxs" aria-hidden="true"></div>
-      <div class="row5 rv" data-at=".4"><button class="btn" type="button" id="copy" data-done="KIMÁSOLVA">CÍM MÁSOLÁSA</button><span class="nof">Nincs űrlap. Csak egy e-mail.</span></div>
+      <h2 class="huge rv" data-at=".02">Írj nekem.</h2>
+      <a class="mail rv" data-at=".15" id="mail" data-u="gabor" data-d="webshop.tech" href="#" aria-label="E-mail küldése: gabor@webshop.tech"><noscript>gabor [kukac] webshop.tech</noscript></a>
+      <div class="pxs" id="pxs" data-depth="0.22" aria-hidden="true"></div>
+      <div class="row5 rv" data-at=".25"><button class="btn" type="button" id="copy" data-done="KIMÁSOLVA">CÍM MÁSOLÁSA</button><span class="nof">Nincs űrlap. Csak egy e-mail.</span></div>
     </div>
     <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>LAP A-05</span></div><div><span>KAPCSOLAT</span><span>M 1:1</span></div></div>
@@ -173,7 +187,6 @@
 </section>
 
 </main>
-<div class="foot-space" aria-hidden="true"></div>
 
 <footer class="foot th-ink" id="footer" data-theme="ink">
   <div class="frame"></div>

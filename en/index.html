@@ -44,23 +44,27 @@
 
 <main>
 
-<!-- HERO -->
-<section class="slide th-blue" id="hero" data-theme="blue" data-next="paper" data-len="1.4">
+<!-- HERO: the webshop builds up on load -->
+<section class="slide th-blue" id="hero" data-theme="blue" data-next="paper" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <p class="lab hero-lab">00 / MAKING TECH INVISIBLE</p>
-      <h1 class="hero-h"><span class="l1">Making tech</span><span class="l2" id="invis">invisible.<canvas id="melt" aria-hidden="true"></canvas></span></h1>
+      <h1 class="hero-h"><span class="l1">Making tech</span><span class="l2">invisible.</span></h1>
       <p class="hero-sub">End-to-end testing and protection for webshops, from a developer with 20 years in software.</p>
       <div class="cue" aria-hidden="true">SCROLL<i></i></div>
+      <div class="lyr" data-depth="-0.14">
+        <div class="art shop shop-a" id="shop1" aria-hidden="true"></div>
+        <div class="legend" aria-hidden="true"><span>1 NAV &nbsp; 2 HERO &nbsp; 3 PRODUCT GRID</span><span class="acc">BUILD <b id="build">0%</b></span></div>
+      </div>
     </div>
     <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-00</span></div><div><span>INTRO</span><span>SCALE 1:1</span></div></div>
   </div>
 </section>
 
-<!-- 1 BUILDING -->
-<section class="slide th-paper" id="s1" data-theme="paper" data-next="blue" data-len="2.4">
+<!-- 1 EXPERIENCE: client logos scroll in columns -->
+<section class="slide th-paper" id="s1" data-theme="paper" data-next="blue" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -72,9 +76,9 @@
         <p class="big big2"><b id="cy">4</b> <span id="cyu" data-one="year" data-many="years">years</span><br><b id="cd">4</b> <span id="cdu" data-one="day" data-many="days">days</span></p>
         <p class="cap">in AI-assisted software development.</p>
       </div>
-      <div class="art shop shop-a" id="shop1" data-w="640" aria-hidden="true"></div>
-      <div class="legend" aria-hidden="true"><span>1 NAV &nbsp; 2 HERO &nbsp; 3 PRODUCT GRID</span><span class="acc">BUILD <b id="build">0%</b></span></div>
-      <ul class="clients rv" data-at=".78" aria-label="Clients I have worked with">
+      <p class="lab cols-lab" aria-hidden="true">CLIENTS I HAVE WORKED WITH</p>
+      <div class="cols" id="cols" aria-hidden="true"></div>
+      <ul class="clients" aria-label="Clients I have worked with">
         <li class="cl-label">CLIENTS</li>
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/auchan.svg" alt="Auchan"></li>
         <li><img src="https://webshop.tech/wp-content/uploads/2026/09/wscad.svg" alt="WSCAD"></li>
@@ -90,33 +94,39 @@
   </div>
 </section>
 
-<!-- 2 MEASURED -->
-<section class="slide th-blue" id="s2" data-theme="blue" data-next="ink" data-len="2.2">
+<!-- 2 VERIFICATION: measured shop, income, testimonial -->
+<section class="slide th-blue" id="s2" data-theme="blue" data-next="ink" data-bh="1180">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
-      <h2 class="sr">End-to-end functional and visual webshop testing. 3 years in production with webshops that earned 16,236,972 euros.</h2>
-      <div class="txt2" aria-hidden="true">
+      <div class="txt2">
         <p class="lab">02 / VERIFICATION</p>
-        <p class="big">End-to-end</p>
+        <h2 class="big">End-to-end</h2>
         <p class="sub">Functional and visual webshop testing.</p>
         <p class="lab lab2">3 YEARS IN PRODUCTION</p>
-        <p class="big big3" id="rev" data-final="€16,236,972">€16,236,972</p>
+        <p class="big big3"><span id="rev" data-final="€16,236,972" aria-hidden="true">€16,236,972</span><span class="sr">€16,236,972</span></p>
         <p class="cap">income of the webshops under test.*</p>
         <p class="note">*Income of the webshops covered by my end-to-end testing solution.</p>
+        <figure class="quote">
+          <p class="lab">TESTIMONIAL</p>
+          <blockquote><p>“Because our webshop is so complex, it is especially important that after every update we can be sure the ordering process works flawlessly. Gábor's testing solution gives us exactly that confidence: it automatically checks the critical purchase paths, so we hear about problems before they affect our customers. It is reassuring to know there is an extra safety net in the background.”</p></blockquote>
+          <figcaption><img src="https://webshop.tech/wp-content/uploads/2026/09/dani.webp" alt="" width="48" height="48" loading="lazy"><span><b>Grim Dániel</b><br>petchef.hu</span></figcaption>
+        </figure>
       </div>
-      <div class="art shop shop-b" id="shop2" data-w="640" aria-hidden="true"></div>
-      <svg class="dims" id="dims2" viewBox="0 0 1440 900" data-card="PRODUCT CARD" data-hero="HERO BANNER" aria-hidden="true"></svg>
-      <span class="tag rv" data-at=".5" style="left:1250px;top:254px" aria-hidden="true">PASS</span>
-      <span class="tag rv" data-at=".62" style="left:1030px;top:382px" aria-hidden="true">PASS</span>
+      <div class="lyr" data-depth="-0.16">
+        <div class="art shop shop-b" id="shop2" aria-hidden="true"></div>
+        <svg class="dims" id="dims2" viewBox="0 0 1440 900" data-card="PRODUCT CARD" data-hero="HERO BANNER" aria-hidden="true"></svg>
+        <span class="tag rv" data-at=".5" style="left:1250px;top:254px" aria-hidden="true">PASS</span>
+        <span class="tag rv" data-at=".6" style="left:1030px;top:382px" aria-hidden="true">PASS</span>
+      </div>
     </div>
     <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-02</span></div><div><span>MEASURED</span><span>SCALE 1:1</span></div></div>
   </div>
 </section>
 
-<!-- 3 ATTACKED -->
-<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-len="3.4">
+<!-- 3 PROTECTION: short pin while the aliens are shot -->
+<section class="slide th-ink" id="s3" data-theme="ink" data-next="paper" data-bh="900" data-pin="0.6">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
@@ -126,8 +136,10 @@
       </div>
       <div class="log" aria-hidden="true"><p class="lab">LIVE LOG</p><div id="logl"></div></div>
       <div class="chip" aria-hidden="true">THREATS NEUTRALISED &nbsp;<b id="cnt">0 / 18</b></div>
-      <canvas class="alien" id="alien" aria-hidden="true"></canvas>
-      <span class="tlabel" id="tlabel" aria-hidden="true"></span>
+      <div class="lyr" data-depth="-0.08">
+        <canvas class="alien" id="alien" aria-hidden="true"></canvas>
+        <span class="tlabel" id="tlabel" aria-hidden="true"></span>
+      </div>
       <div class="mini" aria-hidden="true"><i style="left:13px;top:13px;width:586px;height:30px"></i><i style="left:13px;top:58px;width:586px;height:90px"></i><b style="left:13px;top:164px;width:180px;height:100px"></b><b style="left:218px;top:164px;width:180px;height:100px"></b><b style="left:423px;top:164px;width:176px;height:100px"></b></div>
       <div id="s3data" hidden data-types='["bot scraping","credential stuffing","XSS attempt","SQL injection","DDoS flood","path traversal"]' data-up='["BOT SCRAPING","CREDENTIAL STUFFING","XSS ATTEMPT","SQL INJECTION","DDOS FLOOD","PATH TRAVERSAL"]' data-blocked="blocked" data-analysing="analysing..."></div>
     </div>
@@ -137,19 +149,21 @@
 </section>
 
 <!-- 4 ABOUT -->
-<section class="slide th-paper" id="s4" data-theme="paper" data-next="blue" data-len="1.5">
+<section class="slide th-paper" id="s4" data-theme="paper" data-next="blue" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <div class="txt4">
         <p class="lab">04 / ABOUT</p>
-        <h2 class="big"><span class="ln rv" data-at=".04">Hi, I'm</span><span class="ln rv" data-at=".1">Gábor</span><span class="ln rv" data-at=".16">Angyal.</span><span class="ln rv" data-at=".22"></span></h2>
+        <h2 class="big"><span class="ln rv" data-at=".02">Hi, I'm</span><span class="ln rv" data-at=".08">Gábor</span><span class="ln rv" data-at=".14">Angyal.</span><span class="ln rv" data-at=".2"></span></h2>
       </div>
       <div class="par rv" data-at=".2"><p>I worked for large corporations and international companies for more than ten years. I developed CAD software, medical diagnostic software and an insurance client portal. They were technically exciting projects, but I rarely saw what happened after the development work. I handed over the project and moved on to the next task. I hardly ever met anyone my work had an impact on.</p><p>Since I started working with webshop owners five years ago, that has completely changed. When I fix a bug, the shop is up and running again. When I speed up the checkout, I can see the number of orders grow. I am proud that small and medium-sized Hungarian companies perform better because of my work.</p></div>
-      <figure class="photo rv" data-at=".1"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="Gábor Angyal" width="366" height="460"></figure>
-      <a class="role rv" data-at=".3" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">CERTIFIED SOFTWARE ENGINEER</a>
-      <svg class="dims" id="dims4" viewBox="0 0 1440 900" aria-hidden="true"></svg>
-      <div class="btns rv" data-at=".45"><a class="btn pri" href="#s5" data-go="s5">LET'S TALK IN PERSON</a><a class="btn" href="#s5" data-go="s5">JUST EXPLORING</a></div>
+      <div class="lyr" data-depth="-0.14">
+        <figure class="photo rv" data-at=".1"><img src="https://webshop.tech/wp-content/uploads/2026/09/gabor-300x300-1.jpg" alt="Gábor Angyal" width="366" height="460"></figure>
+        <a class="role rv" data-at=".3" href="https://www.linkedin.com/in/gaborangyal/" target="_blank" rel="noopener noreferrer">CERTIFIED SOFTWARE ENGINEER</a>
+        <svg class="dims" id="dims4" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+      </div>
+      <div class="btns rv" data-at=".35"><a class="btn pri" href="#s5" data-go="s5">LET'S TALK IN PERSON</a><a class="btn" href="#s5" data-go="s5">JUST EXPLORING</a></div>
     </div>
     <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-04</span></div><div><span>ABOUT</span><span>SCALE 1:1</span></div></div>
@@ -157,15 +171,15 @@
 </section>
 
 <!-- 5 CONTACT -->
-<section class="slide th-blue" id="s5" data-theme="blue" data-next="ink" data-len="1.3">
+<section class="slide th-blue" id="s5" data-theme="blue" data-next="ink" data-bh="900">
   <div class="stage">
     <div class="frame"></div>
     <div class="board">
       <p class="lab lab5">05 / CONTACT</p>
-      <h2 class="huge rv" data-at=".05">Write me.</h2>
-      <a class="mail rv" data-at=".25" id="mail" data-u="gabor" data-d="webshop.tech" href="#" aria-label="Send an email to gabor@webshop.tech"><noscript>gabor [at] webshop.tech</noscript></a>
-      <div class="pxs" id="pxs" aria-hidden="true"></div>
-      <div class="row5 rv" data-at=".4"><button class="btn" type="button" id="copy" data-done="COPIED">COPY ADDRESS</button><span class="nof">No forms. Just email.</span></div>
+      <h2 class="huge rv" data-at=".02">Write me.</h2>
+      <a class="mail rv" data-at=".15" id="mail" data-u="gabor" data-d="webshop.tech" href="#" aria-label="Send an email to gabor@webshop.tech"><noscript>gabor [at] webshop.tech</noscript></a>
+      <div class="pxs" id="pxs" data-depth="0.22" aria-hidden="true"></div>
+      <div class="row5 rv" data-at=".25"><button class="btn" type="button" id="copy" data-done="COPIED">COPY ADDRESS</button><span class="nof">No forms. Just email.</span></div>
     </div>
     <canvas class="edge" aria-hidden="true"></canvas>
     <div class="tb"><div><span>webshop.tech</span><span>SHEET A-05</span></div><div><span>CONTACT</span><span>SCALE 1:1</span></div></div>
@@ -173,7 +187,6 @@
 </section>
 
 </main>
-<div class="foot-space" aria-hidden="true"></div>
 
 <footer class="foot th-ink" id="footer" data-theme="ink">
   <div class="frame"></div>

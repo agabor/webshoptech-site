@@ -1,14 +1,130 @@
 {
- "lang":"en","other":"hu","otherLabel":"HU","thisLabel":"EN",
- "meta":{"title":"webshop.tech – Making Tech Invisible","desc":"End-to-end functional and visual webshop testing, automated AI threat detection and analysis. 20 years in the software industry."},
- "nav":{"testing":"TESTING","contact":"CONTACT","menu":"MENU","close":"CLOSE","home":"webshop.tech home","lang":"Language"},
- "menu":{"hero":"Start","s1":"Experience","s2":"Testing","s3":"Protection","s4":"About","s5":"Contact"},
- "tb":{"project":"webshop.tech","sheet":"SHEET","scale":"SCALE 1:1","hero":"INTRO","s1":"BUILDING","s2":"MEASURED","s3":"ATTACKED","s4":"ABOUT","s5":"CONTACT"},
- "hero":{"label":"MAKING TECH INVISIBLE","l1":"Making tech","l2":"invisible.","sub":"End-to-end testing and protection for webshops, from a developer with 20 years in software.","scroll":"SCROLL"},
- "s1":{"label":"EXPERIENCE","sr":"20 years in the software industry. 4 years and 3 days in AI-assisted software development.","yearsUnit":"years","yearUnit":"year","dayUnit":"day","daysUnit":"days","cap1":"in the software industry.","cap2":"in AI-assisted software development.","lgNav":"NAV","lgHero":"HERO","lgGrid":"PRODUCT GRID","build":"BUILD","clients":"CLIENTS","clientsSr":"Clients I have worked with"},
- "s2":{"label":"VERIFICATION","sr":"End-to-end functional and visual webshop testing. 3 years in production with webshops that earned 16,236,972 euros.","h":"End-to-end","sub":"Functional and visual webshop testing.","prod":"3 YEARS IN PRODUCTION","cap":"income of the webshops under test.*","note":"*Income of the webshops covered by my end-to-end testing solution.","dimCard":"PRODUCT CARD","dimHero":"HERO BANNER","pass":"PASS"},
- "s3":{"label":"PROTECTION","sr":"Automated AI threat detection and analysis.","h":"Automated AI threat detection and analysis.","counter":"THREATS NEUTRALISED","log":"LIVE LOG","blocked":"blocked","analysing":"analysing...","types":["bot scraping","credential stuffing","XSS attempt","SQL injection","DDoS flood","path traversal"],"typesUp":["BOT SCRAPING","CREDENTIAL STUFFING","XSS ATTEMPT","SQL INJECTION","DDOS FLOOD","PATH TRAVERSAL"]},
- "s4":{"label":"ABOUT","h1":"Hi, I'm","h2":"Gábor","h3":"Angyal.","h4":"","p1":"I worked for large corporations and international companies for more than ten years. I developed CAD software, medical diagnostic software and an insurance client portal. They were technically exciting projects, but I rarely saw what happened after the development work. I handed over the project and moved on to the next task. I hardly ever met anyone my work had an impact on.","p2":"Since I started working with webshop owners five years ago, that has completely changed. When I fix a bug, the shop is up and running again. When I speed up the checkout, I can see the number of orders grow. I am proud that small and medium-sized Hungarian companies perform better because of my work.","role":"CERTIFIED SOFTWARE ENGINEER","btn1":"LET'S TALK IN PERSON","btn2":"JUST EXPLORING","alt":"Gábor Angyal","dimPhoto":"366"},
- "s5":{"label":"CONTACT","h":"Write me.","copy":"COPY ADDRESS","copied":"COPIED","nof":"No forms. Just email.","mailSr":"Send an email to","noscript":"gabor [at] webshop.tech"},
- "foot":{"contact":"CONTACT","profiles":"PROFILES","note":"The protection of your data is truly important to me, so this site uses no marketing or statistics cookies.","rights":"© 2026 webshop.tech","cookies":"NO MARKETING OR STATISTICS COOKIES"}
+ "lang": "en",
+ "other": "hu",
+ "otherLabel": "HU",
+ "thisLabel": "EN",
+ "meta": {
+  "title": "webshop.tech – Making Tech Invisible",
+  "desc": "End-to-end functional and visual webshop testing, automated AI threat detection and analysis. 20 years in the software industry."
+ },
+ "nav": {
+  "testing": "TESTING",
+  "contact": "CONTACT",
+  "menu": "MENU",
+  "close": "CLOSE",
+  "home": "webshop.tech home",
+  "lang": "Language"
+ },
+ "menu": {
+  "hero": "Start",
+  "s1": "Experience",
+  "s2": "Testing",
+  "s3": "Protection",
+  "s4": "About",
+  "s5": "Contact"
+ },
+ "tb": {
+  "project": "webshop.tech",
+  "sheet": "SHEET",
+  "scale": "SCALE 1:1",
+  "hero": "INTRO",
+  "s1": "BUILDING",
+  "s2": "MEASURED",
+  "s3": "ATTACKED",
+  "s4": "ABOUT",
+  "s5": "CONTACT"
+ },
+ "hero": {
+  "label": "MAKING TECH INVISIBLE",
+  "l1": "Making tech",
+  "l2": "invisible.",
+  "sub": "End-to-end testing and protection for webshops, from a developer with 20 years in software.",
+  "scroll": "SCROLL"
+ },
+ "s1": {
+  "label": "EXPERIENCE",
+  "sr": "20 years in the software industry. 4 years and 3 days in AI-assisted software development.",
+  "yearsUnit": "years",
+  "yearUnit": "year",
+  "dayUnit": "day",
+  "daysUnit": "days",
+  "cap1": "in the software industry.",
+  "cap2": "in AI-assisted software development.",
+  "lgNav": "NAV",
+  "lgHero": "HERO",
+  "lgGrid": "PRODUCT GRID",
+  "build": "BUILD",
+  "clients": "CLIENTS",
+  "clientsSr": "Clients I have worked with",
+  "clientsTitle": "CLIENTS I HAVE WORKED WITH"
+ },
+ "s2": {
+  "label": "VERIFICATION",
+  "sr": "End-to-end functional and visual webshop testing. 3 years in production with webshops that earned 16,236,972 euros.",
+  "h": "End-to-end",
+  "sub": "Functional and visual webshop testing.",
+  "prod": "3 YEARS IN PRODUCTION",
+  "cap": "income of the webshops under test.*",
+  "note": "*Income of the webshops covered by my end-to-end testing solution.",
+  "dimCard": "PRODUCT CARD",
+  "dimHero": "HERO BANNER",
+  "pass": "PASS",
+  "qLabel": "TESTIMONIAL",
+  "qText": "“Because our webshop is so complex, it is especially important that after every update we can be sure the ordering process works flawlessly. Gábor's testing solution gives us exactly that confidence: it automatically checks the critical purchase paths, so we hear about problems before they affect our customers. It is reassuring to know there is an extra safety net in the background.”"
+ },
+ "s3": {
+  "label": "PROTECTION",
+  "sr": "Automated AI threat detection and analysis.",
+  "h": "Automated AI threat detection and analysis.",
+  "counter": "THREATS NEUTRALISED",
+  "log": "LIVE LOG",
+  "blocked": "blocked",
+  "analysing": "analysing...",
+  "types": [
+   "bot scraping",
+   "credential stuffing",
+   "XSS attempt",
+   "SQL injection",
+   "DDoS flood",
+   "path traversal"
+  ],
+  "typesUp": [
+   "BOT SCRAPING",
+   "CREDENTIAL STUFFING",
+   "XSS ATTEMPT",
+   "SQL INJECTION",
+   "DDOS FLOOD",
+   "PATH TRAVERSAL"
+  ]
+ },
+ "s4": {
+  "label": "ABOUT",
+  "h1": "Hi, I'm",
+  "h2": "Gábor",
+  "h3": "Angyal.",
+  "h4": "",
+  "p1": "I worked for large corporations and international companies for more than ten years. I developed CAD software, medical diagnostic software and an insurance client portal. They were technically exciting projects, but I rarely saw what happened after the development work. I handed over the project and moved on to the next task. I hardly ever met anyone my work had an impact on.",
+  "p2": "Since I started working with webshop owners five years ago, that has completely changed. When I fix a bug, the shop is up and running again. When I speed up the checkout, I can see the number of orders grow. I am proud that small and medium-sized Hungarian companies perform better because of my work.",
+  "role": "CERTIFIED SOFTWARE ENGINEER",
+  "btn1": "LET'S TALK IN PERSON",
+  "btn2": "JUST EXPLORING",
+  "alt": "Gábor Angyal",
+  "dimPhoto": "366"
+ },
+ "s5": {
+  "label": "CONTACT",
+  "h": "Write me.",
+  "copy": "COPY ADDRESS",
+  "copied": "COPIED",
+  "nof": "No forms. Just email.",
+  "mailSr": "Send an email to",
+  "noscript": "gabor [at] webshop.tech"
+ },
+ "foot": {
+  "contact": "CONTACT",
+  "profiles": "PROFILES",
+  "note": "The protection of your data is truly important to me, so this site uses no marketing or statistics cookies.",
+  "rights": "© 2026 webshop.tech",
+  "cookies": "NO MARKETING OR STATISTICS COOKIES"
+ }
 }

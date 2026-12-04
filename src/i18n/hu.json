@@ -1,14 +1,130 @@
 {
- "lang":"hu","other":"en","otherLabel":"EN","thisLabel":"HU",
- "meta":{"title":"webshop.tech – A technológia láthatatlan","desc":"Végponttól végpontig tartó funkcionális és vizuális webáruház-tesztelés, automatizált MI-alapú fenyegetés-észlelés és elemzés. 20 év a szoftveriparban."},
- "nav":{"testing":"TESZTELÉS","contact":"KAPCSOLAT","menu":"MENÜ","close":"BEZÁR","home":"webshop.tech főoldal","lang":"Nyelv"},
- "menu":{"hero":"Kezdőlap","s1":"Tapasztalat","s2":"Tesztelés","s3":"Védelem","s4":"Rólam","s5":"Kapcsolat"},
- "tb":{"project":"webshop.tech","sheet":"LAP","scale":"M 1:1","hero":"NYITÓ","s1":"ÉPÍTÉS","s2":"MÉRÉS","s3":"TÁMADÁS","s4":"RÓLAM","s5":"KAPCSOLAT"},
- "hero":{"label":"A TECHNOLÓGIA LÁTHATATLAN","l1":"Technológia,","l2":"láthatatlanul.","sub":"End-to-end tesztelés és védelem webáruházaknak, 20 év szoftveripari tapasztalattal.","scroll":"GÖRGESS"},
- "s1":{"label":"TAPASZTALAT","sr":"20 éve a szoftveriparban. 4 éve és 3 napja MI-támogatott szoftverfejlesztésben.","yearsUnit":"év","yearUnit":"év","dayUnit":"nap","daysUnit":"nap","cap1":"a szoftveriparban.","cap2":"MI-támogatott szoftverfejlesztésben.","lgNav":"NAV","lgHero":"HERO","lgGrid":"TERMÉKRÁCS","build":"KÉSZ","clients":"ÜGYFELEK","clientsSr":"Akikkel már dolgoztam"},
- "s2":{"label":"ELLENŐRZÉS","sr":"Végponttól végpontig tartó funkcionális és vizuális webáruház-tesztelés. 3 éve éles üzemben, 16 236 972 eurót hozó webáruházakon.","h":"Teljes körű","sub":"Funkcionális és vizuális webáruház-tesztelés.","prod":"3 ÉVE ÉLES ÜZEMBEN","cap":"a tesztelt webáruházak bevétele.*","note":"*Az általam fejlesztett E2E tesztelési megoldás által lefedett webáruházak bevétele.","dimCard":"TERMÉKKÁRTYA","dimHero":"HERO SÁV","pass":"SIKERES"},
- "s3":{"label":"VÉDELEM","sr":"Automatizált, MI-alapú fenyegetés-észlelés és elemzés.","h":"Automatizált, MI&#8209;alapú fenyegetés&shy;észlelés és elemzés.","counter":"ELHÁRÍTOTT FENYEGETÉSEK","log":"ÉLŐ NAPLÓ","blocked":"blokkolva","analysing":"elemzés...","types":["botos adatgyűjtés","jelszó-újrapróbálás","XSS-kísérlet","SQL-injekció","DDoS-áradat","útvonal-bejárás"],"typesUp":["BOTOS ADATGYŰJTÉS","JELSZÓ-ÚJRAPRÓBÁLÁS","XSS-KÍSÉRLET","SQL-INJEKCIÓ","DDOS-ÁRADAT","ÚTVONAL-BEJÁRÁS"]},
- "s4":{"label":"RÓLAM","h1":"Szia,","h2":"Angyal","h3":"Gábor","h4":"vagyok.","p1":"Több mint tíz évig dolgoztam nagyvállalatoknak és nemzetközi cégeknek. Fejlesztettem CAD rendszert, orvosi diagnosztikai szoftvert és biztosítási ügyfélportált is. Technikailag izgalmas munkák voltak, de ritkán láttam, mi történik a fejlesztői munka után. Leadtam a projektet, és mentem tovább a következő feladatra. Alig találkoztam olyan emberrel, akire hatással lett volna a munkám.","p2":"Amióta, öt évvel ezelőtt, webáruház tulajdonosokkal kezdtem dolgozni, ez teljesen megváltozott. Ha megjavítok egy hibát, ismét megy a bolt. Ha felgyorsítom a vásárlás folyamatát, látom, hogy nő a rendelésszám. Büszke vagyok rá, hogy kis és közepes magyar cégek jobban működnek az én munkám hatására.","role":"OKLEVELES PROGRAMTERVEZŐ INFORMATIKUS","btn1":"BESZÉLJÜNK SZEMÉLYESEN","btn2":"MÉG CSAK ÉRDEKLŐDÖM","alt":"Angyal Gábor","dimPhoto":"366"},
- "s5":{"label":"KAPCSOLAT","h":"Írj nekem.","copy":"CÍM MÁSOLÁSA","copied":"KIMÁSOLVA","nof":"Nincs űrlap. Csak egy e-mail.","mailSr":"E-mail küldése:","noscript":"gabor [kukac] webshop.tech"},
- "foot":{"contact":"KAPCSOLAT","profiles":"PROFILOK","note":"Adataidnak védelme valóban fontos a számomra, ezért ez az oldal nem használ sem marketing sem statisztikai cookie-kat.","rights":"© 2026 webshop.tech","cookies":"NINCS MARKETING- VAGY STATISZTIKAI COOKIE"}
+ "lang": "hu",
+ "other": "en",
+ "otherLabel": "EN",
+ "thisLabel": "HU",
+ "meta": {
+  "title": "webshop.tech – A technológia láthatatlan",
+  "desc": "Végponttól végpontig tartó funkcionális és vizuális webáruház-tesztelés, automatizált MI-alapú fenyegetés-észlelés és elemzés. 20 év a szoftveriparban."
+ },
+ "nav": {
+  "testing": "TESZTELÉS",
+  "contact": "KAPCSOLAT",
+  "menu": "MENÜ",
+  "close": "BEZÁR",
+  "home": "webshop.tech főoldal",
+  "lang": "Nyelv"
+ },
+ "menu": {
+  "hero": "Kezdőlap",
+  "s1": "Tapasztalat",
+  "s2": "Tesztelés",
+  "s3": "Védelem",
+  "s4": "Rólam",
+  "s5": "Kapcsolat"
+ },
+ "tb": {
+  "project": "webshop.tech",
+  "sheet": "LAP",
+  "scale": "M 1:1",
+  "hero": "NYITÓ",
+  "s1": "ÉPÍTÉS",
+  "s2": "MÉRÉS",
+  "s3": "TÁMADÁS",
+  "s4": "RÓLAM",
+  "s5": "KAPCSOLAT"
+ },
+ "hero": {
+  "label": "A TECHNOLÓGIA LÁTHATATLAN",
+  "l1": "Technológia,",
+  "l2": "láthatatlanul.",
+  "sub": "End-to-end tesztelés és védelem webáruházaknak, 20 év szoftveripari tapasztalattal.",
+  "scroll": "GÖRGESS"
+ },
+ "s1": {
+  "label": "TAPASZTALAT",
+  "sr": "20 éve a szoftveriparban. 4 éve és 3 napja MI-támogatott szoftverfejlesztésben.",
+  "yearsUnit": "év",
+  "yearUnit": "év",
+  "dayUnit": "nap",
+  "daysUnit": "nap",
+  "cap1": "a szoftveriparban.",
+  "cap2": "MI-támogatott szoftverfejlesztésben.",
+  "lgNav": "NAV",
+  "lgHero": "HERO",
+  "lgGrid": "TERMÉKRÁCS",
+  "build": "KÉSZ",
+  "clients": "ÜGYFELEK",
+  "clientsSr": "Akikkel már dolgoztam",
+  "clientsTitle": "AKIKKEL MÁR DOLGOZTAM"
+ },
+ "s2": {
+  "label": "ELLENŐRZÉS",
+  "sr": "Végponttól végpontig tartó funkcionális és vizuális webáruház-tesztelés. 3 éve éles üzemben, 16 236 972 eurót hozó webáruházakon.",
+  "h": "Teljes körű",
+  "sub": "Funkcionális és vizuális webáruház-tesztelés.",
+  "prod": "3 ÉVE ÉLES ÜZEMBEN",
+  "cap": "a tesztelt webáruházak bevétele.*",
+  "note": "*Az általam fejlesztett E2E tesztelési megoldás által lefedett webáruházak bevétele.",
+  "dimCard": "TERMÉKKÁRTYA",
+  "dimHero": "HERO SÁV",
+  "pass": "SIKERES",
+  "qLabel": "VISSZAJELZÉS",
+  "qText": "„A webáruházunk összetettsége miatt különösen fontos, hogy minden frissítés után biztosak lehessünk abban, hogy a rendelési folyamat hibátlanul működik. Gábor tesztelési megoldása ezt a biztonságot adja meg: a kritikus vásárlási útvonalakat automatikusan ellenőrzi, így a problémákról még azelőtt értesülünk, hogy azok a vásárlóinkat érintenék. Megnyugtató érzés, hogy tudjuk, van egy plusz biztonsági háló a háttérben.”"
+ },
+ "s3": {
+  "label": "VÉDELEM",
+  "sr": "Automatizált, MI-alapú fenyegetés-észlelés és elemzés.",
+  "h": "Automatizált, MI&#8209;alapú fenyegetés&shy;észlelés és elemzés.",
+  "counter": "ELHÁRÍTOTT FENYEGETÉSEK",
+  "log": "ÉLŐ NAPLÓ",
+  "blocked": "blokkolva",
+  "analysing": "elemzés...",
+  "types": [
+   "botos adatgyűjtés",
+   "jelszó-újrapróbálás",
+   "XSS-kísérlet",
+   "SQL-injekció",
+   "DDoS-áradat",
+   "útvonal-bejárás"
+  ],
+  "typesUp": [
+   "BOTOS ADATGYŰJTÉS",
+   "JELSZÓ-ÚJRAPRÓBÁLÁS",
+   "XSS-KÍSÉRLET",
+   "SQL-INJEKCIÓ",
+   "DDOS-ÁRADAT",
+   "ÚTVONAL-BEJÁRÁS"
+  ]
+ },
+ "s4": {
+  "label": "RÓLAM",
+  "h1": "Szia,",
+  "h2": "Angyal",
+  "h3": "Gábor",
+  "h4": "vagyok.",
+  "p1": "Több mint tíz évig dolgoztam nagyvállalatoknak és nemzetközi cégeknek. Fejlesztettem CAD rendszert, orvosi diagnosztikai szoftvert és biztosítási ügyfélportált is. Technikailag izgalmas munkák voltak, de ritkán láttam, mi történik a fejlesztői munka után. Leadtam a projektet, és mentem tovább a következő feladatra. Alig találkoztam olyan emberrel, akire hatással lett volna a munkám.",
+  "p2": "Amióta, öt évvel ezelőtt, webáruház tulajdonosokkal kezdtem dolgozni, ez teljesen megváltozott. Ha megjavítok egy hibát, ismét megy a bolt. Ha felgyorsítom a vásárlás folyamatát, látom, hogy nő a rendelésszám. Büszke vagyok rá, hogy kis és közepes magyar cégek jobban működnek az én munkám hatására.",
+  "role": "OKLEVELES PROGRAMTERVEZŐ INFORMATIKUS",
+  "btn1": "BESZÉLJÜNK SZEMÉLYESEN",
+  "btn2": "MÉG CSAK ÉRDEKLŐDÖM",
+  "alt": "Angyal Gábor",
+  "dimPhoto": "366"
+ },
+ "s5": {
+  "label": "KAPCSOLAT",
+  "h": "Írj nekem.",
+  "copy": "CÍM MÁSOLÁSA",
+  "copied": "KIMÁSOLVA",
+  "nof": "Nincs űrlap. Csak egy e-mail.",
+  "mailSr": "E-mail küldése:",
+  "noscript": "gabor [kukac] webshop.tech"
+ },
+ "foot": {
+  "contact": "KAPCSOLAT",
+  "profiles": "PROFILOK",
+  "note": "Adataidnak védelme valóban fontos a számomra, ezért ez az oldal nem használ sem marketing sem statisztikai cookie-kat.",
+  "rights": "© 2026 webshop.tech",
+  "cookies": "NINCS MARKETING- VAGY STATISZTIKAI COOKIE"
+ }
 }

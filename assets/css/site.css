@@ -44,11 +44,11 @@ img{display:block}
 .th-blue .stage,.th-paper .stage,.th-ink .stage{background:inherit}
 
 /* ---- header ---- */
-body[data-theme=blue]{--hfg:#fff;--hln:rgba(255,255,255,.55)}
-body[data-theme=paper]{--hfg:#191919;--hln:rgba(25,25,25,.7)}
-body[data-theme=ink]{--hfg:#fff;--hln:rgba(255,255,255,.55)}
+body[data-theme=blue]{--hfg:#fff;--hln:rgba(255,255,255,.55);--hbg:#005bab}
+body[data-theme=paper]{--hfg:#191919;--hln:rgba(25,25,25,.7);--hbg:#f7f9fb}
+body[data-theme=ink]{--hfg:#fff;--hln:rgba(255,255,255,.55);--hbg:#191919}
 .top{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--hh);display:flex;align-items:center;justify-content:space-between;
-  padding:0 calc(48px * var(--hs));font:500 var(--hf)/1 var(--mono);letter-spacing:.12em;color:var(--hfg);transition:color .35s}
+  padding:0 calc(48px * var(--hs));font:500 var(--hf)/1 var(--mono);letter-spacing:.12em;color:var(--hfg);background:var(--hbg);transition:color .35s,background-color .35s}
 html:not(.board-mode) .top{padding:0 28px}
 .top::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:var(--hln);transition:background .35s}
 .top-l,.top-r{display:flex;align-items:center;gap:calc(48px * var(--hs))}
@@ -74,15 +74,10 @@ body[data-theme=ink] .lg-l,body[data-theme=paper] .lg-d,body[data-theme=blue] .l
 
 /* ---- slide + stage ---- */
 .slide{position:relative}
-.stage{position:relative;height:100vh;overflow:hidden}
-html.pinned .slide{height:calc(var(--len, 2) * 100vh)}
-/* desktop: every sheet is a fixed layer; the section is only scroll distance.
-   The current sheet lies on top and its pixel edge cuts it away, showing the next sheet underneath. */
-html.pinned .stage{position:fixed;left:0;top:0;width:100%;height:100vh;visibility:hidden}
-html.pinned .stage.vis{visibility:visible}
-html.pinned .foot{position:fixed;left:0;top:0;width:100%;height:100vh;min-height:0;z-index:1;justify-content:center}
-.foot-space{display:none}
-html.pinned .foot-space{display:block;height:100vh}
+.stage{position:relative;overflow:hidden}
+/* desktop: sections scroll at their natural height (board height x scale, set by the script);
+   only #s3 pins for a short while (section made taller by the script, stage sticky) */
+html.pinned #s3 .stage{position:sticky;top:0}
 html:not(.board-mode) .stage{height:auto;min-height:100svh}
 .frame{position:absolute;inset:20px;border:1px solid var(--ln);pointer-events:none;z-index:1}
 .edge{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
@@ -94,6 +89,10 @@ html:not(.board-mode) .tb{display:none}
 
 .board{position:relative;z-index:2}
 html.board-mode .board{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform:translate(-50%,-50%) scale(var(--s))}
+html.board-mode .lyr{left:0;top:0;width:1440px;height:100%;pointer-events:none}
+html.board-mode .lyr>*{position:absolute;margin:0;pointer-events:auto}
+html:not(.board-mode) .lyr{display:contents}
+html.pinned [data-depth]{will-change:transform}
 html.board-mode .board>*{position:absolute;margin:0}
 html:not(.board-mode) .board{display:flex;flex-direction:column;gap:28px;padding:calc(var(--hh) + 36px) 28px 200px}
 
@@ -122,17 +121,16 @@ noscript ~ *{}
 
 /* ---- hero ---- */
 html.board-mode .hero-lab{left:64px;top:100px}
-.hero-h{font-weight:200;font-size:170px;line-height:1;letter-spacing:-.02em;width:1312px}
-html.board-mode .hero-h{left:64px;top:128px}
+.hero-h{font-weight:200;font-size:96px;line-height:1.02;letter-spacing:-.02em;width:640px}
+html.board-mode .hero-h{left:64px;top:150px}
 .hero-h .l1{display:block}
-.hero-h .l2{display:inline-block;position:relative;color:transparent;-webkit-text-stroke:2px var(--fg)}
-#melt{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.hero-h .l2{display:block;color:var(--acc)}
 .hero-sub{font-weight:300;font-size:26px;line-height:1.4;width:600px;max-width:100%}
-html.board-mode .hero-sub{left:64px;top:540px}
+html.board-mode .hero-sub{left:64px;top:400px;width:560px}
 .cue{display:flex;align-items:center;gap:14px;font:500 14px var(--mono);letter-spacing:.14em}
 .cue i{width:40px;height:1px;background:currentColor}
-html.board-mode .cue{left:1180px;top:552px}
-html:not(.board-mode) .hero-h{font-size:clamp(46px,14.5vw,110px);width:auto}
+html.board-mode .cue{left:64px;top:600px}
+html:not(.board-mode) .hero-h{font-size:clamp(44px,13vw,96px);width:auto}
 html:not(.board-mode) .hero-sub{font-size:20px}
 html:not(.board-mode) .cue{display:none}
 html:not(.board-mode) #hero .board{min-height:100svh;justify-content:center}
@@ -141,9 +139,20 @@ html:not(.board-mode) #hero .board{min-height:100svh;justify-content:center}
 html.board-mode .txt1{left:64px;top:120px;width:600px}
 .txt1 .big2{margin-top:40px}
 .legend{display:flex;justify-content:space-between;font:400 12px var(--mono);letter-spacing:.08em}
-html.board-mode .legend{left:700px;top:600px;width:640px}
+html.board-mode .legend{left:740px;top:626px;width:640px}
 .clients{display:flex;align-items:center;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);min-height:56px;flex-wrap:wrap}
-html.board-mode .clients{left:64px;top:636px;width:1312px;height:56px;flex-wrap:nowrap}
+html.board-mode .clients{width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.board-mode .cols-lab{left:720px;top:120px}
+.cols{display:flex;gap:28px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent)}
+html.board-mode .cols{left:720px;top:150px;width:656px;height:600px}
+html:not(.board-mode) .cols,html:not(.board-mode) .cols-lab{display:none}
+.col{flex:1;display:flex;flex-direction:column;gap:20px;will-change:transform}
+.lc{position:relative;height:120px;flex:none;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.lc::before,.lc::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--lb)}
+.lc::before{left:-5px;top:-5px}.lc::after{right:-5px;bottom:-5px}
+.lc span{position:absolute;left:8px;top:6px;font:400 10px var(--mono);letter-spacing:.1em;color:var(--blue)}
+.lc img{max-width:130px;max-height:44px;width:auto;height:auto;filter:grayscale(1) contrast(1.1)}
 .clients li{padding:0 28px;border-left:1px solid var(--lb);display:flex;align-items:center;min-height:56px}
 .clients .cl-label{border:0;padding-left:0;font:500 12px var(--mono);letter-spacing:.14em}
 .clients img{height:26px;width:auto;max-width:130px;object-fit:contain;filter:grayscale(1) contrast(1.1)}
@@ -151,7 +160,7 @@ html:not(.board-mode) .clients li{padding:0 16px;min-height:44px}
 
 /* ---- wireframe shop (slides 1 and 2) ---- */
 .shop{width:640px;height:460px;border:1.5px solid var(--sl);background:var(--bgf)}
-html.board-mode .shop-a{left:700px;top:130px}
+html.board-mode .shop-a{left:740px;top:150px}
 html.board-mode .shop-b{left:700px;top:150px}
 html:not(.board-mode) .art{zoom:var(--m,1);align-self:flex-start}
 .shop .bar{height:32px;border-bottom:1.5px solid var(--sl);display:flex;align-items:center;gap:8px;padding:0 12px}
@@ -191,6 +200,12 @@ html:not(.board-mode) .dims{display:none}
 .dn .dx{opacity:.7}
 .tag{padding:3px 10px;border:1px solid var(--fg);background:var(--bg);font:500 12px var(--mono);letter-spacing:.12em;width:max-content}
 html:not(.board-mode) .tag{display:none}
+.quote{margin:44px 0 0;border:1px solid var(--ln);padding:22px 26px;background:var(--bg);position:relative}
+.quote::before{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:3px solid var(--fg);border-top:3px solid var(--fg)}
+.quote blockquote{margin:12px 0 0;font-weight:300;font-size:17px;line-height:1.55}
+.quote figcaption{display:flex;gap:14px;align-items:center;margin-top:18px;font:400 13px/1.45 var(--mono);letter-spacing:.06em}
+.quote figcaption b{font-weight:500}
+.quote img{width:48px;height:48px;object-fit:cover;filter:grayscale(1);border:1px solid var(--fg)}
 
 /* ---- slide 3 ---- */
 html.board-mode .txt3{left:64px;top:120px;width:560px}
@@ -212,7 +227,6 @@ html.board-mode .mini{left:700px;top:530px}
 html:not(.board-mode) .mini{display:none}
 .mini i,.mini b{position:absolute;display:block;border:1.5px solid var(--fg)}
 .mini i{background:var(--hatch)}
-html:not(.board-mode) .alien{zoom:var(--m,1)}
 
 /* ---- slide 4 ---- */
 html.board-mode .txt4{left:64px;top:120px}
@@ -251,7 +265,7 @@ html.board-mode .row5{left:64px;top:560px}
 
 /* ---- footer ---- */
 .foot{position:relative;padding:60px 64px 40px;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;gap:48px}
-html.board-mode .foot{min-height:100vh;padding:120px 64px 40px}
+html.board-mode .foot{min-height:72vh;padding:120px 64px 40px;justify-content:center}
 .foot .frame{z-index:0}
 .foot-in{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
 .foot-logo{height:clamp(30px,3.4vw,48px);width:auto}
