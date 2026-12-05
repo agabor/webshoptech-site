@@ -330,16 +330,23 @@ html.board-mode .foot{min-height:0;padding:120px 64px 40px;justify-content:cente
 html.board-mode .dock-in{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
 html:not(.board-mode) .dock-in{position:absolute;left:0;top:var(--hh);width:100%}
 /* text blocks: one resting in the frame, the others waiting below or gone above */
-.blk{will-change:transform,opacity}
-.b-rest{transform:none;opacity:1;transition:transform .8s cubic-bezier(.16,1,.3,1) .3s,opacity .45s ease-out .3s}
-.b-above,.b-below{opacity:0;transition:transform .5s cubic-bezier(.7,0,.84,0),opacity .4s ease-in}
-.b-above{transform:translate3d(0,calc(-1 * var(--bd,400px)),0)}
-.b-below{transform:translate3d(0,var(--bd,400px),0)}
+.blk{will-change:translate,opacity}
+/* blocks that take turns sit centred on their lane: top = lane centre (set by the script), moved up by half their own height */
+.slide[data-scroll] .blk{transform:translateY(-50%);transform-origin:0 0}
+.b-rest{translate:0 0;opacity:1;transition:translate .8s cubic-bezier(.16,1,.3,1) .3s,opacity .45s ease-out .3s}
+.b-above,.b-below{opacity:0;transition:translate .5s cubic-bezier(.7,0,.84,0),opacity .4s ease-in}
+.b-above{translate:0 calc(-1 * var(--bd,400px))}
+.b-below{translate:0 var(--bd,400px)}
 html.instant *,html.instant *::before,html.no-anim *,html.no-anim *::before{transition:none!important}
 /* phones */
 html:not(.board-mode) .board{position:absolute;left:0;top:0;width:100%;height:100%;padding:calc(var(--hh) + 28px) 24px 24px;overflow:hidden}
 html:not(.board-mode) .track>.slide .board{padding-top:calc(var(--hh) + var(--dh,300px) + 24px)}
 html:not(.board-mode) .slide[data-scroll] .blk{position:absolute;left:24px;right:24px;margin:0}
+html:not(.board-mode) .slide[data-scroll] .big{font-size:clamp(38px,10.5vw,64px);line-height:1.04}
+html:not(.board-mode) .slide[data-scroll] .cap,html:not(.board-mode) .slide[data-scroll] .sub{font-size:18px}
+/* phones: no drawing-sheet frames */
+html:not(.board-mode) .frame{display:none}
+html:not(.board-mode) .dock-in{border-bottom:0}
 html:not(.board-mode) #s4 .lyr{display:none}
 html:not(.board-mode) .quote blockquote{font-size:15px;line-height:1.5}
 html:not(.board-mode) .quote{padding:16px 18px}

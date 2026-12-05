@@ -352,22 +352,26 @@
       alienZ = (boardMode ? S : dockScale) * AS * DPR;
       alien.width = Math.round(760 * alienZ); alien.height = Math.round(420 * alienZ);
     }
-    // resting place of each text block in the sections that step through blocks
+    // blocks that take turns sit on the centre line of their lane (CSS moves them up by half their height,
+    // so the centring holds whatever the text height is, also before the web font has loaded)
     var hh = boardMode ? 96 * S : 64;
     sections.forEach(function (s) {
       if (!s.per) { s.blks.forEach(function (b) { b.style.top = ''; }); return; }
+      var top;
+      if (boardMode) {
+        var boardTop = (H - 900 * S) / 2;
+        top = ((hh + H - 20) / 2 - boardTop) / S;              // between the header and the frame bottom
+      } else {
+        var laneTop = hh + (s.docked ? dh : 0) + 12;
+        top = (laneTop + H - 16) / 2;                        // between the window (or header) and the screen bottom
+      }
+      // a block taller than its lane is scaled down to fit (e.g. the testimonial on a small phone)
+      var laneH = boardMode ? (H - 20 - hh) / S - 16 : (H - 16) - (hh + (s.docked ? dh : 0) + 12) - 8;
       s.blks.forEach(function (b) {
-        b.style.top = '';
-        var h = b.offsetHeight, top;
-        if (boardMode) {
-          var T0 = hh, B0 = H - 20, boardTop = (H - 900 * S) / 2;
-          top = ((T0 + B0) / 2 - boardTop) / S - h / 2;
-          top = Math.max(top, (T0 + 8 - boardTop) / S);
-        } else {
-          var laneTop = hh + (s.docked ? dh : 0) + 20, avail = H - laneTop - 24;
-          top = laneTop + Math.max(0, (avail - h) / 2);
-        }
         b.style.top = top.toFixed(1) + 'px';
+        b.style.scale = '';
+        var h = b.offsetHeight;
+        if (h > laneH) b.style.scale = (laneH / h).toFixed(3);
       });
     });
     drawAliens(prog('aliens'));
