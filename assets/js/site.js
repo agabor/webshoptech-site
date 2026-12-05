@@ -321,6 +321,7 @@
   /* ---------- autoplay timelines (seconds) ---------- */
   var tl = { build: -1, dims2: -1, rev: -1, aliens: -1, dims4: -1 };
   var DUR = { build: 2.6, dims2: 1.6, rev: 1.4, aliens: 10, dims4: 1.2 };
+  var ALIEN_PAUSE = 1.6;                                   // seconds with all aliens down before the fight starts over
   var clock = 0;
   function play(name) { tl[name] = rm ? -2 : clock; }        // -2: show the end state at once
   function prog(name) { var t = tl[name]; if (t === -1) return 0; if (t === -2) return 1; return clamp((clock - t) / DUR[name]); }
@@ -399,28 +400,33 @@
     });
     if (dock) dock.classList.toggle('gone', curSec > LAST_DOCKED);
     setTheme(sections[curSec].theme);
-    var ph = sections[Math.min(curSec, LAST_DOCKED)].id;
-    if (ph !== phase) enterPhase(ph, phase);
-    // section effects
+    var ph = curSec > LAST_DOCKED ? 'after' : sections[curSec].id;   // 'after': the window has left
+    if (ph !== phase) enterPhase(ph);
     var id = sections[curSec].id;
-    if (id === 's2' && steps[idx].k >= 1 && tl.rev === -1) play('rev');
-    if (id === 's4' && tl.dims4 === -1) play('dims4');
-    if (id === 's5') sqs.forEach(function (q) { q.style.transitionDelay = rm ? '0s' : q.dataset.d + 's'; q.style.opacity = q.dataset.o; });
+    if (curSec !== prevSec) enterSection(id, prevSec >= 0 ? sections[prevSec].id : '');
+    // the income counts up when its block arrives
+    if (id === 's2' && steps[idx].k === 1 && tl.rev === -1) play('rev');
     ensureLoop();
   }
-  function enterPhase(ph, prev) {
-    var order = DOCK_IDS.indexOf(ph), before = DOCK_IDS.indexOf(prev);
-    phase = ph; dock.dataset.ph = ph;
-    if (ph !== 'hero') { finishBuild(); }
-    if (ph === 's2' && before < order) { tl.dims2 = -1; tl.rev = -1; play('dims2'); setRev(0); }
-    if (ph === 's3' && before < order) { tl.aliens = -1; play('aliens'); }
+  // the window's effects start over every time their section comes into view, from above or below
+  function enterPhase(ph) {
+    phase = ph;
+    if (ph !== 'after') dock.dataset.ph = ph;             // while the window slides away it keeps its last content
+    if (ph === 'hero') { built = false; tl.build = -1; setBuild(0); play('build'); } else finishBuild();
+    if (ph === 's2') { tl.dims2 = -1; tl.rev = -1; updateDims(dims2, 0); setRev(0); play('dims2'); }
+    if (ph === 's3') { tl.aliens = -1; play('aliens'); }
+  }
+  function enterSection(id, prevId) {
+    if (prevId === 's5') sqs.forEach(function (q) { q.style.transitionDelay = '0s'; q.style.opacity = 0; });
+    if (id === 's4') { tl.dims4 = -1; updateDims(dims4, 0); play('dims4'); }
+    if (id === 's5') sqs.forEach(function (q) { q.style.transitionDelay = rm ? '0s' : q.dataset.d + 's'; q.style.opacity = q.dataset.o; });
   }
 
   /* ---------- one animation loop while something moves ---------- */
   var looping = false, last = 0;
   function busy() {
     if (rm) return false;
-    if (phase === 's1') return true;                       // logos keep moving
+    if (phase === 's1' || phase === 's3') return true;     // logos keep moving; the alien fight loops
     for (var k in tl) if (tl[k] >= 0 && prog(k) < 1) return true;
     return false;
   }
@@ -430,6 +436,7 @@
     if (tl.build >= 0 && !built) { setBuild(prog('build')); if (prog('build') >= 1) built = true; }
     updateDims(dims2, prog('dims2'));
     if (tl.rev !== -1) setRev(prog('rev'));
+    if (phase === 's3' && tl.aliens >= 0 && clock - tl.aliens > DUR.aliens + ALIEN_PAUSE) play('aliens');
     if (tl.aliens !== -1) drawAliens(prog('aliens'));
     updateDims(dims4, prog('dims4'));
     if (busy()) requestAnimationFrame(tick); else { looping = false; last = 0; }
@@ -495,7 +502,7 @@
     requestAnimationFrame(function () {
       doc.classList.remove('instant');
       if (heroIntro) byId.hero.blks.forEach(function (b, i) { b.style.transitionDelay = (0.15 + i * 0.12) + 's'; setCls(b, 'b-rest'); });
-      if (!built) { if (rm) finishBuild(); else { setBuild(0); play('build'); ensureLoop(); } }
+      if (rm) finishBuild(); else if (phase === 'hero') { built = false; setBuild(0); play('build'); ensureLoop(); }
     });
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); });

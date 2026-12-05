@@ -60,7 +60,7 @@ html:not(.board-mode) .top-r{gap:20px}
 html:not(.board-mode) .logo{height:26px}
 html:not(.board-mode) .top{justify-content:flex-end}
 html:not(.board-mode) .logo{left:28px;transform:translateY(-50%)}
-.logo img{height:100%;width:auto;position:absolute;left:0;top:0;transition:opacity .35s}
+.logo img,.foot-logo img{height:100%;width:auto;position:absolute;left:0;top:0;transition:opacity .45s ease}
 .logo{aspect-ratio:7200/1010}
 .lg-l,.lg-d,.lg-b{opacity:0}
 body[data-theme=ink] .lg-l,body[data-theme=paper] .lg-d,body[data-theme=blue] .lg-b{opacity:1}
@@ -267,7 +267,7 @@ html.board-mode .row5{left:64px;top:560px}
 html.board-mode .foot{min-height:72vh;padding:120px 64px 40px;justify-content:center}
 .foot .frame{z-index:0}
 .foot-in{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.foot-logo{height:clamp(30px,3.4vw,48px);width:auto}
+.foot-logo{position:relative;display:block;height:clamp(30px,3.4vw,48px);aspect-ratio:7200/1010}
 .foot-mail{display:block;margin-top:14px;font-weight:200;font-size:clamp(22px,2.6vw,40px);line-height:1.1;color:var(--lb);white-space:nowrap}
 .profiles{display:flex;flex-direction:column;gap:8px;margin-top:14px;font-weight:300;font-size:20px}
 .foot-note{position:relative;z-index:1;font-weight:300;font-size:14px;max-width:760px;line-height:1.5}
