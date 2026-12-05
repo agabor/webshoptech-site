@@ -70,7 +70,8 @@
   "dimHero": "HERO SÁV",
   "pass": "SIKERES",
   "qLabel": "VISSZAJELZÉS",
-  "qText": "„A webáruházunk összetettsége miatt különösen fontos, hogy minden frissítés után biztosak lehessünk abban, hogy a rendelési folyamat hibátlanul működik. Gábor tesztelési megoldása ezt a biztonságot adja meg: a kritikus vásárlási útvonalakat automatikusan ellenőrzi, így a problémákról még azelőtt értesülünk, hogy azok a vásárlóinkat érintenék. Megnyugtató érzés, hogy tudjuk, van egy plusz biztonsági háló a háttérben.”"
+  "qText": "„A webáruházunk összetettsége miatt különösen fontos, hogy minden frissítés után biztosak lehessünk abban, hogy a rendelési folyamat hibátlanul működik. Gábor tesztelési megoldása ezt a biztonságot adja meg: a kritikus vásárlási útvonalakat automatikusan ellenőrzi, így a problémákról még azelőtt értesülünk, hogy azok a vásárlóinkat érintenék. Megnyugtató érzés, hogy tudjuk, van egy plusz biztonsági háló a háttérben.”",
+  "fail": "HIBÁS"
  },
  "s3": {
   "label": "VÉDELEM",

@@ -88,14 +88,15 @@
   function buildShop(root) {
     root.innerHTML = '<div class="bar"><i></i><i></i><i></i><u></u></div><div class="ct"></div>';
     var ct = root.lastChild, parts = [], cells = [], nums = [];
-    function add(cls, l, t, w, h, th) {
+    function add(cls, l, t, w, h, th, off) {
       var d = document.createElement('div');
       d.className = 'part ' + cls;
+      if (off !== undefined) d.dataset.off = off;            // part replaced later in the build
       d.style.left = l + 'px'; d.style.top = t + 'px'; d.style.width = w + 'px';
       if (h) d.style.height = h + 'px';
       d.dataset.th = th; ct.appendChild(d); parts.push(d); return d;
     }
-    var box = function (l, t, w, h, th, x) { return add('box' + (x ? ' ' + x : ''), l, t, w, h, th); };
+    var box = function (l, t, w, h, th, x, off) { return add('box' + (x ? ' ' + x : ''), l, t, w, h, th, off); };
     var ln = function (l, t, w, th) { return add('ln', l, t, w, 0, th); };
     function grid(x, y, w, h, s, prob, k, a, b, parentTh) {
       for (var i = 0; i < w / s; i++) for (var j = 0; j < h / s; j++) {
@@ -112,7 +113,8 @@
       d.textContent = n; d.dataset.th = th; ct.appendChild(d); nums.push(d);
     }
     box(16, 12, 605, 34, 0.08);
-    box(16, 62, 420, 110, 0.2); box(436, 62, 185, 110, 0.5, 'rnb');
+    // the banner row builds in two parts and becomes one continuous block at the end
+    box(16, 62, 420, 110, 0.2, '', 0.97); box(436, 62, 185, 110, 0.5, 'rnb', 0.97); box(16, 62, 605, 110, 0.97);
     box(16, 188, 190, 100, 0.3); ln(16, 304, 140, 0.36); ln(16, 318, 80, 0.38);
     box(224, 188, 190, 100, 0.62); ln(224, 304, 140, 0.68); ln(224, 318, 80, 0.7);
     box(432, 188, 190, 100, 0.82); ln(432, 304, 140, 0.86); ln(432, 318, 80, 0.88);
@@ -120,10 +122,14 @@
     grid(436, 62, 185, 110, 18, 0.45, 23, 0.22, 0.46, 0.5);
     grid(224, 188, 190, 100, 19, 0.55, 21, 0.34, 0.58, 0.62);
     grid(432, 188, 190, 100, 19, 0.35, 22, 0.52, 0.78, 0.82);
-    num(596, 1, '1', 0.1); num(405, 51, '2', 0.22); num(195, 177, '3', 0.32);
+    num(596, 1, '1', 0.1); num(596, 51, '2', 0.22); num(195, 177, '3', 0.32);
     return {
       update: function (p) {
-        parts.forEach(function (d) { d.classList.toggle('on', p >= parseFloat(d.dataset.th)); });
+        parts.forEach(function (d) {
+          var gone = d.dataset.off !== undefined && p >= parseFloat(d.dataset.off);
+          d.classList.toggle('on', p >= parseFloat(d.dataset.th) && !gone);
+          d.style.visibility = gone ? 'hidden' : '';
+        });
         cells.forEach(function (c) { c.classList.toggle('on', p >= parseFloat(c.dataset.a) && p < parseFloat(c.dataset.b)); });
         nums.forEach(function (d) { d.classList.toggle('on', p >= parseFloat(d.dataset.th)); });
       }
@@ -182,6 +188,39 @@
     { k: 'v', x: 990, y1: 130, y2: 590, t: '460', lx: 977, from: 0, to: 0.6 },
     { k: 'h', x1: 1010, x2: 1376, y: 650, t: '366', ly: 666, from: 0.4, to: 1 }
   ]);
+
+  /* ---------- testing animation: magnifying glass + badges ---------- */
+  var scanEl = $('#scan'), mag = null, badges = [];
+  var CT_X = 741.5, CT_Y = 185;                          // top left of the shop's content area on the window board
+  var TARGETS = [                                        // shop parts in check order (content coordinates), and the result
+    { l: 16, t: 12, w: 605, h: 34, ok: true }, { l: 16, t: 62, w: 605, h: 110, ok: true },
+    { l: 16, t: 188, w: 190, h: 100, ok: true }, { l: 224, t: 188, w: 190, h: 100, ok: false },
+    { l: 432, t: 188, w: 190, h: 100, ok: true }, { l: 16, t: 350, w: 605, h: 28, ok: true }
+  ];
+  if (scanEl) {
+    TARGETS.forEach(function (g) {
+      var b = document.createElement('span');
+      b.className = 'badge' + (g.ok ? '' : ' fail');
+      b.textContent = g.ok ? scanEl.dataset.pass : scanEl.dataset.fail;
+      b.style.right = (1440 - (CT_X + g.l + g.w - 8)) + 'px';
+      b.style.top = (CT_Y + g.t + (g.h > 40 ? 8 : -12)) + 'px';
+      scanEl.appendChild(b); badges.push(b);
+    });
+    mag = document.createElement('div'); mag.className = 'mag';
+    mag.innerHTML = '<svg viewBox="0 0 120 120" width="120" height="120"><line x1="82" y1="82" x2="112" y2="112"/><circle cx="54" cy="54" r="34"/></svg>';
+    scanEl.appendChild(mag);
+  }
+  function updateScan(p) {
+    if (!mag) return;
+    var n = TARGETS.length, q = p * n, i = Math.min(n - 1, Math.floor(q)), u = p >= 1 ? 1 : q - i;
+    var c = function (g) { return { x: CT_X + g.l + g.w / 2, y: CT_Y + g.t + g.h / 2 }; };
+    var from = i === 0 ? { x: 1420, y: 720 } : c(TARGETS[i - 1]), to = c(TARGETS[i]);
+    var m = ease(clamp(u / 0.45));
+    var x = lerp(from.x, to.x, m), y = lerp(from.y, to.y, m) - Math.sin(m * Math.PI) * 40;   // a small hop between parts
+    mag.style.transform = 'translate(' + (x - 54).toFixed(1) + 'px,' + (y - 54).toFixed(1) + 'px)';
+    mag.style.opacity = p >= 1 ? 0 : 1;
+    badges.forEach(function (b, j) { b.classList.toggle('on', j < i || (j === i && u >= 0.62)); });
+  }
 
   /* ---------- client logos inside the window ---------- */
   var colsEl = $('#cols'), cols = [];
@@ -319,8 +358,8 @@
   function setRev(k) { if (revEl) revEl.textContent = k >= 1 ? revEl.dataset.final : fmtRev(16236972 * ease(k)); }
 
   /* ---------- autoplay timelines (seconds) ---------- */
-  var tl = { build: -1, dims2: -1, rev: -1, aliens: -1, dims4: -1 };
-  var DUR = { build: 2.6, dims2: 1.6, rev: 1.4, aliens: 10, dims4: 1.2 };
+  var tl = { build: -1, dims2: -1, scan: -1, rev: -1, aliens: -1, dims4: -1 };
+  var DUR = { build: 2.6, dims2: 1.6, scan: 5.4, rev: 1.4, aliens: 10, dims4: 1.2 };
   var ALIEN_PAUSE = 1.6;                                   // seconds with all aliens down before the fight starts over
   var clock = 0;
   function play(name) { tl[name] = rm ? -2 : clock; }        // -2: show the end state at once
@@ -417,7 +456,7 @@
     phase = ph;
     if (ph !== 'after') dock.dataset.ph = ph;             // while the window slides away it keeps its last content
     if (ph === 'hero') { built = false; tl.build = -1; setBuild(0); play('build'); } else finishBuild();
-    if (ph === 's2') { tl.dims2 = -1; tl.rev = -1; updateDims(dims2, 0); setRev(0); play('dims2'); }
+    if (ph === 's2') { tl.dims2 = -1; tl.rev = -1; tl.scan = -1; updateDims(dims2, 0); updateScan(0); setRev(0); play('dims2'); play('scan'); }
     if (ph === 's3') { tl.aliens = -1; play('aliens'); }
   }
   function enterSection(id, prevId) {
@@ -439,6 +478,7 @@
     if (phase === 's1' && !rm) moveCols(dt);
     if (tl.build >= 0 && !built) { setBuild(prog('build')); if (prog('build') >= 1) built = true; }
     updateDims(dims2, prog('dims2'));
+    if (tl.scan !== -1) updateScan(prog('scan'));
     if (tl.rev !== -1) setRev(prog('rev'));
     if (phase === 's3' && tl.aliens >= 0 && clock - tl.aliens > DUR.aliens + ALIEN_PAUSE) play('aliens');
     if (tl.aliens !== -1) drawAliens(prog('aliens'));

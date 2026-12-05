@@ -70,7 +70,8 @@
   "dimHero": "HERO BANNER",
   "pass": "PASS",
   "qLabel": "TESTIMONIAL",
-  "qText": "“Because our webshop is so complex, it is especially important that after every update we can be sure the ordering process works flawlessly. Gábor's testing solution gives us exactly that confidence: it automatically checks the critical purchase paths, so we hear about problems before they affect our customers. It is reassuring to know there is an extra safety net in the background.”"
+  "qText": "“Because our webshop is so complex, it is especially important that after every update we can be sure the ordering process works flawlessly. Gábor's testing solution gives us exactly that confidence: it automatically checks the critical purchase paths, so we hear about problems before they affect our customers. It is reassuring to know there is an extra safety net in the background.”",
+  "fail": "FAIL"
  },
  "s3": {
   "label": "PROTECTION",

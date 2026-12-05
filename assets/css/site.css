@@ -350,3 +350,13 @@ html:not(.board-mode) .dock-in{border-bottom:0}
 html:not(.board-mode) #s4 .lyr{display:none}
 html:not(.board-mode) .quote blockquote{font-size:15px;line-height:1.5}
 html:not(.board-mode) .quote{padding:16px 18px}
+
+/* testing animation: a magnifying glass checks the shop part by part, a badge pops up on each */
+html .dboard>.scan{left:0;top:0;width:1440px;height:900px;pointer-events:none}
+.scan .mag{position:absolute;left:0;top:0;width:120px;height:120px;transition:opacity .3s}
+.scan .mag circle{fill:color-mix(in srgb,var(--bgf) 35%,transparent);stroke:var(--fg);stroke-width:2.5}
+.scan .mag line{stroke:var(--fg);stroke-width:7;stroke-linecap:square}
+.scan .badge{position:absolute;padding:3px 10px;border:1px solid var(--fg);background:var(--bgf);color:var(--fg);font:500 12px/1.4 var(--mono);letter-spacing:.12em;
+  opacity:0;transform:scale(.5);transform-origin:100% 0;transition:opacity .2s ease,transform .4s cubic-bezier(.3,1.7,.5,1)}
+.scan .badge.on{opacity:1;transform:none}
+.scan .badge.fail{background:var(--fg);color:var(--bgf)}
