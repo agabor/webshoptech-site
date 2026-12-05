@@ -251,18 +251,23 @@
   /* ---------- pixel aliens inside the window ---------- */
   var alien = $('#alien'), alienCtx = alien && alien.getContext('2d'), alienZ = 1;
   var AS = 0.82, AX = 752, AY = 190;                     // alien field scale and position on the window board
+  // three alien kinds, two frames each (legs and arms move)
   var SP = [
-    ['X.......X', '.X.XXX.X.', '..XXXXX..', '.XX.X.XX.', 'XXXXXXXXX', 'X.XXXXX.X', '..X...X..'],
-    ['..XXXXX..', '.XXXXXXX.', 'XX.XXX.XX', 'XXXXXXXXX', '.X.XXX.X.', 'X.X...X.X', '.X.....X.'],
-    ['...XXX...', '..XXXXX..', '.XXXXXXX.', 'XX.XXX.XX', 'XXXXXXXXX', '.XX...XX.', 'X.......X']
+    [['X.......X', '.X.XXX.X.', '..XXXXX..', '.XX.X.XX.', 'XXXXXXXXX', 'X.XXXXX.X', '..X...X..'],
+     ['X.......X', '.X.XXX.X.', '..XXXXX..', '.XX.X.XX.', 'XXXXXXXXX', '.XXXXXXX.', '.X.....X.']],
+    [['..XXXXX..', '.XXXXXXX.', 'XX.XXX.XX', 'XXXXXXXXX', '.X.XXX.X.', 'X.X...X.X', '.X.....X.'],
+     ['..XXXXX..', '.XXXXXXX.', 'XX.XXX.XX', 'XXXXXXXXX', '.X.XXX.X.', '.X.X.X.X.', 'X.......X']],
+    [['...XXX...', '..XXXXX..', '.XXXXXXX.', 'XX.XXX.XX', 'XXXXXXXXX', '.XX...XX.', 'X.......X'],
+     ['...XXX...', '..XXXXX..', '.XXXXXXX.', 'XX.XXX.XX', 'XXXXXXXXX', '..XX.XX..', '.X.....X.']]
   ];
+  var FX = 0, FY = 0;                                   // formation offset: shuffles sideways, steps down during a round
   var order = [];
   [2, 1, 0].forEach(function (row) { for (var col = 0; col < 6; col++) order.push({ row: row, col: col, k: order.length }); });
   var s3data = $('#s3data'), types = [], typesUp = [];
   if (s3data) { types = JSON.parse(s3data.dataset.types); typesUp = JSON.parse(s3data.dataset.up); }
   var logEl = $('#logl'), cntEl = $('#cnt'), tlabel = $('#tlabel'), logKey = '';
   var TOTAL = 18;
-  var ax = function (o) { return 20 + o.col * 120; }, ay = function (o) { return 30 + o.row * 100; };
+  var ax = function (o) { return 20 + o.col * 120 + FX; }, ay = function (o) { return 30 + o.row * 100 + FY; };
   var tcx = function (o) { return ax(o) + 27; }, tcy = function (o) { return ay(o) + 21; };
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function stamp(k) { var s = 22 * 3600 + 41 * 60 + 7 + k * 3; return pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
@@ -272,6 +277,9 @@
     var ctx = alienCtx;
     ctx.setTransform(alienZ, 0, 0, alienZ, 0, 0);
     ctx.clearRect(0, 0, 760, 420);
+    // the formation comes down from the top in pixel steps while shuffling sideways
+    FY = Math.round((-70 + p * 96) / 6) * 6;
+    FX = rm ? 0 : Math.round(Math.sin(clock * 1.3) * 3) * 6;
     var q = p * TOTAL, n = Math.min(TOTAL, Math.floor(q)), u = n >= TOTAL ? 0 : q - n;
     var cur = n < TOTAL ? order[n] : null;
     var prev = n > 0 ? order[n - 1] : order[0];
@@ -288,11 +296,14 @@
       }
       var target = cur && o.k === n && u > 0.45;
       ctx.fillStyle = target ? '#7caad3' : '#ffffff';
-      var g = SP[(o.row + o.col) % 3];
+      // each alien flaps between its two frames at its own rhythm and bobs a little
+      var fr = rm ? 0 : Math.floor(clock * (1.8 + rnd(o.k, 71) * 0.8) + rnd(o.k, 72) * 2) % 2;
+      var bob = rm ? 0 : Math.round(Math.sin(clock * 2.4 + o.k * 1.7) * 1.5) * 2;
+      var g = SP[(o.row + o.col) % 3][fr];
       for (var yy = 0; yy < 7; yy++) for (var xx = 0; xx < 9; xx++) {
         if (g[yy].charAt(xx) !== 'X') continue;
         if (target && rnd(xx * 7 + yy + o.k, 40) > 0.75 + (0.25 - 0.25 * clamp((u - 0.45) / 0.27))) continue;
-        ctx.fillRect(x0 + xx * U, y0 + yy * U, U - 1, U - 1);
+        ctx.fillRect(x0 + xx * U, y0 + bob + yy * U, U - 1, U - 1);
       }
     });
     if (cur) {
