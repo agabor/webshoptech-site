@@ -1,12 +1,13 @@
 /* webshop.tech one-pager. No dependencies.
-   Desktop ("board mode"): every section is a frame the size of the window with a 1440-wide drawing
-   board scaled into it. The drafting grid ("paper") moves all the time at about a third of the
-   scroll. A frame scrolls in and, in the sections marked data-scroll, sticks while its text blocks
-   scroll through it one after another (in at the bottom, out at the top); then the frame scrolls on.
-   The whole page has one colour at a time. One webshop window stays still while the first four
-   sections pass: it builds up on load, shows the client logos, gets measured, and is attacked by
-   pixel aliens. Phones and "reduce motion" get a plain scrolling layout with the window pinned
-   under the header. */
+   The page is a sequence of states ("steps"): the hero, then one step per text block in the
+   sections marked data-scroll, then contact and the footer. Scrolling moves over invisible snap
+   points (one per step, CSS scroll snap), so the page always comes to rest on a step. Every section
+   frame, the webshop window and the footer is a fixed layer; when the step changes, the script
+   moves them and the motion plays by itself: a block leaves, the next one comes in fast and
+   settles; at a section change the frame slides away and the next one arrives already carrying its
+   first block. The drafting grid ("paper") follows the scroll continuously at about a third of its
+   speed. The page has one colour at a time. Effects autoplay when their section is shown: the shop
+   builds up, client logos move, dimension lines draw, the income counts up, aliens are shot. */
 (function () {
   'use strict';
 
@@ -19,11 +20,9 @@
   var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   var rnd = function (i, k) { var x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 
-  var COLORS = { blue: '#005bab', paper: '#f7f9fb', ink: '#191919' };
   var rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
   var W = innerWidth, H = innerHeight, DPR = Math.min(2, window.devicePixelRatio || 1);
-  var boardMode = false, motion = false, rm = false, S = 1;
+  var boardMode = false, rm = false, S = 1;
 
   /* ---------- language preference ---------- */
   $$('[data-lang]').forEach(function (a) {
@@ -63,89 +62,81 @@
     cdu.textContent = d === 1 ? cdu.dataset.one : cdu.dataset.many;
   })();
 
-  /* ---------- sections ---------- */
-  var slides = $$('.slide').map(function (sec, i) {
-    return {
-      sec: sec, id: sec.id, stage: $('.stage', sec), tb: $('.tb', sec), board: $('.board', sec),
-      theme: sec.dataset.theme, next: sec.dataset.next, scroll: !!sec.dataset.scroll, pinLen: 0, seed: i + 1,
-      blks: $$('.blk', sec).map(function (el) { return { el: el, h: 0, start: 0, len: 0, st: 0 }; }),
-      depth: $$('[data-depth]', sec).map(function (el) { return { el: el, k: parseFloat(el.dataset.depth) }; }),
-      p: -1
-    };
+  /* ---------- sections and steps ---------- */
+  var DOCK_IDS = ['hero', 's1', 's2', 's3'];
+  var sections = $$('.slide').map(function (sec) {
+    return { el: sec.querySelector('.stage'), sec: sec, id: sec.id, board: $('.board', sec), theme: sec.dataset.theme,
+      per: !!sec.dataset.scroll, blks: $$('.blk', sec), tb: $('.tb', sec), docked: DOCK_IDS.indexOf(sec.id) >= 0 };
   });
-  var byId = {}; slides.forEach(function (s) { byId[s.id] = s; });
   var footer = $('#footer');
+  if (footer) sections.push({ el: footer, sec: footer, id: 'footer', board: null, theme: 'ink', per: false, blks: [], docked: false });
+  var byId = {}; sections.forEach(function (s) { byId[s.id] = s; });
 
-  /* ---------- layout ---------- */
-  function layout() {
-    rm = rmQuery.matches;
-    W = innerWidth; H = innerHeight;
-    boardMode = W >= 900 && H >= 480 && !rm;
-    motion = boardMode;
-    S = boardMode ? clamp(Math.min(W / 1440, H / 900), 0.5, 1.6) : 1;
-    doc.classList.toggle('board-mode', boardMode);
-    doc.classList.toggle('pinned', motion);
-    doc.classList.toggle('no-anim', rm);
-    doc.style.setProperty('--s', S.toFixed(4));
-    doc.style.setProperty('--m', clamp((W - 56) / 640, 0.3, 1).toFixed(4));
-    var T0 = 96 * S, B0 = H - 20;                           // visible part of a frame: under the header .. frame bottom
-    slides.forEach(function (s) {
-      s.stage.style.height = boardMode ? H + 'px' : '';
-      if (!motion) s.depth.forEach(function (d) { d.el.style.transform = ''; });
-      s.p = -1;
-      s.blks.forEach(function (b) { b.el.style.top = ''; b.el.style.visibility = ''; b.h = b.el.offsetHeight; });
-      if (boardMode && s.scroll) {
-        // every block gets its own stretch of scrolling, one after another, so only one is in the frame;
-        // the frame sticks for all of them
-        var acc = 0;
-        s.blks.forEach(function (b) { b.start = acc; b.len = Math.round((B0 - T0 + b.h * S) * BLOCK_SCROLL); acc += b.len; b.el.classList.add('in'); });
-        s.pinLen = acc;
-        s.sec.style.height = (H + s.pinLen) + 'px';
-      } else {
-        s.pinLen = 0; s.sec.style.height = '';
+  var steps = [];
+  sections.forEach(function (s, i) {
+    s.n = s.per ? s.blks.length : 1;
+    s.first = steps.length;
+    for (var k = 0; k < s.n; k++) steps.push({ s: i, k: k });
+  });
+  var rail = document.createElement('div');
+  rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true');
+  steps.forEach(function () { var d = document.createElement('div'); d.className = 'snap'; rail.appendChild(d); });
+  document.body.appendChild(rail);
+  var LAST_DOCKED = sections.reduce(function (m, s, i) { return s.docked ? i : m; }, 0);
+
+  /* ---------- wireframe shop ---------- */
+  function buildShop(root) {
+    root.innerHTML = '<div class="bar"><i></i><i></i><i></i><u></u></div><div class="ct"></div>';
+    var ct = root.lastChild, parts = [], cells = [], nums = [];
+    function add(cls, l, t, w, h, th) {
+      var d = document.createElement('div');
+      d.className = 'part ' + cls;
+      d.style.left = l + 'px'; d.style.top = t + 'px'; d.style.width = w + 'px';
+      if (h) d.style.height = h + 'px';
+      d.dataset.th = th; ct.appendChild(d); parts.push(d); return d;
+    }
+    var box = function (l, t, w, h, th, x) { return add('box' + (x ? ' ' + x : ''), l, t, w, h, th); };
+    var ln = function (l, t, w, th) { return add('ln', l, t, w, 0, th); };
+    function grid(x, y, w, h, s, prob, k, a, b, parentTh) {
+      for (var i = 0; i < w / s; i++) for (var j = 0; j < h / s; j++) {
+        if (rnd(i * 31 + j, k) >= prob) continue;
+        var c = document.createElement('div');
+        c.className = 'cell';
+        c.style.cssText = 'left:' + (x + i * s) + 'px;top:' + (y + j * s) + 'px;width:' + (s - 2) + 'px;height:' + (s - 2) + 'px';
+        c.dataset.a = lerp(a, b, rnd(i * 17 + j, k + 5)); c.dataset.b = parentTh;
+        ct.appendChild(c); cells.push(c);
       }
-    });
-    layoutDock();
-    sizeCanvases();
+    }
+    function num(l, t, n, th) {
+      var d = document.createElement('div'); d.className = 'num'; d.style.left = l + 'px'; d.style.top = t + 'px';
+      d.textContent = n; d.dataset.th = th; ct.appendChild(d); nums.push(d);
+    }
+    box(16, 12, 605, 34, 0.08);
+    box(16, 62, 420, 110, 0.2); box(436, 62, 185, 110, 0.5, 'rnb');
+    box(16, 188, 190, 100, 0.3); ln(16, 304, 140, 0.36); ln(16, 318, 80, 0.38);
+    box(224, 188, 190, 100, 0.62); ln(224, 304, 140, 0.68); ln(224, 318, 80, 0.7);
+    box(432, 188, 190, 100, 0.82); ln(432, 304, 140, 0.86); ln(432, 318, 80, 0.88);
+    box(16, 350, 605, 28, 0.92);
+    grid(436, 62, 185, 110, 18, 0.45, 23, 0.22, 0.46, 0.5);
+    grid(224, 188, 190, 100, 19, 0.55, 21, 0.34, 0.58, 0.62);
+    grid(432, 188, 190, 100, 19, 0.35, 22, 0.52, 0.78, 0.82);
+    num(596, 1, '1', 0.1); num(405, 51, '2', 0.22); num(195, 177, '3', 0.32);
+    return {
+      update: function (p) {
+        parts.forEach(function (d) { d.classList.toggle('on', p >= parseFloat(d.dataset.th)); });
+        cells.forEach(function (c) { c.classList.toggle('on', p >= parseFloat(c.dataset.a) && p < parseFloat(c.dataset.b)); });
+        nums.forEach(function (d) { d.classList.toggle('on', p >= parseFloat(d.dataset.th)); });
+      }
+    };
   }
-
-  /* progress of a section through the window: 0 = its top enters at the bottom, 1 = its bottom leaves at the top */
-  function progress(r) {
-    if (rm) return 1;
-    return clamp((H - r.top) / (H + r.height));
+  var shop = $('#shop1') && buildShop($('#shop1'));
+  var buildEl = $('#build'), built = false;
+  function setBuild(k) {
+    if (!shop) return;
+    shop.update(k >= 1 ? 1 : k * 0.995);
+    if (buildEl) buildEl.textContent = Math.round(clamp(k / 0.92) * 100) + '%';
   }
-
-  /* ---------- parallax ---------- */
-  function parallax(s, r) {
-    if (!motion) return;
-    var sr = s.stage.getBoundingClientRect();
-    var d = (sr.top + sr.height / 2 - H / 2) / S;            // board px from the window centre
-    s.depth.forEach(function (o) { o.el.style.transform = 'translate3d(0,' + (d * o.k).toFixed(1) + 'px,0)'; });
-  }
-
-  /* ---------- text blocks ---------- */
-  // sections that do not stick: a block slides in when it reaches the lower part of the window
-  function reveals(s) {
-    s.blks.forEach(function (b) { b.el.classList.toggle('in', rm || b.el.getBoundingClientRect().top < H * 0.86); });
-  }
-  // sticking sections: the blocks pass through the frame one after another. Within its stretch a
-  // block comes in fast, slows down to almost a stop in the middle of the frame, then leaves fast.
-  var BLOCK_SCROLL = 1.5;                                  // scroll distance per block, relative to its path
-  function glide(t) { var x = t - 0.5; return 0.5 + 3.2 * x * x * x + 0.2 * x; }   // 0..1, slope 0.2 in the middle
-  function scrollBlocks(s, r) {
-    var u = clamp(-r.top, 0, s.pinLen);
-    var bt = s.board.getBoundingClientRect().top, T0 = 96 * S, B0 = H - 20;
-    var ft = s.stage.getBoundingClientRect().top;          // the frame's own top (0 while it sticks)
-    s.blks.forEach(function (b) {
-      var t = clamp((u - b.start) / b.len);
-      var path = B0 - T0 + b.h * S;                        // from just below the frame to just under the header
-      b.st = ft + B0 - glide(t) * path;
-      // outside its own stretch a block waits out of sight (below before, above after)
-      b.el.style.visibility = t > 0 && t < 1 ? '' : 'hidden';
-      b.el.style.top = ((b.st - bt) / S).toFixed(1) + 'px';
-    });
-    return s.pinLen ? u / s.pinLen : 0;
-  }
+  function finishBuild() { if (!built) { built = true; setBuild(1); } }
 
   /* ---------- dimension lines (SVG) ---------- */
   function buildDims(svg, list) {
@@ -172,153 +163,55 @@
     });
   }
   function updateDims(items, p) {
+    if (!items) return;
     items.forEach(function (it) {
       var f = clamp((p - it.d.from) / (it.d.to - it.d.from));
       it.m.style.strokeDashoffset = String(1 - f);
       it.g.classList.toggle('dn', f >= 0.98);
     });
   }
+  var dsv = $('#dims2'), dims2, dims4;
+  if (dsv) dims2 = buildDims(dsv, [
+    { k: 'h', x1: 740, x2: 1380, y: 128, t: '1280 PX', ly: 104, from: 0, to: 0.3 },
+    { k: 'v', x: 1408, y1: 150, y2: 610, t: '800 PX', lx: 1426, from: 0.2, to: 0.5 },
+    { k: 'v', x: 716, y1: 246, y2: 357, t: dsv.dataset.hero, lx: 696, from: 0.45, to: 0.7 },
+    { k: 'h', x1: 966, x2: 1156, y: 640, t: dsv.dataset.card, ly: 654, from: 0.65, to: 1, ext: [966, 1156], extFrom: 480 }
+  ]);
+  var d4 = $('#dims4');
+  if (d4) dims4 = buildDims(d4, [
+    { k: 'v', x: 990, y1: 130, y2: 590, t: '460', lx: 977, from: 0, to: 0.6 },
+    { k: 'h', x1: 1010, x2: 1376, y: 650, t: '366', ly: 666, from: 0.4, to: 1 }
+  ]);
 
-  /* ---------- wireframe shop ---------- */
-  function buildShop(root, full) {
-    root.innerHTML = '<div class="bar"><i></i><i></i><i></i><u></u></div><div class="ct"></div>';
-    var ct = root.lastChild, parts = [], cells = [], nums = [];
-    function add(cls, l, t, w, h, th) {
-      var d = document.createElement('div');
-      d.className = 'part ' + cls + (full ? ' on' : '');
-      d.style.left = l + 'px'; d.style.top = t + 'px'; d.style.width = w + 'px';
-      if (h) d.style.height = h + 'px';
-      d.dataset.th = th; ct.appendChild(d); parts.push(d); return d;
-    }
-    var box = function (l, t, w, h, th, x) { return add('box' + (x ? ' ' + x : ''), l, t, w, h, th); };
-    var ln = function (l, t, w, th) { return add('ln', l, t, w, 0, th); };
-    function grid(x, y, w, h, s, prob, k, a, b, parentTh) {
-      for (var i = 0; i < w / s; i++) for (var j = 0; j < h / s; j++) {
-        if (rnd(i * 31 + j, k) >= prob) continue;
-        var c = document.createElement('div');
-        c.className = 'cell';
-        c.style.cssText = 'left:' + (x + i * s) + 'px;top:' + (y + j * s) + 'px;width:' + (s - 2) + 'px;height:' + (s - 2) + 'px';
-        c.dataset.a = lerp(a, b, rnd(i * 17 + j, k + 5)); c.dataset.b = parentTh;
-        ct.appendChild(c); cells.push(c);
-      }
-    }
-    function num(l, t, n, th) {
-      var d = document.createElement('div'); d.className = 'num'; d.style.left = l + 'px'; d.style.top = t + 'px';
-      d.textContent = n; d.dataset.th = th; ct.appendChild(d); nums.push(d);
-    }
-    if (full) {
-      box(16, 12, 605, 34, 0); box(16, 62, 605, 110, 0);
-      [16, 224, 432].forEach(function (x) { box(x, 188, 190, 100, 0); ln(x, 304, 140, 0); ln(x, 318, 80, 0); });
-      box(16, 350, 605, 28, 0);
-    } else {
-      box(16, 12, 605, 34, 0.08);
-      box(16, 62, 420, 110, 0.2); box(436, 62, 185, 110, 0.5, 'rnb');
-      box(16, 188, 190, 100, 0.3); ln(16, 304, 140, 0.36); ln(16, 318, 80, 0.38);
-      box(224, 188, 190, 100, 0.62); ln(224, 304, 140, 0.68); ln(224, 318, 80, 0.7);
-      box(432, 188, 190, 100, 0.82); ln(432, 304, 140, 0.86); ln(432, 318, 80, 0.88);
-      box(16, 350, 605, 28, 0.92);
-      grid(436, 62, 185, 110, 18, 0.45, 23, 0.22, 0.46, 0.5);
-      grid(224, 188, 190, 100, 19, 0.55, 21, 0.34, 0.58, 0.62);
-      grid(432, 188, 190, 100, 19, 0.35, 22, 0.52, 0.78, 0.82);
-      num(596, 1, '1', 0.1); num(405, 51, '2', 0.22); num(195, 177, '3', 0.32);
-    }
-    return {
-      update: function (p) {
-        parts.forEach(function (d) { d.classList.toggle('on', p >= parseFloat(d.dataset.th)); });
-        cells.forEach(function (c) { c.classList.toggle('on', p >= parseFloat(c.dataset.a) && p < parseFloat(c.dataset.b)); });
-        nums.forEach(function (d) { d.classList.toggle('on', p >= parseFloat(d.dataset.th)); });
-      }
-    };
-  }
-
-  /* ---------- hero: the shop builds up once, on load ---------- */
-  var shop1 = $('#shop1') && buildShop($('#shop1'), false);
-  var buildEl = $('#build');
-  function setBuild(k) {
-    if (!shop1) return;
-    shop1.update(k >= 1 ? 1 : k * 0.995);
-    if (buildEl) buildEl.textContent = Math.round(clamp(k / 0.92) * 100) + '%';
-  }
-  var built = false;
-  function finishBuild() { if (!built) { built = true; setBuild(1); } }
-  function runBuild() {
-    if (rm) { finishBuild(); return; }
-    setBuild(0);
-    var t0 = null, DUR = 2600;
-    function step(ts) {
-      if (built) return;
-      if (t0 === null) t0 = ts;
-      var k = clamp((ts - t0) / DUR);
-      setBuild(k);
-      if (k < 1) requestAnimationFrame(step); else built = true;
-    }
-    setTimeout(function () { requestAnimationFrame(step); }, 350);
-  }
-
-  /* ---------- section 1: client logos in columns, moving with the scroll ---------- */
+  /* ---------- client logos inside the window ---------- */
   var colsEl = $('#cols'), cols = [];
   var LOGO_STEP = 130;                                   // cell 110 + gap 20 (board px)
   if (colsEl) {
-    var logos = $$('.clients img').map(function (img) { return { src: img.getAttribute('src'), alt: img.alt }; });
+    var logos = $$('.clients img').map(function (img) { return img.getAttribute('src'); });
     var n = logos.length;
     for (var c = 0; c < 3; c++) {
       var col = document.createElement('div'); col.className = 'col';
       for (var rep = 0; rep < 2; rep++) for (var j = 0; j < n; j++) {
         var idx = (j + c * 2) % n;
         var cell = document.createElement('div'); cell.className = 'lc';
-        cell.innerHTML = '<span>C-' + ('0' + (idx + 1)).slice(-2) + '</span><img alt="" loading="lazy" src="' + logos[idx].src + '">';
+        cell.innerHTML = '<span>C-' + ('0' + (idx + 1)).slice(-2) + '</span><img alt="" loading="lazy" src="' + logos[idx] + '">';
         col.appendChild(cell);
       }
       colsEl.appendChild(col);
-      cols.push({ el: col, dir: c % 2 ? 1 : -1, speed: 900 + c * 200, phase: c * 260, loop: n * LOGO_STEP });
+      cols.push({ el: col, dir: c % 2 ? 1 : -1, speed: 34 + c * 9, v: c * 260, loop: n * LOGO_STEP });
     }
   }
-  function updateCols(p) {
+  function moveCols(dt) {
     cols.forEach(function (o) {
-      var v = (o.phase + p * o.speed) % o.loop;
-      var y = o.dir < 0 ? -v : -(o.loop - v);
+      o.v = (o.v + dt * o.speed) % o.loop;
+      var y = o.dir < 0 ? -o.v : -(o.loop - o.v);
       o.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
     });
   }
 
-  /* ---------- canvases ---------- */
+  /* ---------- pixel aliens inside the window ---------- */
   var alien = $('#alien'), alienCtx = alien && alien.getContext('2d'), alienZ = 1;
-  var AS = 0.82, AX = 752, AY = 190;                     // alien field: scale and position in the window (board px)
-  function sizeCanvases() {
-    if (alien) {
-      alienZ = (boardMode ? S : dockScale) * AS * DPR;
-      alien.width = Math.round(760 * alienZ); alien.height = Math.round(420 * alienZ);
-    }
-  }
-
-  /* ---------- pinned webshop window ---------- */
-  var dock = $('#dock'), dockIn = $('#dockin'), dboard = $('#dboard'), dockScale = 1;
-  var DOCK_IDS = ['hero', 's1', 's2', 's3'];
-  function layoutDock() {
-    if (!dock) return;
-    if (boardMode) {
-      dboard.style.transform = ''; dockIn.style.height = ''; doc.style.removeProperty('--dh');
-    } else {
-      // phones: show the window area of the board (x 730..1390, y 100..650) across the screen width
-      dockScale = clamp(Math.min((W - 24) / 660, H * 0.42 / 550), 0.3, 1);
-      dboard.style.transform = 'translate(' + ((W - 660 * dockScale) / 2 - 730 * dockScale).toFixed(1) + 'px,' + (-100 * dockScale).toFixed(1) + 'px) scale(' + dockScale.toFixed(4) + ')';
-      var dh = Math.round(550 * dockScale);
-      dockIn.style.height = dh + 'px';
-      doc.style.setProperty('--dh', dh + 'px');
-    }
-  }
-  function updateDock() {
-    if (!dock) return;
-    var y = boardMode ? H * 0.55 : dockIn.getBoundingClientRect().bottom + 40;
-    var ph = 'hero';
-    DOCK_IDS.forEach(function (id) {
-      var s = byId[id]; if (!s) return;
-      if (s.sec.getBoundingClientRect().top <= y) ph = id;
-    });
-    if (ph !== dock.dataset.ph) { dock.dataset.ph = ph; if (ph !== 'hero') finishBuild(); }
-  }
-
-  /* ---------- section 3: pixel aliens ---------- */
+  var AS = 0.82, AX = 752, AY = 190;                     // alien field scale and position on the window board
   var SP = [
     ['X.......X', '.X.XXX.X.', '..XXXXX..', '.XX.X.XX.', 'XXXXXXXXX', 'X.XXXXX.X', '..X...X..'],
     ['..XXXXX..', '.XXXXXXX.', 'XX.XXX.XX', 'XXXXXXXXX', '.X.XXX.X.', 'X.X...X.X', '.X.....X.'],
@@ -406,105 +299,164 @@
       logEl.innerHTML = rows.join('');
     }
   }
-  // shooting starts when the protection section's top passes 60% of the window and ends when the
-  // pinned window lets go (the section's bottom reaches the bottom of the window)
-  function alienProgress(s, r) {
-    if (rm) return 1;
-    if (boardMode && s.scroll) return s.p;                  // the whole time the frame sticks
-    return clamp((0.6 * H - r.top) / Math.max(1, r.height - 0.4 * H));
-  }
 
-  /* ---------- section 5: outlined pixel squares ---------- */
+  /* ---------- contact: outlined pixel squares ---------- */
   var pxs = $('#pxs'), sqs = [];
   if (pxs) {
     for (var k = 0; k < 30; k++) {
       var sq = document.createElement('i'); sq.className = 'sq';
       var sz = rnd(k, 63) > 0.5 ? 20 : 10;
-      sq.style.cssText = 'left:' + Math.round(rnd(k, 61) * 380) + 'px;top:' + Math.round(rnd(k, 62) * 80) + 'px;width:' + sz + 'px;height:' + sz + 'px';
-      sq.dataset.at = (0.18 + 0.25 * rnd(k, 61)).toFixed(2); sq.dataset.o = (0.2 + 0.8 * rnd(k, 64)).toFixed(2);
+      sq.style.cssText = 'left:' + Math.round(rnd(k, 61) * 380) + 'px;top:' + Math.round(rnd(k, 62) * 80) + 'px;width:' + sz + 'px;height:' + sz + 'px;opacity:0';
+      sq.dataset.d = (0.2 + 1.2 * rnd(k, 61)).toFixed(2); sq.dataset.o = (0.2 + 0.8 * rnd(k, 64)).toFixed(2);
       pxs.appendChild(sq); sqs.push(sq);
     }
   }
 
-  /* ---------- per-section setup ---------- */
-  if ($('#shop2')) buildShop($('#shop2'), true);
-  var dims2, dims4;
-  var dsv = $('#dims2');
-  if (dsv) dims2 = buildDims(dsv, [
-    { k: 'h', x1: 740, x2: 1380, y: 128, t: '1280 PX', ly: 104, from: 0.03, to: 0.15 },
-    { k: 'v', x: 1408, y1: 150, y2: 610, t: '800 PX', lx: 1426, from: 0.1, to: 0.22 },
-    { k: 'v', x: 716, y1: 246, y2: 357, t: dsv.dataset.hero, lx: 696, from: 0.17, to: 0.29 },
-    { k: 'h', x1: 966, x2: 1156, y: 640, t: dsv.dataset.card, ly: 654, from: 0.24, to: 0.36, ext: [966, 1156], extFrom: 480 }
-  ]);
-  var d4 = $('#dims4');
-  if (d4) dims4 = buildDims(d4, [
-    { k: 'v', x: 990, y1: 130, y2: 590, t: '460', lx: 977, from: 0.2, to: 0.36 },
-    { k: 'h', x1: 1010, x2: 1376, y: 650, t: '366', ly: 666, from: 0.26, to: 0.42 }
-  ]);
+  /* ---------- income count-up ---------- */
   var revEl = $('#rev');
   var nf = new Intl.NumberFormat(lang === 'hu' ? 'hu-HU' : 'en-US');
   function fmtRev(v) { var s = nf.format(Math.round(v)); return lang === 'hu' ? s.replace(/\s/g, ' ') + ' €' : '€' + s; }
+  function setRev(k) { if (revEl) revEl.textContent = k >= 1 ? revEl.dataset.final : fmtRev(16236972 * ease(k)); }
 
-  function updateSlide(s, p, r) {
-    switch (s.id) {
-      case 's1': updateCols(p); break;
-      case 's2':
-        dims2 && updateDims(dims2, p);
-        // the income counts up while its block rises through the lower part of the frame
-        var rb = s.blks[1], k = boardMode && rb ? clamp((H * 0.95 - rb.st) / (H * 0.4)) : clamp((p - 0.12) / 0.3);
-        if (revEl) revEl.textContent = k >= 1 ? revEl.dataset.final : fmtRev(16236972 * ease(k));
-        break;
-      case 's3': s.p = p; drawAliens(alienProgress(s, r)); break;
-      case 's4': dims4 && updateDims(dims4, p); break;
-      case 's5':
-        sqs.forEach(function (q) { q.style.opacity = p >= parseFloat(q.dataset.at) ? q.dataset.o : 0; });
-        break;
+  /* ---------- autoplay timelines (seconds) ---------- */
+  var tl = { build: -1, dims2: -1, rev: -1, aliens: -1, dims4: -1 };
+  var DUR = { build: 2.6, dims2: 1.6, rev: 1.4, aliens: 10, dims4: 1.2 };
+  var clock = 0;
+  function play(name) { tl[name] = rm ? -2 : clock; }        // -2: show the end state at once
+  function prog(name) { var t = tl[name]; if (t === -1) return 0; if (t === -2) return 1; return clamp((clock - t) / DUR[name]); }
+
+  /* ---------- layout ---------- */
+  var dock = $('#dock'), dockIn = $('#dockin'), dboard = $('#dboard'), dockScale = 1, dh = 0;
+  function layout() {
+    rm = rmQuery.matches;
+    W = innerWidth; H = innerHeight;
+    boardMode = W >= 900 && H >= 480;
+    S = boardMode ? clamp(Math.min(W / 1440, H / 900), 0.5, 1.6) : 1;
+    doc.classList.toggle('board-mode', boardMode);
+    doc.classList.toggle('no-anim', rm);
+    doc.style.setProperty('--s', S.toFixed(4));
+    doc.style.setProperty('--m', clamp((W - 48) / 640, 0.3, 1).toFixed(4));
+    doc.style.setProperty('--bd', ((boardMode ? H / S : H) * 0.55).toFixed(0) + 'px');
+    // the window
+    if (boardMode) {
+      dboard.style.transform = ''; dockIn.style.height = ''; doc.style.removeProperty('--dh'); dh = 0;
+    } else {
+      dockScale = clamp(Math.min((W - 24) / 660, H * 0.4 / 550), 0.3, 1);
+      dboard.style.transform = 'translate(' + ((W - 660 * dockScale) / 2 - 730 * dockScale).toFixed(1) + 'px,' + (-100 * dockScale).toFixed(1) + 'px) scale(' + dockScale.toFixed(4) + ')';
+      dh = Math.round(550 * dockScale);
+      dockIn.style.height = dh + 'px';
+      doc.style.setProperty('--dh', dh + 'px');
     }
-  }
-
-  /* ---------- header colour follows the section under it ---------- */
-  var theme = '';
-  function setTheme(t) { theme = t; document.body.dataset.theme = t; document.body.className = 'th-' + t; }
-  function updateTheme() {
-    var y = H * 0.5, t = 'blue';
-    var all = slides.map(function (s) { return { el: s.stage, th: s.theme, s: s }; });
-    if (footer) all.push({ el: footer, th: 'ink' });
-    for (var i = 0; i < all.length; i++) {
-      var r = all[i].el.getBoundingClientRect();
-      if (r.top <= y && r.bottom > y) {
-        t = all[i].th;
-        break;
-      }
+    if (alien) {
+      alienZ = (boardMode ? S : dockScale) * AS * DPR;
+      alien.width = Math.round(760 * alienZ); alien.height = Math.round(420 * alienZ);
     }
-    if (t !== theme) setTheme(t);
-  }
-
-  /* ---------- frame ---------- */
-  var bgl = $('.bgl');
-  function frame() {
-    if (bgl) bgl.style.backgroundPosition = motion ? '0 ' + (-window.scrollY * 0.3).toFixed(1) + 'px' : '';
-    slides.forEach(function (s) {
-      var r = s.sec.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > H + 50) return;       // off screen
-      var p;
-      if (boardMode && s.scroll) p = scrollBlocks(s, r);
-      else { p = progress(r); reveals(s); }
-      parallax(s, r);
-      if (p !== s.p) { s.p = p; updateSlide(s, p, r); }
+    // resting place of each text block in the sections that step through blocks
+    var hh = boardMode ? 96 * S : 64;
+    sections.forEach(function (s) {
+      if (!s.per) { s.blks.forEach(function (b) { b.style.top = ''; }); return; }
+      s.blks.forEach(function (b) {
+        b.style.top = '';
+        var h = b.offsetHeight, top;
+        if (boardMode) {
+          var T0 = hh, B0 = H - 20, boardTop = (H - 900 * S) / 2;
+          top = ((T0 + B0) / 2 - boardTop) / S - h / 2;
+          top = Math.max(top, (T0 + 8 - boardTop) / S);
+        } else {
+          var laneTop = hh + (s.docked ? dh : 0) + 20, avail = H - laneTop - 24;
+          top = laneTop + Math.max(0, (avail - h) / 2);
+        }
+        b.style.top = top.toFixed(1) + 'px';
+      });
     });
-    updateDock();
-    updateTheme();
+    drawAliens(prog('aliens'));
   }
-  var running = false;
-  function tick() { running = false; frame(); }
-  function request() { if (!running) { running = true; requestAnimationFrame(tick); } }
+
+  /* ---------- applying a step ---------- */
+  var curStep = -1, curSec = -1, phase = '';
+  function blockState(s, i, k) {
+    if (!s.per) { s.blks.forEach(function (b) { setCls(b, 'b-rest'); }); return; }
+    s.blks.forEach(function (b, j) { setCls(b, j < k ? 'b-above' : j > k ? 'b-below' : 'b-rest'); });
+  }
+  function setCls(el, c) {
+    if (el.classList.contains(c)) return;
+    el.classList.remove('b-rest', 'b-above', 'b-below');
+    el.classList.add(c);
+  }
+  function apply(idx) {
+    idx = clamp(idx, 0, steps.length - 1);
+    if (idx === curStep) return;
+    var prevSec = curSec;
+    curStep = idx; curSec = steps[idx].s;
+    sections.forEach(function (s, i) {
+      var el = s.el; if (!el) return;
+      el.classList.toggle('cur', i === curSec);
+      el.classList.toggle('up', i < curSec);
+      el.classList.toggle('on', Math.abs(i - curSec) <= 1 || i === prevSec);
+      // a section that is not current keeps the block it arrives or leaves with
+      var k = i === curSec ? steps[idx].k : i < curSec ? s.n - 1 : 0;
+      blockState(s, i, k);
+    });
+    if (dock) dock.classList.toggle('gone', curSec > LAST_DOCKED);
+    setTheme(sections[curSec].theme);
+    var ph = sections[Math.min(curSec, LAST_DOCKED)].id;
+    if (ph !== phase) enterPhase(ph, phase);
+    // section effects
+    var id = sections[curSec].id;
+    if (id === 's2' && steps[idx].k >= 1 && tl.rev === -1) play('rev');
+    if (id === 's4' && tl.dims4 === -1) play('dims4');
+    if (id === 's5') sqs.forEach(function (q) { q.style.transitionDelay = rm ? '0s' : q.dataset.d + 's'; q.style.opacity = q.dataset.o; });
+    ensureLoop();
+  }
+  function enterPhase(ph, prev) {
+    var order = DOCK_IDS.indexOf(ph), before = DOCK_IDS.indexOf(prev);
+    phase = ph; dock.dataset.ph = ph;
+    if (ph !== 'hero') { finishBuild(); }
+    if (ph === 's2' && before < order) { tl.dims2 = -1; tl.rev = -1; play('dims2'); setRev(0); }
+    if (ph === 's3' && before < order) { tl.aliens = -1; play('aliens'); }
+  }
+
+  /* ---------- one animation loop while something moves ---------- */
+  var looping = false, last = 0;
+  function busy() {
+    if (rm) return false;
+    if (phase === 's1') return true;                       // logos keep moving
+    for (var k in tl) if (tl[k] >= 0 && prog(k) < 1) return true;
+    return false;
+  }
+  function tick(now) {
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; clock += dt;
+    if (phase === 's1' && !rm) moveCols(dt);
+    if (tl.build >= 0 && !built) { setBuild(prog('build')); if (prog('build') >= 1) built = true; }
+    updateDims(dims2, prog('dims2'));
+    if (tl.rev !== -1) setRev(prog('rev'));
+    if (tl.aliens !== -1) drawAliens(prog('aliens'));
+    updateDims(dims4, prog('dims4'));
+    if (busy()) requestAnimationFrame(tick); else { looping = false; last = 0; }
+  }
+  function ensureLoop() {
+    if (rm) { tick(performance.now()); return; }
+    if (!looping) { looping = true; last = 0; requestAnimationFrame(tick); }
+  }
+
+  /* ---------- scroll: which step is the page on ---------- */
+  var bgl = $('.bgl'), snapH = 1, scrollQueued = false;
+  function onScroll() {
+    scrollQueued = false;
+    var y = window.scrollY;
+    if (bgl) bgl.style.backgroundPosition = rm ? '' : '0 ' + (-y * 0.3).toFixed(1) + 'px';
+    apply(Math.round(y / snapH));
+  }
+  window.addEventListener('scroll', function () { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+  /* ---------- page colour ---------- */
+  var theme = '';
+  function setTheme(t) { if (t === theme) return; theme = t; document.body.dataset.theme = t; document.body.className = 'th-' + t; }
 
   /* ---------- navigation ---------- */
   function go(id) {
     var s = byId[id]; if (!s) return;
-    var top = id === 'hero' ? 0 : s.sec.getBoundingClientRect().top + window.scrollY;
-    if (boardMode && s.scroll && s.blks[0]) top += Math.round(s.blks[0].len / 2);   // first block resting in the frame
-    window.scrollTo({ top: top, behavior: rm ? 'auto' : 'smooth' });
+    window.scrollTo({ top: s.first * snapH, behavior: rm ? 'auto' : 'smooth' });
   }
   var menu = $('#menu'), mbtn = $('.menu-btn');
   function setMenu(open) {
@@ -512,7 +464,8 @@
     mbtn.setAttribute('aria-expanded', String(open));
     mbtn.textContent = open ? mbtn.dataset.close : mbtn.dataset.open;
     document.body.style.overflow = open ? 'hidden' : '';
-    if (open) { setTheme('blue'); $('a', menu).focus(); } else { theme = ''; request(); }
+    if (open) { setTheme('blue'); $('a', menu).focus(); }
+    else { theme = ''; setTheme(sections[curSec] ? sections[curSec].theme : 'blue'); }
   }
   mbtn.addEventListener('click', function () { setMenu(menu.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); mbtn.focus(); } });
@@ -525,11 +478,25 @@
   });
 
   /* ---------- init ---------- */
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', function () { layout(); request(); });
-  if (rmQuery.addEventListener) rmQuery.addEventListener('change', function () { layout(); request(); });
-  layout();
-  runBuild();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); request(); });
-  request();
+  function measure() { snapH = rail.firstChild ? rail.firstChild.offsetHeight || H : H; }
+  window.addEventListener('resize', function () { layout(); measure(); onScroll(); });
+  if (rmQuery.addEventListener) rmQuery.addEventListener('change', function () { layout(); ensureLoop(); });
+  doc.classList.add('instant');
+  layout(); measure();
+  var start = Math.round(window.scrollY / snapH);
+  var hashSec = location.hash && byId[location.hash.slice(1)];
+  if (hashSec) { start = hashSec.first; window.scrollTo(0, start * snapH); }
+  apply(start);
+  if (curSec !== 0) finishBuild();
+  // on the hero, its blocks start below and glide in one after another
+  var heroIntro = curSec === 0 && byId.hero && !rm;
+  if (heroIntro) byId.hero.blks.forEach(function (b) { setCls(b, 'b-below'); });
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      doc.classList.remove('instant');
+      if (heroIntro) byId.hero.blks.forEach(function (b, i) { b.style.transitionDelay = (0.15 + i * 0.12) + 's'; setCls(b, 'b-rest'); });
+      if (!built) { if (rm) finishBuild(); else { setBuild(0); play('build'); ensureLoop(); } }
+    });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); });
 })();

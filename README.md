@@ -1,6 +1,6 @@
 # webshop.tech: one-pager
 
-Static, dependency-free one-pager in English and Hungarian. "Architect" style: the drafting grid ("paper") moves all the time; each section is a frame that scrolls in, sticks while its text blocks scroll through it one after another, then scrolls on; the page has one colour at a time. One webshop window stays still while the first four sections scroll past it. The window builds up on load, shows the client logos, gets measured and is attacked by pixel aliens.
+Static, dependency-free one-pager in English and Hungarian. "Architect" style, step by step: scrolling snaps from one state to the next (the hero, each text block, contact, the footer), and the motion between two states plays by itself: a block leaves, the next one comes in fast and settles; at a section change the frame slides away and the next one arrives already carrying its first block. The drafting grid follows the scroll continuously; the page has one colour at a time. One webshop window stays still through the first four sections, and its effects (build-up, client logos, dimension lines, aliens) autoplay. The window builds up on load, shows the client logos, gets measured and is attacked by pixel aliens.
 
 | Slide | Sheet | Content |
 |---|---|---|
@@ -48,6 +48,6 @@ Rebuild when you change copy or the template; that also refreshes the initial va
 - Pages are canonical at `https://webshop.tech/en/` and `/hu/` (see `<link rel="canonical">` and `hreflang` in `src/template.html`). Change them if the site is served from another address.
 - The client logos, the portrait and the favicon are loaded from `webshop.tech/wp-content/uploads/...`, as on the previous site. Copy them into `assets/img/` if that WordPress site goes away.
 - No cookies, no analytics, no third-party requests except those images.
-- Phones and users with "reduce motion" get a plain scrolling layout (no sticking frames), with the webshop window pinned under the header.
+- The same step mode runs on phones, with the webshop window pinned under the header. With "reduce motion", steps change without animation.
 - The e-mail address is assembled in the browser (not present as plain text in the HTML); `noscript` shows `gabor [at] webshop.tech`.
 - Removed with the old site: contact page and form, the Cloudflare Worker, the E2E page, the calendar booking button.
